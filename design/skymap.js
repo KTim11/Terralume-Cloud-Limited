@@ -1,0 +1,157 @@
+/* Terralume — Sky map: cloud regions shown as stars on a night sky.
+   Becomes assets/js/skymap.js in Phase C. Needs clouds.js and regions.js.
+   Hover, focus or tap a star → which clouds run there. Provider chips dim the other stars.
+   Brighter star = more clouds in that city. Hong Kong (home) is the sun-coloured star. */
+(() => {
+  const root = document.querySelector('[data-skymap]');
+  if (!root || !window.TL_REGIONS || !window.TL_CLOUDS) return;
+
+  const R = window.TL_REGIONS, C = window.TL_CLOUDS, M = window.TL_MAP;
+  const cloudById = Object.fromEntries(C.map(c => [c.id, c]));
+  const W = 1100, H = 880;                                   // svg units: 10 per degree
+  const X = lon => (lon - M.w) / (M.e - M.w) * W;
+  const Y = lat => (M.n - lat) / (M.n - M.s) * H;
+  const home = R.find(r => r.home);
+
+  const svg = root.querySelector('.sm-lines');
+  const starsBox = root.querySelector('.sm-stars');
+  const card = root.querySelector('.sm-card');
+  const chips = root.querySelector('[data-sm-filter]');
+  const listBox = root.querySelector('[data-sm-list]');
+  const NS = 'http://www.w3.org/2000/svg';
+  let active = null, filter = null;
+
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+
+  /* ---- Faint graticule: every 20°, equator a little brighter ---- */
+  const grat = el('g', { class: 'sm-grat' });
+  for (let lon = 80; lon <= 170; lon += 20) grat.append(el('line', { x1: X(lon), x2: X(lon), y1: 0, y2: H }));
+  for (let lat = 40; lat >= -40; lat -= 20) grat.append(el('line', { x1: 0, x2: W, y1: Y(lat), y2: Y(lat) }));
+  grat.append(el('line', { x1: 0, x2: W, y1: Y(0), y2: Y(0), class: 'sm-eq' }));
+  const eqLabel = el('text', { x: 8, y: Y(0) - 8, class: 'sm-eq-label' }); eqLabel.textContent = 'EQUATOR';
+  grat.append(eqLabel);
+  svg.append(grat);
+
+  /* ---- Constellation: a soft arc from Hong Kong to every other city ---- */
+  const links = {};
+  const hx = X(home.lon), hy = Y(home.lat);
+  R.filter(r => !r.home).forEach(r => {
+    const x = X(r.lon), y = Y(r.lat), mx = (hx + x) / 2, my = (hy + y) / 2;
+    const dx = x - hx, dy = y - hy, len = Math.hypot(dx, dy) || 1, bend = len * 0.12;
+    const cx = mx - dy / len * bend, cy = my + dx / len * bend;   // always bow to the same side
+    const p = el('path', { d: `M${hx} ${hy} Q${cx} ${cy} ${x} ${y}`, class: 'sm-link' });
+    links[r.id] = p;
+    svg.append(p);
+  });
+
+  /* ---- Stars (real buttons, placed over the svg by %) ---- */
+  R.forEach((r, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `sm-star sm-star--${r.label}` + (r.home ? ' is-home' : '');
+    b.dataset.id = r.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.style.setProperty('--x', (X(r.lon) / W * 100) + '%');
+    b.style.setProperty('--y', (Y(r.lat) / H * 100) + '%');
+    b.style.setProperty('--s', (5 + r.clouds.length * 1.4) + 'px');   // more clouds → bigger, brighter
+    b.style.setProperty('--d', (-(i * 0.73) % 4) + 's');
+    b.innerHTML = `<span class="sm-dot" aria-hidden="true"></span><span class="sm-label">${esc(r.city)}</span>` +
+      `<span class="visually-hidden">, ${r.clouds.length} of ${C.length} clouds</span>`;
+    const pick = () => { active = r.id; render(); };
+    b.addEventListener('mouseenter', pick);
+    b.addEventListener('focus', pick);
+    b.addEventListener('click', pick);
+    li.append(b);
+    starsBox.append(li);
+  });
+
+  /* ---- Provider filter chips ---- */
+  const addChip = (id, label) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.cloud = id || '';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', String(!id));
+    chips.append(b);
+  };
+  addChip(null, 'All clouds');
+  C.forEach(c => addChip(c.id, c.name));
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    filter = b.dataset.cloud || null;
+    chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.cloud || null) === filter)));
+    if (active && filter && !byId(active).clouds.includes(filter)) active = null;
+    render();
+  });
+
+  /* ---- Text version of the map ---- */
+  if (listBox) {
+    listBox.innerHTML = R.map(r => `<li><strong>${esc(r.city)}</strong>${r.home ? ' (our home)' : ''}: ${esc(r.clouds.map(id => cloudById[id].name).join(', '))}</li>`).join('');
+  }
+  document.querySelectorAll('[data-stat="cities"]').forEach(n => { n.textContent = R.length; });
+
+  function byId(id) { return R.find(r => r.id === id); }
+
+  /* ---- Card ---- */
+  function cloudPills(ids) {
+    const ul = document.createElement('ul');
+    ul.className = 'sc-clouds';
+    ids.forEach(id => {
+      const c = cloudById[id], li = document.createElement('li');
+      if (filter === id) li.className = 'is-on';
+      li.append(window.TL_logo(c, 'sc-logo'), document.createTextNode(c.name));
+      ul.append(li);
+    });
+    return ul;
+  }
+
+  function render() {
+    starsBox.querySelectorAll('.sm-star').forEach(b => {
+      const r = byId(b.dataset.id);
+      const off = !!filter && !r.clouds.includes(filter);
+      b.classList.toggle('is-off', off);
+      b.setAttribute('aria-pressed', String(b.dataset.id === active));
+      const link = links[r.id];
+      if (link) {
+        link.classList.toggle('is-off', off);
+        link.classList.toggle('is-on', r.id === active);
+      }
+    });
+
+    if (active) {
+      const r = byId(active);
+      card.innerHTML = `
+        <p class="sc-eyebrow">${esc(r.country)}</p>
+        <p class="sc-title">${esc(r.city)}${r.home ? ' <span class="sc-home">Our home</span>' : ''}</p>
+        <p class="sc-line"><strong>${r.clouds.length} of ${C.length}</strong> of our clouds run a region here.</p>`;
+      card.append(cloudPills(r.clouds));
+      const note = r.home ? 'Our team is based here and works Hong Kong hours.'
+        : r.cn ? 'Public websites hosted in mainland China need an ICP filing. We prepare it with you.'
+        : '';
+      if (note) card.insertAdjacentHTML('beforeend', `<p class="sc-note">${esc(note)}</p>`);
+      return;
+    }
+    if (filter) {
+      const c = cloudById[filter];
+      const cities = R.filter(r => r.clouds.includes(filter));
+      card.innerHTML = `
+        <p class="sc-eyebrow">Showing one cloud</p>
+        <p class="sc-title">${esc(c.name)}</p>
+        <p class="sc-line">Runs regions in <strong>${cities.length} of these ${R.length} cities</strong>: ${esc(cities.map(r => r.city).join(', '))}.</p>`;
+      return;
+    }
+    card.innerHTML = `
+      <p class="sc-eyebrow">Asia-Pacific</p>
+      <p class="sc-title">${R.length} cities, ${C.length} clouds</p>
+      <p class="sc-line">Hover or tap a star to see which clouds run there. The brighter the star, the more choice you have.</p>
+      <p class="sc-legend"><span class="sc-key sc-key--home" aria-hidden="true"></span>Hong Kong, our home <span class="sc-key" aria-hidden="true"></span>Cloud region</p>`;
+  }
+  render();
+
+  // LAB ONLY (remove in Phase C): ?star=tokyo&cloud=aws, for screenshots
+  const q = new URLSearchParams(location.search);
+  if (q.get('cloud')) chips.querySelector(`[data-cloud="${q.get('cloud')}"]`)?.click();
+  if (q.get('star') && byId(q.get('star'))) { active = q.get('star'); render(); }
+})();
