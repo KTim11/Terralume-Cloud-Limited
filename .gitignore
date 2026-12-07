@@ -1,0 +1,26 @@
+# Internal planning notes (kept locally, not in the repo)
+PLAN.md
+
+# Local screenshots and scratch output
+*.png.tmp
+screenshots/
+scratch/
+tmp/
+
+# Editors and AI tools
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies and logs (in case any tooling is added later)
+node_modules/
+*.log
+.env
+.env.*
