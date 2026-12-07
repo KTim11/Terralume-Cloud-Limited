@@ -117,7 +117,7 @@
         <p class="fd-line">${esc(c.line)}</p>
         <p class="fd-best"><strong>Best for:</strong> ${esc(c.best)}</p>
         <ul class="fd-facts">${facts.map(([k, t]) => `<li class="is-${k}"><span aria-hidden="true">${mark[k]}</span>${esc(t)}</li>`).join('')}</ul>
-        <a class="link-arrow" href="#contact" data-cloud="${esc(c.id)}">Ask us about ${esc(c.name)} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+        <a class="link-arrow" href="contact.html" data-cloud="${esc(c.id)}">Ask us about ${esc(c.name)} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
       detail.querySelector('.fd-head').prepend(window.TL_logo(c, 'fd-logo'));
       return;
     }

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terralume — Home page preview</title>
+<title>Terralume Cloud · Every cloud. One clear sky.</title>
+<meta name="description" content="Hong Kong multi-cloud partner for AWS, Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus. We plan, move, run and protect your cloud.">
 <!-- LAB ONLY: Google Fonts for quick preview. The real site self-hosts woff2 (PLAN §6: no CDN). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +12,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 
@@ -47,6 +49,15 @@
   <symbol id="i-owner"  viewBox="0 0 24 24"><use href="#cl"/><path d="M10.6 13.1a1.5 1.5 0 1 1 2.2 1.3c-.5.3-.8.6-.8 1.1M12 17.2h.01"/></symbol>
   <symbol id="i-rising" viewBox="0 0 24 24"><use href="#cl"/><path d="M8.8 16.6l2.4-2.4 1.5 1.5 2.5-2.5M13.5 13.2h1.7v1.7"/></symbol>
   <symbol id="i-locked" viewBox="0 0 24 24"><use href="#cl"/><rect x="9.6" y="14" width="4.8" height="3.4" rx=".8"/><path d="M10.6 14v-1a1.4 1.4 0 0 1 2.8 0v1"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5h14M5 11h14M5 15.5h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 6.2a3 3 0 0 1 0 5.6M17 14.2a5 5 0 0 1 3.5 4.8"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="cloud-s" viewBox="0 0 200 92"><g style="fill:currentColor"><circle cx="52" cy="60" r="28"/><circle cx="88" cy="42" r="36"/><circle cx="128" cy="48" r="30"/><circle cx="158" cy="64" r="22"/><rect x="40" y="56" width="132" height="32" rx="16"/></g></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -54,34 +65,44 @@
 <!-- ================= HEADER ================= -->
 <header class="site-header" data-header>
   <div class="bar wrap-wide">
-    <a class="logo" href="#top" aria-label="Terralume Cloud, home">
+    <a class="logo" href="index.html" aria-label="Terralume Cloud, home">
       <svg aria-hidden="true" style="--m-sun:var(--sun);--m-cloud:var(--sky-600);--m-line:var(--ink);--m-gap:#C9DEF5"><use href="#mark"/></svg>
       <span class="word">TERRALUME<small>CLOUD</small></span>
     </a>
     <nav class="main-nav" aria-label="Main">
       <ul>
-        <li><a class="nav-link" href="#services">Services <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-        <li><a class="nav-link" href="#finder">Partners</a></li>
-        <li><a class="nav-link" href="#network">Network</a></li>
-        <li><a class="nav-link" href="#why">About</a></li>
+        <li class="has-mega">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega" data-mega-btn>Services <svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="mega" id="mega" hidden>
+            <div class="mega-puffs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="mega-body">
+              <div class="mega-groups"><div class="mega-group"><p class="mega-label">Move</p><ul><li><a class="mega-item" href="services.html#migration"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg></span><span><strong>Cloud Migration</strong><small>Planned moves, with a way back</small></span></a></li><li><a class="mega-item" href="services.html#china-access"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><span><strong>Mainland China Access</strong><small>ICP filing and mainland regions</small></span></a></li></ul></div><div class="mega-group"><p class="mega-label">Run</p><ul><li><a class="mega-item" href="services.html#managed-cloud"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg></span><span><strong>Managed Cloud</strong><small>24/7 monitoring and on-call</small></span></a></li><li><a class="mega-item" href="services.html#finops"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><span><strong>FinOps &amp; Cost Control</strong><small>Find and cut the waste</small></span></a></li><li><a class="mega-item" href="services.html#accounts-billing"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg></span><span><strong>Accounts &amp; Billing</strong><small>Seven clouds, one invoice</small></span></a></li></ul></div><div class="mega-group"><p class="mega-label">Protect &amp; grow</p><ul><li><a class="mega-item" href="services.html#edge-security"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg></span><span><strong>Edge Security</strong><small>CDN, DDoS and web firewall</small></span></a></li><li><a class="mega-item" href="services.html#ai-gpu"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><span><strong>AI &amp; GPU Cloud</strong><small>GPUs and model APIs</small></span></a></li></ul></div></div>
+              <div class="mega-foot"><a class="link-arrow" href="services.html">See all seven services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="index.html#finder">Not sure? Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html">Solutions</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="actions">
-      <a class="btn btn--glass btn--sm" href="#top" data-glass="light" aria-label="Chat on Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg><span class="tg-text">Telegram</span></a>
-      <a class="btn btn--primary btn--sm book" href="#contact">Book a consultation</a>
+      <a class="btn btn--glass btn--sm" href="contact.html#channels" data-glass="light" aria-label="Chat on Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg><span class="tg-text">Telegram</span></a>
+      <a class="btn btn--primary btn--sm book" href="contact.html">Book a consultation</a>
       <button class="btn btn--glass btn--sm menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-glass="light">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="visually-hidden">Menu</span>
       </button>
     </div>
   </div>
   <nav class="drawer" id="drawer" aria-label="Mobile" hidden>
-    <a class="nav-link" href="#services">Services</a>
-    <a class="nav-link" href="#finder">Partners</a>
-    <a class="nav-link" href="#network">Network</a>
-    <a class="nav-link" href="#why">About</a>
+    <button class="nav-link drawer-acc" type="button" aria-expanded="false" aria-controls="drawer-svc">Services <svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <div class="drawer-sub" id="drawer-svc" hidden><a href="services.html#migration"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg>Cloud Migration</a><a href="services.html#china-access"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg>Mainland China Access</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a><a href="services.html#finops"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg>FinOps &amp; Cost Control</a><a href="services.html#accounts-billing"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg>Accounts &amp; Billing</a><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a><a href="services.html#ai-gpu"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>AI &amp; GPU Cloud</a><a href="services.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>All services</a></div>
+    <a class="nav-link" href="solutions.html">Solutions</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
     <div class="cta">
-      <a class="btn btn--primary" href="#contact">Book a consultation</a>
-      <a class="btn btn--telegram" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+      <a class="btn btn--primary" href="contact.html">Book a consultation</a>
+      <a class="btn btn--telegram" href="contact.html#channels"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
     </div>
   </nav>
 </header>
@@ -97,7 +118,7 @@
     <h1 id="hero-title">Every cloud.<br>One clear sky.</h1>
     <p class="lede">We plan, move, run and protect your cloud across seven platforms, with one Hong Kong team that picks up when you call.</p>
     <div class="cta-row">
-      <a class="btn btn--sun btn--lg" href="#contact">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--sun btn--lg" href="contact.html">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--glass btn--lg" href="#services" data-glass="light">See services</a>
     </div>
     <div class="marquee" data-marquee>
@@ -142,14 +163,14 @@
       <p>Seven services. Take one, or let us run the lot.</p>
     </div>
     <div class="grid-4">
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Move</p><h3>Cloud Migration</h3><p>Move apps and data to the right cloud in planned waves, with a way back at every step.</p><a class="link-arrow" href="#services">Explore Cloud Migration <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Move</p><h3>Mainland China Access</h3><p>ICP filing help, mainland regions and steady cross-border links, run from our Hong Kong base.</p><a class="link-arrow" href="#services">Explore China Access <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Run</p><h3>Managed Cloud</h3><p>We watch, patch and back up your cloud around the clock, and pick up when something breaks.</p><a class="link-arrow" href="#services">Explore Managed Cloud <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Run</p><h3>FinOps &amp; Cost Control</h3><p>Find the waste, right-size what is left, and get a plain cost report every month.</p><a class="link-arrow" href="#services">Explore FinOps <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Run</p><h3>Accounts &amp; Billing</h3><p>Buy any of the seven clouds through us, on one monthly invoice, with partner credits where they apply.</p><a class="link-arrow" href="#services">Explore Billing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Protect &amp; grow</p><h3>Edge Security</h3><p>CDN, DDoS protection and a web firewall, tuned for users across Asia and mainland China.</p><a class="link-arrow" href="#services">Explore Edge Security <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Protect &amp; grow</p><h3>AI &amp; GPU Cloud</h3><p>GPU instances and model APIs from whichever cloud has capacity near your users this month.</p><a class="link-arrow" href="#services">Explore AI &amp; GPU Cloud <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-      <article class="card help-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><h3>Not sure where to start?</h3><p>Most teams aren't. Tell us what's bothering you and we'll point you to the one service that helps first.</p><div class="links"><a class="link-arrow" href="#finder">Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="#contact">Book a free call <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Move</p><h3>Cloud Migration</h3><p>Move apps and data to the right cloud in planned waves, with a way back at every step.</p><a class="link-arrow" href="services.html#migration">Explore Cloud Migration <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Move</p><h3>Mainland China Access</h3><p>ICP filing help, mainland regions and steady cross-border links, run from our Hong Kong base.</p><a class="link-arrow" href="services.html#china-access">Explore China Access <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Run</p><h3>Managed Cloud</h3><p>We watch, patch and back up your cloud around the clock, and pick up when something breaks.</p><a class="link-arrow" href="services.html#managed-cloud">Explore Managed Cloud <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Run</p><h3>FinOps &amp; Cost Control</h3><p>Find the waste, right-size what is left, and get a plain cost report every month.</p><a class="link-arrow" href="services.html#finops">Explore FinOps <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Run</p><h3>Accounts &amp; Billing</h3><p>Buy any of the seven clouds through us, on one monthly invoice, with partner credits where they apply.</p><a class="link-arrow" href="services.html#accounts-billing">Explore Billing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Protect &amp; grow</p><h3>Edge Security</h3><p>CDN, DDoS protection and a web firewall, tuned for users across Asia and mainland China.</p><a class="link-arrow" href="services.html#edge-security">Explore Edge Security <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Protect &amp; grow</p><h3>AI &amp; GPU Cloud</h3><p>GPU instances and model APIs from whichever cloud has capacity near your users this month.</p><a class="link-arrow" href="services.html#ai-gpu">Explore AI &amp; GPU Cloud <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card help-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><h3>Not sure where to start?</h3><p>Most teams aren't. Tell us what's bothering you and we'll point you to the one service that helps first.</p><div class="links"><a class="link-arrow" href="#finder">Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="contact.html">Book a free call <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
     </div>
   </div>
 </section>
@@ -290,7 +311,7 @@
       </div>
       <div class="sm-foot">
         <p>Beyond Asia-Pacific, the same seven clouds cover North America, Europe and the Middle East.</p>
-        <a class="link-arrow" href="#network">Explore the network <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link-arrow" href="contact.html">Ask about a region <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <details class="sm-list">
         <summary>All cities as a list</summary>
@@ -314,7 +335,7 @@
       <h2 id="faq-title">Questions before the first call</h2>
       <p>Short answers to what people ask us most. Anything else, just ask.</p>
       <div class="cta-row">
-        <a class="btn btn--glass-dark" href="#contact" data-glass="dark"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+        <a class="btn btn--glass-dark" href="contact.html#channels" data-glass="dark"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
       </div>
     </div>
     <div class="faq faq--night">
@@ -359,14 +380,14 @@
         <h2>Clear skies ahead.</h2>
         <p>Tell us what you run today and where you want to be. We reply within 1 business day.</p>
         <div class="cta-row">
-          <a class="btn btn--sun btn--lg" href="#contact">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--glass-dark btn--lg" href="#contact" data-glass="dark"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+          <a class="btn btn--sun btn--lg" href="contact.html">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass-dark btn--lg" href="contact.html#channels" data-glass="dark"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
         </div>
       </div>
 
       <div class="footer-cols">
         <div class="footer-brand">
-          <a class="logo logo--white" href="#top" aria-label="Terralume Cloud, home">
+          <a class="logo logo--white" href="index.html" aria-label="Terralume Cloud, home">
             <svg aria-hidden="true" style="--m-sun:var(--sun);--m-cloud:#fff;--m-line:var(--star);--m-gap:#173A6C"><use href="#mark"/></svg>
             <span class="word">TERRALUME<small>CLOUD</small></span>
           </a>
@@ -375,19 +396,19 @@
         </div>
         <nav aria-labelledby="f-svc">
           <h3 id="f-svc">Services</h3>
-          <ul><li><a href="#services">Cloud Migration</a></li><li><a href="#services">Managed Cloud</a></li><li><a href="#services">FinOps</a></li><li><a href="#services">Edge Security</a></li><li><a href="#services">AI &amp; GPU Cloud</a></li><li><a href="#services">China Access</a></li><li><a href="#services">Accounts &amp; Billing</a></li></ul>
+          <ul><li><a href="services.html#migration">Cloud Migration</a></li><li><a href="services.html#china-access">Mainland China Access</a></li><li><a href="services.html#managed-cloud">Managed Cloud</a></li><li><a href="services.html#finops">FinOps &amp; Cost Control</a></li><li><a href="services.html#accounts-billing">Accounts &amp; Billing</a></li><li><a href="services.html#edge-security">Edge Security</a></li><li><a href="services.html#ai-gpu">AI &amp; GPU Cloud</a></li></ul>
         </nav>
         <nav aria-labelledby="f-co">
           <h3 id="f-co">Company</h3>
-          <ul><li><a href="#why">About</a></li><li><a href="#finder">Partners</a></li><li><a href="#network">Network</a></li><li><a href="#contact">Contact</a></li></ul>
+          <ul><li><a href="solutions.html">Solutions</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li></ul>
         </nav>
         <div>
           <h3>Contact</h3>
-          <ul><li><a href="#contact">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="#contact">Telegram: <span class="ph">[[TELEGRAM]]</span></a></li><li><span class="ph">[[ADDRESS]]</span>, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+          <ul><li><a href="contact.html#channels">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="contact.html#channels">Telegram: <span class="ph">[[TELEGRAM]]</span></a></li><li><span class="ph">[[ADDRESS]]</span>, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
         </div>
         <nav aria-labelledby="f-legal">
           <h3 id="f-legal">Legal</h3>
-          <ul><li><a href="#top">Privacy policy</a></li><li><a href="#top">Terms of use</a></li><li><a href="#top">Cookie policy</a></li></ul>
+          <ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Cookie policy</a></li></ul>
         </nav>
       </div>
     </div>
@@ -472,54 +493,6 @@
 <script src="finder.js" defer></script>
 <script src="regions.js"></script>
 <script src="skymap.js" defer></script>
-<script>
-/* LAB ONLY: ?only=<section id> (or footer) hides the rest, for headless screenshots */
-const only = new URLSearchParams(location.search).get('only');
-if (only === 'footer') { document.querySelector('main').style.display = 'none'; }
-else if (only && document.getElementById(only)) {
-  const target = document.getElementById(only);
-  const hideAround = parent => [...parent.children].forEach(el => {
-    if (el === target || el.tagName === 'SCRIPT') return;
-    if (el.contains(target)) hideAround(el); else el.style.display = 'none';
-  });
-  hideAround(document.querySelector('main'));
-  document.querySelector('.site-footer').style.display = 'none';
-}
-
-/* Header: glass on scroll */
-const header = document.querySelector('[data-header]');
-const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 24);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-/* Mobile drawer */
-const menuBtn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer');
-const setMenu = open => {
-  menuBtn.setAttribute('aria-expanded', open); drawer.hidden = !open;
-  menuBtn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
-  header.classList.toggle('is-scrolled', open || scrollY > 24);
-};
-menuBtn.addEventListener('click', () => setMenu(drawer.hidden));
-drawer.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); menuBtn.focus(); } });
-
-/* Flight path draws once when it comes into view */
-document.querySelectorAll('[data-flight]').forEach(f => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { f.classList.add('is-drawn'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { f.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .35 });
-  io.observe(f);
-});
-
-/* Logo marquee: pause button (WCAG 2.2.2). Hover/focus also pause via CSS. */
-document.querySelectorAll('[data-marquee]').forEach(m => {
-  const b = m.querySelector('[data-mq-toggle]');
-  b.addEventListener('click', () => {
-    const paused = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', paused);
-    m.classList.toggle('is-paused', paused);
-    b.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
-    b.querySelector('.visually-hidden').textContent = paused ? 'Play the logo strip' : 'Pause the logo strip';
-  });
-});
-</script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript: no framework, no build step, no CDN.
 
 | Path | What it is |
 |---|---|
-| `design/` | Design lab (code instead of Figma). `components.html` tests single components; `flow.html` previews the Home page. |
+| `design/` | Design lab (code instead of Figma). `components.html` tests single components; `index.html`, `services.html`, `solutions.html`, `about.html` and `contact.html` are the page drafts. |
 | `design/assets/partners/` | Official partner logos (see the README there). |
 
 The production pages (`index.html`, `assets/`, service pages and so on) are added in the build phase.
@@ -21,7 +21,7 @@ The production pages (`index.html`, `assets/`, service pages and so on) are adde
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8080/design/flow.html>. Opening the files directly (`file://`) also works.
+Then open <http://127.0.0.1:8080/design/index.html>. Opening the files directly (`file://`) also works.
 
 ## Design notes
 
