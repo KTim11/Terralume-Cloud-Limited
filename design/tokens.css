@@ -1,0 +1,100 @@
+/* Terralume Cloud — design tokens (Phase B draft)
+   Becomes assets/css/tokens.css in Phase C. Edit values here first. */
+
+:root {
+  /* Sky scale */
+  --sky-50:  #F5F9FF;
+  --sky-100: #E8F2FF;
+  --sky-200: #CFE3FB;
+  --sky-400: #6FAEEF;
+  --sky-600: #2470C9;   /* 4.96:1 on white — OK for text + buttons */
+  --sky-800: #163F75;
+
+  /* Text */
+  --ink:   #0F2440;     /* 15.6:1 on white */
+  --ink-2: #4A5E7A;     /* 6.6:1 on white, 5.9:1 on sky-100 */
+
+  /* Surfaces */
+  --cloud: #FFFFFF;
+  --glass: rgba(255, 255, 255, .72);
+  --glass-blur: 16px;
+
+  /* Light + accent */
+  --dawn-1: #FFC9A8;
+  --dawn-2: #FBE7D3;
+  --sun:    #F59E3D;    /* 2.1:1 with white — always use ink text on sun */
+  --sun-strong: #E0862A;
+
+  /* Night */
+  --night-1: #0A1730;
+  --night-2: #132A52;
+  --star:    #FFE9A8;
+  --dusk:    #8E8CD8;
+
+  /* Terra — the ground (footer hill only). Terra + lume = where the sky meets the ground. */
+  --terra-1: #8DB35F;   /* sunlit grass */
+  --terra-2: #557F3C;
+  --terra-3: #2C4D26;   /* white text 9.6:1 */
+
+  /* States */
+  --ok:   #1F9D6B;
+  --warn: #D98A12;
+  --err:  #D2463C;
+  /* Text-safe versions (≥ 4.5:1 on white). Base state colours are for icons/borders only. */
+  --ok-text:  #177A55;  /* 5.3:1 */
+  --err-text: #B83A31;  /* 5.6:1 */
+  --telegram: #1A74A8;  /* Telegram blue, darkened: white text 5.1:1 (brand #229ED9 is only 3.0:1) */
+
+  /* Gradients */
+  --g-dawn:    linear-gradient(180deg, #FFC9A8 0%, #FBE7D3 45%, #E8F2FF 100%);
+  --g-day:     linear-gradient(180deg, #E8F2FF 0%, #F5F9FF 60%, #FFFFFF 100%);
+  --g-dusk:    linear-gradient(180deg, #6FAEEF 0%, #8E8CD8 100%);
+  --g-night:   linear-gradient(180deg, #0A1730 0%, #132A52 100%);
+  --g-sunrise: linear-gradient(180deg, #132A52 0%, #5B4A7A 45%, #F59E3D 100%);
+
+  /* Type */
+  --font-head: "Outfit", ui-rounded, system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --fs-display: clamp(2.375rem, 1.6rem + 3.4vw, 3.75rem); /* 38 → 60 */
+  --fs-h1: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);           /* 32 → 44 */
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2rem);          /* 26 → 32 */
+  --fs-h3: 1.5rem;   /* 24 */
+  --fs-h4: 1.25rem;  /* 20 */
+  --fs-body: 1rem;   /* 16 */
+  --fs-small: .875rem; /* 14 */
+  --fs-eyebrow: .75rem; /* 12 */
+
+  --lh-head: 1.1;
+  --lh-body: 1.6;
+  --track-head: -0.02em;
+  --track-eyebrow: 0.12em;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 24px;
+  --section: clamp(72px, 4rem + 4vw, 120px);
+
+  /* Radius */
+  --r-card: 20px;
+  --r-input: 12px;
+  --r-pill: 999px;
+
+  /* Shadows (blue-tinted, never black) */
+  --shadow-sm: 0 2px 8px rgba(36, 112, 201, .08);
+  --shadow:    0 12px 40px rgba(36, 112, 201, .12);
+  --shadow-lg: 0 24px 64px rgba(36, 112, 201, .18);
+
+  /* Focus */
+  --focus: 0 0 0 3px var(--cloud), 0 0 0 6px var(--sun);
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --t-fast: 150ms;
+  --t: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t: 0ms; }
+}

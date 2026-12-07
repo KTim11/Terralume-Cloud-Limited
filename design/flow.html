@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terralume — Round 2 · Hero, flow &amp; footer</title>
+<!-- LAB ONLY: Google Fonts for quick preview. The real site self-hosts woff2 (PLAN §6: no CDN). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="sections.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="cl" d="M6.5 19h11a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.3 9.5 4.75 4.75 0 0 0 6.5 19z"/></defs>
+  <symbol id="mark" viewBox="0 0 48 48">
+    <circle cx="34" cy="14" r="8" style="fill:var(--m-sun)"/>
+    <path d="M13 36h22a9 9 0 0 0 1-17.94A12 12 0 0 0 12.6 19 8.5 8.5 0 0 0 13 36z" style="fill:var(--m-cloud);stroke:var(--m-gap);stroke-width:2.5;paint-order:stroke"/>
+    <path d="M4 36h40" style="stroke:var(--m-line);stroke-width:2.5;stroke-linecap:round;fill:none"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-down"  viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu"  viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.5 4 2.8 11.3l6.2 2.3M21.5 4l-3.3 16-6.6-4.6M21.5 4 9 13.6v5.9l2.6-3.6"/></symbol>
+  <symbol id="i-migration" viewBox="0 0 24 24"><use href="#cl"/><path d="M8.8 14.5h6.4M12.8 12.1l2.4 2.4-2.4 2.4"/></symbol>
+  <symbol id="i-china" viewBox="0 0 24 24"><use href="#cl"/><path d="M8.6 12.2h6.8M9.3 14h5.4M10.2 12.2V17M13.8 12.2V17"/></symbol>
+  <symbol id="i-ai"    viewBox="0 0 24 24"><use href="#cl"/><path d="M12 10.8l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+  <symbol id="i-owner"  viewBox="0 0 24 24"><use href="#cl"/><path d="M10.6 13.1a1.5 1.5 0 1 1 2.2 1.3c-.5.3-.8.6-.8 1.1M12 17.2h.01"/></symbol>
+  <symbol id="i-rising" viewBox="0 0 24 24"><use href="#cl"/><path d="M8.8 16.6l2.4-2.4 1.5 1.5 2.5-2.5M13.5 13.2h1.7v1.7"/></symbol>
+  <symbol id="i-locked" viewBox="0 0 24 24"><use href="#cl"/><rect x="9.6" y="14" width="4.8" height="3.4" rx=".8"/><path d="M10.6 14v-1a1.4 1.4 0 0 1 2.8 0v1"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" data-header>
+  <div class="bar wrap-wide">
+    <a class="logo" href="#top" aria-label="Terralume Cloud, home">
+      <svg aria-hidden="true" style="--m-sun:var(--sun);--m-cloud:var(--sky-600);--m-line:var(--ink);--m-gap:#C9DEF5"><use href="#mark"/></svg>
+      <span class="word">TERRALUME<small>CLOUD</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a class="nav-link" href="#services">Services <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+        <li><a class="nav-link" href="#top">Partners</a></li>
+        <li><a class="nav-link" href="#top">Network</a></li>
+        <li><a class="nav-link" href="#top">About</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="btn btn--glass btn--sm" href="#top" data-glass="light" aria-label="Chat on Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg><span class="tg-text">Telegram</span></a>
+      <a class="btn btn--primary btn--sm book" href="#contact">Book a consultation</a>
+      <button class="btn btn--glass btn--sm menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-glass="light">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Mobile" hidden>
+    <a class="nav-link" href="#services">Services</a>
+    <a class="nav-link" href="#top">Partners</a>
+    <a class="nav-link" href="#top">Network</a>
+    <a class="nav-link" href="#top">About</a>
+    <div class="cta">
+      <a class="btn btn--primary" href="#contact">Book a consultation</a>
+      <a class="btn btn--telegram" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO (dawn) ================= -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas data-sky aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Hong Kong · <span style="white-space:nowrap">Multi-cloud for Asia-Pacific</span></p>
+    <h1 id="hero-title">Every cloud.<br>One clear sky.</h1>
+    <p class="lede">We plan, move, run and protect your cloud across seven platforms, with one Hong Kong team that picks up when you call.</p>
+    <div class="cta-row">
+      <a class="btn btn--sun btn--lg" href="#contact">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--glass btn--lg" href="#services" data-glass="light">See services</a>
+    </div>
+    <div class="marquee" data-marquee>
+      <div class="mq-head">
+        <span>We work across seven clouds</span>
+        <button class="mq-toggle" type="button" aria-pressed="false" data-mq-toggle>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="visually-hidden">Pause the logo strip</span>
+        </button>
+      </div>
+      <div class="mq-viewport">
+        <div class="mq-track">
+          <ul class="mq-list" aria-label="Cloud providers we work with"><li class="mq-item"><span class="mq-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li class="mq-item"><span class="mq-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li class="mq-item"><span class="mq-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+          <ul class="mq-list" aria-hidden="true"><li class="mq-item"><span class="mq-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li class="mq-item"><span class="mq-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li class="mq-item"><span class="mq-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li class="mq-item"><span class="mq-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY: pain ================= -->
+<section class="section" aria-labelledby="pain-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2 id="pain-title">Cloudy right now?</h2>
+      <p>Most teams we meet didn't plan their cloud. It grew. Here's where that usually hurts.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card pain-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-owner"/></svg></span><h3>Nobody owns it</h3><p>Your cloud grew one project at a time. Now no one is sure what runs where, or who to call when it stops.</p></article>
+      <article class="card pain-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-rising"/></svg></span><h3>The bill only goes up</h3><p>Idle servers, forgotten storage, machines sized for a peak that never came. Each month costs more, and no one can say why.</p></article>
+      <article class="card pain-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-locked"/></svg></span><h3>Stuck with one provider</h3><p>Moving feels too risky, so you stay, even when another cloud would be cheaper or closer to your users.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY: services ================= -->
+<section class="section" id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2 id="svc-title">Move, run, protect and grow</h2>
+      <p>Seven services. Take one, or let us run the lot.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Move</p><h3>Cloud Migration</h3><p>Move apps and data to the right cloud in planned waves, with a way back at every step.</p><a class="link-arrow" href="#services">Explore Cloud Migration <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div><p class="eyebrow">Move</p><h3>Mainland China Access</h3><p>ICP filing help, mainland regions and steady cross-border links, run from our Hong Kong base.</p><a class="link-arrow" href="#services">Explore China Access <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card service-card"><div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><span class="tag tag--partner">Partner-powered</span></div><p class="eyebrow">Protect &amp; grow</p><h3>AI &amp; GPU Cloud</h3><p>GPU instances and model APIs from whichever cloud has capacity near your users this month.</p><a class="link-arrow" href="#services">Explore AI &amp; GPU Cloud <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY: Cloud Finder ================= -->
+<section class="section finder" id="finder" aria-labelledby="finder-title">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Cloud Finder</p>
+      <h2 id="finder-title">Seven clouds. Which one is yours?</h2>
+      <p>Tap the cloud to meet the providers we work with. Pick what matters most and we’ll light up the best fits.</p>
+    </div>
+
+    <div class="need-chips" role="group" aria-labelledby="need-label">
+      <span id="need-label" class="need-label">What matters most?</span>
+      <div class="row-chips" data-needs></div>
+    </div>
+
+    <div class="finder-stage" data-finder>
+      <button class="big-cloud" type="button" aria-expanded="false" aria-controls="fp-list">
+        <svg class="bc-art" viewBox="0 0 600 270" aria-hidden="true">
+          <defs>
+            <filter id="bc-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
+            <filter id="bc-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+            <mask id="bc-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="270">
+              <g fill="#fff" filter="url(#bc-soft)">
+                <circle cx="135" cy="200" r="62"/><circle cx="210" cy="152" r="84"/><circle cx="305" cy="114" r="102"/>
+                <circle cx="400" cy="146" r="84"/><circle cx="472" cy="192" r="64"/><circle cx="532" cy="222" r="38"/>
+                <circle cx="78" cy="226" r="36"/><rect x="78" y="196" width="456" height="56" rx="20"/>
+              </g>
+              <rect x="0" y="248" width="600" height="30" fill="#000" filter="url(#bc-soft)"/>
+            </mask>
+            <linearGradient id="bc-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F6F8FD"/><stop offset="1" stop-color="#D3DDEE"/>
+            </linearGradient>
+            <radialGradient id="bc-cool" cx=".88" cy=".92" r=".55">
+              <stop offset="0" stop-color="#9FB2D8" stop-opacity=".45"/><stop offset="1" stop-color="#9FB2D8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bc-warm" cx=".1" cy=".95" r=".5">
+              <stop offset="0" stop-color="#FFD9B8" stop-opacity=".6"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g mask="url(#bc-mask)">
+            <rect width="600" height="270" fill="url(#bc-body)"/>
+            <g fill="#A9BBDD" opacity=".22" filter="url(#bc-blur)"><circle cx="228" cy="196" r="70"/><circle cx="330" cy="170" r="84"/><circle cx="418" cy="200" r="64"/><circle cx="150" cy="232" r="46"/></g>
+            <g fill="#fff" opacity=".95" filter="url(#bc-blur)"><circle cx="205" cy="140" r="66"/><circle cx="300" cy="100" r="84"/><circle cx="392" cy="134" r="66"/><circle cx="128" cy="192" r="46"/><circle cx="466" cy="184" r="46"/></g>
+            <rect width="600" height="270" fill="url(#bc-warm)"/>
+            <rect width="600" height="270" fill="url(#bc-cool)"/>
+          </g>
+        </svg>
+        <span class="bc-prompt">
+          <span class="bc-q">Which cloud fits you?</span>
+          <span class="bc-hint"><span class="bc-dot" aria-hidden="true"></span>Tap to open</span>
+        </span>
+      </button>
+      <ul class="fp-list" id="fp-list" aria-label="Cloud providers"></ul>
+      <div class="fp-detail" aria-live="polite"></div>
+    </div>
+    <noscript><p class="section-head">Our seven cloud partners: AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus.</p></noscript>
+  </div>
+</section>
+
+<!-- Stand-in for round 3: the sky keeps turning as you scroll -->
+<div class="timelapse" aria-hidden="true">
+  <span class="label">Round 3 goes here: why us · how it works (dusk) · sky map · FAQ (night)</span>
+</div>
+
+</main>
+
+<!-- ================= FOOTER: sunrise ================= -->
+<footer class="site-footer" id="contact">
+  <div class="footer-top">
+    <div class="wrap">
+      <div class="footer-cta">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Clear skies ahead.</h2>
+        <p>Tell us what you run today and where you want to be. We reply within 1 business day.</p>
+        <div class="cta-row">
+          <a class="btn btn--sun btn--lg" href="#contact">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass-dark btn--lg" href="#contact" data-glass="dark"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <a class="logo logo--white" href="#top" aria-label="Terralume Cloud, home">
+            <svg aria-hidden="true" style="--m-sun:var(--sun);--m-cloud:#fff;--m-line:var(--star);--m-gap:#173A6C"><use href="#mark"/></svg>
+            <span class="word">TERRALUME<small>CLOUD</small></span>
+          </a>
+          <p>Every cloud. One clear sky. Seven platforms, one team that runs them for you.</p>
+          <p class="where">Hong Kong · Greater China · APAC</p>
+        </div>
+        <nav aria-labelledby="f-svc">
+          <h3 id="f-svc">Services</h3>
+          <ul><li><a href="#services">Cloud Migration</a></li><li><a href="#services">Managed Cloud</a></li><li><a href="#services">FinOps</a></li><li><a href="#services">Edge Security</a></li><li><a href="#services">AI &amp; GPU Cloud</a></li><li><a href="#services">China Access</a></li><li><a href="#services">Accounts &amp; Billing</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-co">
+          <h3 id="f-co">Company</h3>
+          <ul><li><a href="#top">About</a></li><li><a href="#top">Partners</a></li><li><a href="#top">Network</a></li><li><a href="#contact">Contact</a></li></ul>
+        </nav>
+        <div>
+          <h3>Contact</h3>
+          <ul><li><a href="#contact">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="#contact">Telegram: <span class="ph">[[TELEGRAM]]</span></a></li><li><span class="ph">[[ADDRESS]]</span>, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+        </div>
+        <nav aria-labelledby="f-legal">
+          <h3 id="f-legal">Legal</h3>
+          <ul><li><a href="#top">Privacy policy</a></li><li><a href="#top">Terms of use</a></li><li><a href="#top">Cookie policy</a></li></ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative: cloud floating over the hill at sunrise. Terra (ground) + lume (light). -->
+  <div class="footer-scene" aria-hidden="true">
+    <div class="shadow"></div>
+    <svg class="cloud" viewBox="0 0 600 270">
+      <defs>
+        <filter id="fc-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <mask id="fc-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="270">
+          <g fill="#fff" filter="url(#fc-soft)">
+            <circle cx="135" cy="200" r="62"/><circle cx="210" cy="152" r="84"/><circle cx="305" cy="114" r="102"/>
+            <circle cx="400" cy="146" r="84"/><circle cx="472" cy="192" r="64"/><circle cx="532" cy="222" r="38"/>
+            <circle cx="78" cy="226" r="36"/><rect x="78" y="196" width="456" height="56" rx="20"/>
+          </g>
+          <rect x="0" y="248" width="600" height="30" fill="#000" filter="url(#fc-soft)"/>
+        </mask>
+        <linearGradient id="fc-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F6FC"/><stop offset="1" stop-color="#C3CFE6"/>
+        </linearGradient>
+        <radialGradient id="fc-warm" cx=".1" cy=".95" r=".65">
+          <stop offset="0" stop-color="#FFC994" stop-opacity=".9"/><stop offset="1" stop-color="#FFC994" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="fc-cool" cx=".9" cy=".9" r=".55">
+          <stop offset="0" stop-color="#8EA3CC" stop-opacity=".55"/><stop offset="1" stop-color="#8EA3CC" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="fc-top" cx=".45" cy=".05" r=".5">
+          <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g mask="url(#fc-mask)">
+        <rect width="600" height="270" fill="url(#fc-body)"/>
+        <!-- billow shading: soft crescents where puffs overlap -->
+        <g fill="#9FB3D8" opacity=".22">
+          <circle cx="228" cy="196" r="70"/><circle cx="330" cy="170" r="84"/><circle cx="418" cy="200" r="64"/><circle cx="150" cy="232" r="46"/>
+        </g>
+        <g fill="#fff" opacity=".9">
+          <circle cx="205" cy="140" r="66"/><circle cx="300" cy="100" r="84"/><circle cx="392" cy="134" r="66"/><circle cx="128" cy="192" r="46"/><circle cx="466" cy="184" r="46"/>
+        </g>
+        <rect width="600" height="270" fill="url(#fc-warm)"/>
+        <rect width="600" height="270" fill="url(#fc-cool)"/>
+        <rect width="600" height="270" fill="url(#fc-top)" opacity=".6"/>
+      </g>
+    </svg>
+    <svg class="hill" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hill-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--terra-1)"/><stop offset=".45" style="stop-color:var(--terra-2)"/><stop offset="1" style="stop-color:var(--terra-3)"/>
+        </linearGradient>
+        <linearGradient id="hill-sun" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFD58A" stop-opacity=".75"/><stop offset=".45" stop-color="#FFD58A" stop-opacity="0"/>
+        </linearGradient>
+        <!-- irregular tile so the daisies don't read as a grid -->
+        <pattern id="daisy" width="317" height="113" patternUnits="userSpaceOnUse">
+          <g fill="#fff"><circle cx="21" cy="17" r="2.4"/><circle cx="96" cy="71" r="2"/><circle cx="143" cy="29" r="1.5"/>
+            <circle cx="201" cy="92" r="2.6"/><circle cx="262" cy="44" r="1.8"/><circle cx="58" cy="101" r="1.4"/><circle cx="296" cy="104" r="2"/></g>
+          <g fill="#F5C542"><circle cx="21" cy="17" r=".9"/><circle cx="96" cy="71" r=".8"/><circle cx="201" cy="92" r="1"/><circle cx="296" cy="104" r=".8"/></g>
+        </pattern>
+        <linearGradient id="daisy-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="daisy-m"><rect width="1440" height="240" fill="url(#daisy-fade)"/></mask>
+      </defs>
+      <path d="M0 240V96C260 22 520 0 720 0s460 22 720 96v144Z" fill="url(#hill-g)"/>
+      <path d="M0 240V96C260 22 520 0 720 0s460 22 720 96v144Z" fill="url(#hill-sun)"/>
+      <path d="M0 240V140C300 80 520 64 720 64s420 16 720 76v100Z" fill="url(#daisy)" opacity=".5" mask="url(#daisy-m)" class="daisies"/>
+    </svg>
+  </div>
+
+  <div class="footer-legal">
+    <div class="wrap">
+      <span>© 2026 Terralume Cloud Limited · CR No. <span class="ph" style="color:#C5D6B6">[[CR_NO]]</span></span>
+      <span class="tm">AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus names and logos are trademarks of their owners, used with permission.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="sky.js"></script>
+<script src="clouds.js"></script>
+<script src="finder.js" defer></script>
+<script>
+/* Lab: ?only=footer|day hides the rest (for headless screenshots) */
+const only = new URLSearchParams(location.search).get('only');
+if (only === 'footer') { document.querySelector('main').hidden = true; }
+if (only === 'finder') { document.querySelectorAll('main > :not(#finder), .site-footer').forEach(el => el.style.display = 'none'); }
+if (only === 'day') { document.querySelectorAll('.hero, .site-footer, .timelapse').forEach(el => el.style.display = 'none'); }
+
+/* Header: glass on scroll */
+const header = document.querySelector('[data-header]');
+const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* Mobile drawer */
+const menuBtn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer');
+const setMenu = open => {
+  menuBtn.setAttribute('aria-expanded', open); drawer.hidden = !open;
+  menuBtn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+  header.classList.toggle('is-scrolled', open || scrollY > 24);
+};
+menuBtn.addEventListener('click', () => setMenu(drawer.hidden));
+drawer.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); menuBtn.focus(); } });
+
+/* Logo marquee: pause button (WCAG 2.2.2). Hover/focus also pause via CSS. */
+document.querySelectorAll('[data-marquee]').forEach(m => {
+  const b = m.querySelector('[data-mq-toggle]');
+  b.addEventListener('click', () => {
+    const paused = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', paused);
+    m.classList.toggle('is-paused', paused);
+    b.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+    b.querySelector('.visually-hidden').textContent = paused ? 'Play the logo strip' : 'Pause the logo strip';
+  });
+});
+</script>
+</body>
+</html>

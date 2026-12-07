@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terralume — Component lab · Round 1</title>
+<!-- LAB ONLY: Google Fonts for quick preview. The real site self-hosts woff2 (PLAN §6: no CDN). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+
+<!-- ================= SVG sprite ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- base cloud used by every service icon -->
+    <path id="cl" d="M6.5 19h11a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.3 9.5 4.75 4.75 0 0 0 6.5 19z"/>
+  </defs>
+
+  <!-- Logo mark: cloud whose lower edge is the horizon, sun rising behind -->
+  <symbol id="mark" viewBox="0 0 48 48">
+    <circle cx="34" cy="14" r="8" style="fill:var(--m-sun)"/>
+    <path d="M13 36h22a9 9 0 0 0 1-17.94A12 12 0 0 0 12.6 19 8.5 8.5 0 0 0 13 36z"
+          style="fill:var(--m-cloud);stroke:var(--m-gap);stroke-width:2.5;paint-order:stroke"/>
+    <path d="M4 36h40" style="stroke:var(--m-line);stroke-width:2.5;stroke-linecap:round;fill:none"/>
+  </symbol>
+
+  <!-- Service icons -->
+  <symbol id="i-migration" viewBox="0 0 24 24"><use href="#cl"/><path d="M8.8 14.5h6.4M12.8 12.1l2.4 2.4-2.4 2.4"/></symbol>
+  <symbol id="i-managed"   viewBox="0 0 24 24"><use href="#cl"/><circle cx="12" cy="14.5" r="2.8"/><path d="M12 13.2v1.4l.9.7"/></symbol>
+  <symbol id="i-finops"    viewBox="0 0 24 24"><use href="#cl"/><circle cx="12" cy="14.5" r="2.6"/><path d="M12 13.4v2.2"/></symbol>
+  <symbol id="i-security"  viewBox="0 0 24 24"><use href="#cl"/><path d="M12 11l3 1.1v2c0 1.8-1.3 3-3 3.5-1.7-.5-3-1.7-3-3.5v-2z"/></symbol>
+  <symbol id="i-ai"        viewBox="0 0 24 24"><use href="#cl"/><path d="M12 10.8l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+  <symbol id="i-china"     viewBox="0 0 24 24"><use href="#cl"/><path d="M8.6 12.2h6.8M9.3 14h5.4M10.2 12.2V17M13.8 12.2V17"/></symbol>
+  <symbol id="i-billing"   viewBox="0 0 24 24"><use href="#cl"/><path d="M9.5 13.2h5M9.5 15.8h3"/></symbol>
+  <!-- Pain icons -->
+  <symbol id="i-owner"  viewBox="0 0 24 24"><use href="#cl"/><path d="M10.6 13.1a1.5 1.5 0 1 1 2.2 1.3c-.5.3-.8.6-.8 1.1M12 17.2h.01"/></symbol>
+  <symbol id="i-rising" viewBox="0 0 24 24"><use href="#cl"/><path d="M8.8 16.6l2.4-2.4 1.5 1.5 2.5-2.5M13.5 13.2h1.7v1.7"/></symbol>
+  <symbol id="i-locked" viewBox="0 0 24 24"><use href="#cl"/><rect x="9.6" y="14" width="4.8" height="3.4" rx=".8"/><path d="M10.6 14v-1a1.4 1.4 0 0 1 2.8 0v1"/></symbol>
+  <!-- UI icons -->
+  <symbol id="i-arrow"  viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus"   viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-check"  viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol>
+  <symbol id="i-alert"  viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+  <symbol id="i-close"  viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.5 4 2.8 11.3l6.2 2.3M21.5 4l-3.3 16-6.6-4.6M21.5 4 9 13.6v5.9l2.6-3.6"/></symbol>
+  <symbol id="i-mail"   viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+  <symbol id="i-sun"    viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" style="fill:currentColor;stroke:none"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.7 8.7l2.8 2.8M28.5 28.5l2.8 2.8M8.7 31.3l2.8-2.8M28.5 11.5l2.8-2.8"/></symbol>
+
+  <!-- Cloud dividers (fill with the NEXT section's colour) -->
+  <symbol id="div-soft" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120V70C120 40 220 40 320 64C420 20 560 16 660 56C760 30 880 28 980 60C1100 24 1240 30 1340 58C1380 50 1420 52 1440 56V120Z"/></symbol>
+  <symbol id="div-bank" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120V80C60 40 160 30 220 62C260 10 400 0 450 50C510 20 600 28 640 64C700 30 800 26 850 60C900 6 1060 4 1100 54C1160 24 1260 30 1300 66C1350 40 1420 44 1440 60V120Z"/></symbol>
+  <symbol id="div-wisp" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120V96C200 80 320 72 480 84C640 64 820 66 960 82C1120 70 1300 72 1440 88V120Z"/></symbol>
+</svg>
+
+<header class="lab-head">
+  <div class="wrap">
+    <p class="eyebrow">Phase B · Component lab · Round 1</p>
+    <h1>Terralume Cloud — building blocks</h1>
+    <p>Small components, tested alone before they go into pages. Everything here uses <code>tokens.css</code> + <code>components.css</code>, which move into <code>assets/css/</code> in Phase C. Orange boxes are decisions for you.</p>
+    <nav class="lab-toc" aria-label="Lab sections">
+      <a href="#brand">1 Logo</a><a href="#colour">2 Colour</a><a href="#type">3 Type</a><a href="#icons">4 Icons</a>
+      <a href="#buttons">5 Buttons</a><a href="#chips">6 Chips &amp; tags</a><a href="#cards">7 Cards</a><a href="#stats">8 Stats</a>
+      <a href="#faq">9 FAQ</a><a href="#form">10 Form</a><a href="#feedback">11 Toast &amp; breadcrumb</a><a href="#dividers">12 Cloud dividers</a><a href="#glass">13 Glass buttons</a>
+      <a href="flow.html" style="background:var(--ink);color:#fff">Round 2 → Hero &amp; footer flow</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 LOGO -->
+<section class="lab-sec" id="brand">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">01 · Logo</p>
+      <h2>Cloud on the horizon, sun rising behind</h2>
+      <p class="note">The cloud's flat base <em>is</em> the horizon line. A gap stroke separates the cloud from the sun so it still reads at 16px. <strong>Decided:</strong> reflection line dropped for now.</p>
+    </header>
+    <div class="grid-4">
+      <div>
+        <p class="lab-label">Colour</p>
+        <div class="logo-tile panel"><a class="logo" href="#brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="word">TERRALUME<small>CLOUD</small></span></a></div>
+      </div>
+      <div>
+        <p class="lab-label">Mono</p>
+        <div class="logo-tile panel"><a class="logo" href="#brand" style="--m-gap:#fff"><svg class="mark mark--mono" style="--m-gap:#fff" aria-hidden="true"><use href="#mark"/></svg><span class="word">TERRALUME<small>CLOUD</small></span></a></div>
+      </div>
+      <div>
+        <p class="lab-label">White on sky</p>
+        <div class="logo-tile panel sky"><a class="logo logo--white" href="#brand"><svg class="mark mark--white" aria-hidden="true"><use href="#mark"/></svg><span class="word">TERRALUME<small>CLOUD</small></span></a></div>
+      </div>
+      <div>
+        <p class="lab-label">On night</p>
+        <div class="logo-tile panel night"><a class="logo logo--white" href="#brand"><svg class="mark mark--night" aria-hidden="true"><use href="#mark"/></svg><span class="word">TERRALUME<small>CLOUD</small></span></a></div>
+      </div>
+    </div>
+    <p class="lab-label" style="margin-top:32px">Favicon sizes (mark only)</p>
+    <div class="row">
+      <div class="fav" style="width:64px;height:64px"><svg class="mark mark--white" width="48" height="48" aria-hidden="true"><use href="#mark"/></svg></div>
+      <div class="fav" style="width:32px;height:32px"><svg class="mark mark--white" width="26" height="26" aria-hidden="true"><use href="#mark"/></svg></div>
+      <div class="fav" style="width:16px;height:16px;border-radius:3px"><svg class="mark mark--white" width="14" height="14" aria-hidden="true"><use href="#mark"/></svg></div>
+      <svg class="mark" width="96" height="96" aria-hidden="true"><use href="#mark"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 2 COLOUR -->
+<section class="lab-sec" id="colour">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">02 · Colour</p>
+      <h2>A day in the sky</h2>
+      <p class="note">Contrast ratios are calculated live from the tokens. Two fixes from the PLAN draft are already in: <code>--sun</code> always takes ink text (white on sun is only 2.1:1), success text uses a darker green <code>#177A55</code> (the draft <code>#1F9D6B</code> is 3.4:1 with white), and the Telegram button uses a darkened Telegram blue <code>#1A74A8</code> (brand <code>#229ED9</code> is 3.0:1).</p>
+    </header>
+    <p class="lab-label">Page sky, top to bottom</p>
+    <div class="sky-day">
+      <div style="background:var(--g-dawn)">Dawn<br>hero</div>
+      <div style="background:var(--g-day)">Day<br>content</div>
+      <div style="background:var(--g-dusk);color:var(--ink)">Dusk<br>how it works</div>
+      <div style="background:var(--g-night);color:#fff">Night<br>sky map</div>
+      <div style="background:var(--g-sunrise);color:#fff">Sunrise<br>final CTA</div>
+    </div>
+    <p class="lab-label" style="margin-top:32px">Tokens</p>
+    <div class="grid-4" id="swatches"></div>
+  </div>
+</section>
+
+<!-- 3 TYPE -->
+<section class="lab-sec" id="type">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">03 · Type</p>
+      <h2>Outfit for headings, Inter for reading, JetBrains Mono for data</h2>
+    </header>
+    <div class="type-row"><p class="lab-label">Display 60</p><p style="font:600 var(--fs-display)/1.05 var(--font-head);letter-spacing:var(--track-head)">Every cloud. One clear sky.</p></div>
+    <div class="type-row"><p class="lab-label">H1 44</p><h3 style="font-size:var(--fs-h1)">Mainland China access, without the guesswork</h3></div>
+    <div class="type-row"><p class="lab-label">H2 32</p><h3 style="font-size:var(--fs-h2)">Cloudy right now?</h3></div>
+    <div class="type-row"><p class="lab-label">H3 24</p><h3 style="font-size:var(--fs-h3)">Start with one workload</h3></div>
+    <div class="type-row"><p class="lab-label">H4 20</p><h4 style="font-size:var(--fs-h4)">Cost reports in every plan</h4></div>
+    <div class="type-row"><p class="lab-label">Body 16</p><p style="max-width:62ch">We plan, move, run and protect your cloud across seven platforms. You get one team in Hong Kong, one monthly report, and a clear answer when something breaks.</p></div>
+    <div class="type-row"><p class="lab-label">Small 14</p><p style="font-size:var(--fs-small);color:var(--ink-2)">We reply within 1 business day, Monday to Friday, 9:00–18:00 HKT.</p></div>
+    <div class="type-row"><p class="lab-label">Eyebrow 12</p><p class="eyebrow">Hong Kong · Multi-cloud for Asia-Pacific</p></div>
+    <div class="type-row"><p class="lab-label">Mono data</p><p style="font:500 .9375rem var(--font-mono)">ap-east-1 · cn-hongkong · asia-east2 · ap-hongkong</p></div>
+  </div>
+</section>
+
+<!-- 4 ICONS -->
+<section class="lab-sec" id="icons">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">04 · Icons</p>
+      <h2>One cloud, seven meanings</h2>
+      <p class="note">Every service icon is the same cloud with a small sign inside, so the set feels like a family. Line icons, 24px grid, 1.75 stroke, rounded caps. Shown at 32px here, with the 24px version in the cards below.</p>
+    </header>
+    <div class="grid-4" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">
+      <div class="icon-cell"><svg class="icon"><use href="#i-migration"/></svg>Migration</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-managed"/></svg>Managed Cloud</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-finops"/></svg>FinOps</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-security"/></svg>Edge Security</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-ai"/></svg>AI &amp; GPU</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-china"/></svg>China Access</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-billing"/></svg>Accounts &amp; Billing</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-owner"/></svg>Pain: no owner</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-rising"/></svg>Pain: rising bill</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-locked"/></svg>Pain: locked in</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-telegram"/></svg>Telegram</div>
+      <div class="icon-cell"><svg class="icon"><use href="#i-mail"/></svg>Email</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 BUTTONS -->
+<section class="lab-sec" id="buttons">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">05 · Buttons</p>
+      <h2>One main action per view</h2>
+      <p class="note"><strong>Primary</strong> (sky) is the default CTA. <strong>Sun</strong> is the accent CTA, used only once per page, in the hero or the final band. Hover any button to see its state; tab through to see the focus ring.</p>
+      <p class="note"><strong>Decided:</strong> sun for "Book a free consultation" in the hero and the final band; sky everywhere else. Glass variants are in section 13.</p>
+    </header>
+    <div class="stack">
+      <div class="panel">
+        <p class="lab-label">Variants · on day</p>
+        <div class="row">
+          <a class="btn btn--sun" href="#buttons">Book a free consultation <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--primary" href="#buttons">Book a consultation</a>
+          <a class="btn btn--secondary" href="#buttons">See services</a>
+          <a class="btn btn--telegram" href="#buttons"><svg class="icon"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+          <a class="btn btn--ghost" href="#buttons"><svg class="icon"><use href="#i-mail"/></svg>Email us</a>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="lab-label">Sizes &amp; states</p>
+        <div class="row">
+          <a class="btn btn--primary btn--lg" href="#buttons">Large 56</a>
+          <a class="btn btn--primary" href="#buttons">Default 48</a>
+          <a class="btn btn--primary btn--sm" href="#buttons">Small 40</a>
+          <a class="btn btn--primary is-focus" href="#buttons">Focus</a>
+          <button class="btn btn--primary" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="panel night on-night">
+        <p class="lab-label" style="color:#B9C7DD">On night / sunrise</p>
+        <div class="row">
+          <a class="btn btn--sun" href="#buttons">Book a free consultation <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass-dark" href="#buttons">Explore the network</a>
+          <a class="btn btn--telegram" href="#buttons"><svg class="icon"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="lab-label">Text link: says where it goes, never "Learn more"</p>
+        <a class="link-arrow" href="#buttons">Explore Cloud Migration <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CHIPS -->
+<section class="lab-sec" id="chips">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">06 · Chips &amp; tags</p>
+      <h2>Chips filter, tags label</h2>
+      <p class="note">Chips are buttons with <code>aria-pressed</code>; click them. They are used for sky-map filters and Cloud Finder answers. Tags are static: they mark who delivers a service.</p>
+    </header>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="lab-label">Chips · day</p>
+        <div class="row chip-group">
+          <button class="chip" aria-pressed="true">All clouds</button>
+          <button class="chip" aria-pressed="false">AWS</button>
+          <button class="chip" aria-pressed="false">Google Cloud</button>
+          <button class="chip" aria-pressed="false">Alibaba Cloud</button>
+          <button class="chip" aria-pressed="false">Tencent Cloud</button>
+          <button class="chip" aria-pressed="false">Huawei Cloud</button>
+          <button class="chip" aria-pressed="false">BytePlus</button>
+        </div>
+      </div>
+      <div class="panel night on-night">
+        <p class="lab-label" style="color:#B9C7DD">Chips · night (sky map filters)</p>
+        <div class="row chip-group">
+          <button class="chip" aria-pressed="true"><span class="dot"></span>All regions</button>
+          <button class="chip" aria-pressed="false"><span class="dot"></span>Greater China</button>
+          <button class="chip" aria-pressed="false"><span class="dot"></span>Southeast Asia</button>
+          <button class="chip" aria-pressed="false"><span class="dot"></span>Rest of world</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <p class="lab-label">Tags</p>
+      <div class="row">
+        <span class="tag tag--own">Terralume-delivered</span>
+        <span class="tag tag--partner">Partner-powered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 CARDS -->
+<section class="lab-sec" id="cards">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">07 · Cards</p>
+      <h2>Four card types, each with one job</h2>
+      <p class="note">All copy is a first draft in our own words, for checking length and tone. The whole service card is clickable (a stretched link), but there is only one real link inside it for screen readers.</p>
+    </header>
+
+    <p class="lab-label">Pain card · "Cloudy right now?"</p>
+    <div class="grid-3">
+      <article class="card pain-card">
+        <span class="icon-badge"><svg class="icon"><use href="#i-owner"/></svg></span>
+        <h3>Nobody owns it</h3>
+        <p>Your cloud grew one project at a time. Now no one is sure what runs where, or who to call when it stops.</p>
+      </article>
+      <article class="card pain-card">
+        <span class="icon-badge"><svg class="icon"><use href="#i-rising"/></svg></span>
+        <h3>The bill only goes up</h3>
+        <p>Idle servers, forgotten storage, machines sized for a peak that never came. Each month costs more, and no one can say why.</p>
+      </article>
+      <article class="card pain-card">
+        <span class="icon-badge"><svg class="icon"><use href="#i-locked"/></svg></span>
+        <h3>Stuck with one provider</h3>
+        <p>Moving feels too risky, so you stay, even when another cloud would be cheaper or closer to your users.</p>
+      </article>
+    </div>
+
+    <p class="lab-label" style="margin-top:40px">Service card · two tags</p>
+    <div class="grid-3">
+      <article class="card service-card">
+        <div class="top"><span class="icon-badge"><svg class="icon"><use href="#i-migration"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div>
+        <p class="eyebrow">Move</p>
+        <h3>Cloud Migration</h3>
+        <p>Move apps and data to the right cloud in planned waves, with a way back at every step.</p>
+        <a class="link-arrow" href="#cards">Explore Cloud Migration <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card service-card">
+        <div class="top"><span class="icon-badge"><svg class="icon"><use href="#i-china"/></svg></span><span class="tag tag--own">Terralume-delivered</span></div>
+        <p class="eyebrow">Move</p>
+        <h3>Mainland China Access</h3>
+        <p>ICP filing help, mainland regions and steady cross-border links, run from our Hong Kong base.</p>
+        <a class="link-arrow" href="#cards">Explore China Access <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card service-card">
+        <div class="top"><span class="icon-badge"><svg class="icon"><use href="#i-ai"/></svg></span><span class="tag tag--partner">Partner-powered</span></div>
+        <p class="eyebrow">Protect &amp; grow</p>
+        <h3>AI &amp; GPU Cloud</h3>
+        <p>GPU instances and model APIs from whichever cloud has capacity near your users this month.</p>
+        <a class="link-arrow" href="#cards">Explore AI &amp; GPU Cloud <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+    <p class="lab-label" style="margin-top:40px">Reason card · "Why Terralume" (glass, on afternoon sky)</p>
+    <div class="panel dawn">
+      <div class="grid-4">
+        <article class="card reason-card"><span class="n">01</span><h3>Advice that isn't tied to one cloud</h3><p>We work with seven providers, so we can recommend the one that fits you.</p></article>
+        <article class="card reason-card"><span class="n">02</span><h3>Start with one workload</h3><p>Prove it on something small. Move the rest only when you're ready.</p></article>
+        <article class="card reason-card"><span class="n">03</span><h3>Cost reports in every plan</h3><p>Each month you see what you spent, what changed, and what to cut.</p></article>
+        <article class="card reason-card"><span class="n">04</span><h3>A Hong Kong team in your time zone</h3><p>Real people on HKT, in English and Chinese.</p></article>
+      </div>
+    </div>
+
+    <p class="lab-label" style="margin-top:40px">Forecast card · weather-style status (use lightly)</p>
+    <div class="grid-3">
+      <article class="card forecast">
+        <div class="row"><p class="eyebrow">Forecast · Managed Cloud</p><svg class="icon sun" viewBox="0 0 40 40"><use href="#i-sun"/></svg></div>
+        <p class="cond">Clear skies</p>
+        <p class="metric num">[[SLA]] uptime target</p>
+        <p class="note">Monitored 24/7, with a monthly review call.</p>
+      </article>
+      <article class="card forecast">
+        <div class="row"><p class="eyebrow">Forecast · FinOps</p><svg class="icon sun" viewBox="0 0 40 40"><use href="#i-sun"/></svg></div>
+        <p class="cond">Costs clearing</p>
+        <p class="metric">Monthly cost report</p>
+        <p class="note">Every plan includes one. No surprise invoices.</p>
+      </article>
+      <div class="panel" style="display:grid;align-content:center">
+        <p class="note" style="color:var(--ink-2);font-size:.875rem">Rule: the weather words appear only in the card's headline. Body copy stays plain. We never put a figure on a card unless the client has confirmed it, so <code>[[SLA]]</code> stays until they do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 STATS -->
+<section class="lab-sec" id="stats">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">08 · Stat strip</p>
+      <h2>Counts up once, when it scrolls into view</h2>
+      <p class="note">Tabular numbers, so digits don't jump while they count. The "+" picks up star yellow on night. If reduced motion is on, the final numbers show straight away.</p>
+      <button class="btn btn--secondary btn--sm" id="replay" type="button">Replay count-up</button>
+    </header>
+    <div class="panel" style="margin-bottom:24px">
+      <div class="stat-strip">
+        <div class="stat"><span class="value" data-count="7">7</span><span class="label">cloud platforms</span></div>
+        <div class="stat"><span class="value"><span data-count="120">120</span><span class="plus">+</span></span><span class="label">regions</span></div>
+        <div class="stat"><span class="value"><span data-count="40">40</span><span class="plus">+</span></span><span class="label">countries</span></div>
+        <div class="stat"><span class="value" data-count="1">1</span><span class="label">team that runs it all</span></div>
+      </div>
+      <p class="ph-note">Regions and countries are sample figures. They stay as <code>[[REGIONS]]</code> / <code>[[COUNTRIES]]</code> until the client confirms them.</p>
+    </div>
+    <div class="panel night on-night">
+      <div class="stat-strip">
+        <div class="stat"><span class="value" data-count="7">7</span><span class="label">cloud platforms</span></div>
+        <div class="stat"><span class="value"><span data-count="120">120</span><span class="plus">+</span></span><span class="label">regions</span></div>
+        <div class="stat"><span class="value"><span data-count="40">40</span><span class="plus">+</span></span><span class="label">countries</span></div>
+        <div class="stat"><span class="value" data-count="1">1</span><span class="label">team that runs it all</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 FAQ -->
+<section class="lab-sec" id="faq">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">09 · FAQ</p>
+      <h2>Native accordion, no JS needed</h2>
+      <p class="note">Built on <code>&lt;details&gt;</code>, so it works without JS and with a keyboard, and screen readers announce it as expandable. The first item is open by default.</p>
+    </header>
+    <div class="faq" style="max-width:820px">
+      <details open>
+        <summary>Do we have to move everything at once?<span class="pm" aria-hidden="true"><svg class="icon" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></summary>
+        <p class="answer">No. Most clients start with one workload, often a staging site or an internal tool. You decide after the pilot whether to go further.</p>
+      </details>
+      <details>
+        <summary>Can you help us run in mainland China?<span class="pm" aria-hidden="true"><svg class="icon" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></summary>
+        <p class="answer">Yes. We help with ICP filing, choose mainland regions on Alibaba, Tencent or Huawei Cloud, and set up stable links back to Hong Kong.</p>
+      </details>
+      <details>
+        <summary>Will we still get one invoice?<span class="pm" aria-hidden="true"><svg class="icon" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></summary>
+        <p class="answer">Yes. If you buy cloud through us, every provider is billed on one monthly invoice, in HKD or USD.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FORM -->
+<section class="lab-sec" id="form">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">10 · Form fields</p>
+      <h2>Default, focus, error</h2>
+      <p class="note">Labels always sit above the field, never as placeholder only. Errors show an icon <em>and</em> text, not just red, and they are linked with <code>aria-describedby</code>. Press Send with the fields empty to see validation.</p>
+      <p class="note"><strong>Decided:</strong> 5 required (name, email, service, message, consent). Company, phone/Telegram, current cloud and spend are optional and marked so.</p>
+    </header>
+    <div class="grid-2">
+      <form class="panel stack" id="demo-form" novalidate style="gap:20px">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input class="input" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <p class="error" id="e-name"><svg class="icon"><use href="#i-alert"/></svg>Please tell us your name.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Work email</label>
+          <input class="input" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email e-email">
+          <p class="hint" id="h-email">We reply within 1 business day.</p>
+          <p class="error" id="e-email"><svg class="icon"><use href="#i-alert"/></svg>Enter an email like name@company.com.</p>
+        </div>
+        <div class="grid-2" style="gap:20px">
+          <div class="field">
+            <label for="f-company">Company <span class="opt">(optional)</span></label>
+            <input class="input" id="f-company" name="company" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone or Telegram <span class="opt">(optional)</span></label>
+            <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+852">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-service">What do you need?</label>
+          <select class="select" id="f-service" name="service" required aria-describedby="e-service">
+            <option value="">Choose a service</option>
+            <option>Cloud Migration</option><option>Managed Cloud</option><option>FinOps &amp; Cost Control</option>
+            <option>CDN, DDoS &amp; WAF</option><option>AI &amp; GPU Cloud</option><option>Mainland China Access</option>
+            <option>Cloud Accounts &amp; Billing</option><option>Not sure yet</option>
+          </select>
+          <p class="error" id="e-service"><svg class="icon"><use href="#i-alert"/></svg>Pick one. "Not sure yet" is fine.</p>
+        </div>
+        <div class="field">
+          <label for="f-cloud">Where do you run today? <span class="opt">(optional)</span></label>
+          <select class="select" id="f-cloud" name="current_cloud">
+            <option value="">Prefer not to say</option>
+            <option>AWS</option><option>Google Cloud</option><option>Alibaba Cloud</option><option>Tencent Cloud</option>
+            <option>Huawei Cloud</option><option>BytePlus</option><option>Azure or another cloud</option>
+            <option>Several clouds</option><option>Our own servers / not in the cloud yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-spend">Monthly cloud spend <span class="opt">(optional)</span></label>
+          <select class="select" id="f-spend" name="spend">
+            <option value="">Prefer not to say</option>
+            <option>Under US$2,000</option><option>US$2,000–10,000</option><option>US$10,000–50,000</option><option>Over US$50,000</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea class="textarea" id="f-msg" name="message" required aria-describedby="e-msg" placeholder="What are you running today, and what would you like to change?"></textarea>
+          <p class="error" id="e-msg"><svg class="icon"><use href="#i-alert"/></svg>A sentence or two is enough.</p>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="f-consent" required aria-describedby="e-consent"> I agree that Terralume may use these details to reply to me, as set out in the Privacy Policy (PDPO).</label>
+          <p class="error" id="e-consent"><svg class="icon"><use href="#i-alert"/></svg>We need your consent before we can reply.</p>
+        </div>
+        <button class="btn btn--primary" type="submit">Send message <svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+      </form>
+
+      <div class="stack" style="align-content:start">
+        <div class="panel">
+          <p class="lab-label">Static states for review</p>
+          <div class="stack" style="gap:20px">
+            <div class="field"><label for="s1">Default</label><input class="input" id="s1" placeholder="Jane Chan"></div>
+            <div class="field"><label for="s2">Focus</label><input class="input is-focus" id="s2" value="Jane Chan"></div>
+            <div class="field is-error"><label for="s3">Error</label><input class="input" id="s3" value="jane@" aria-invalid="true" aria-describedby="s3e"><p class="error" id="s3e"><svg class="icon"><use href="#i-alert"/></svg>Enter an email like name@company.com.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FEEDBACK -->
+<section class="lab-sec" id="feedback">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">11 · Toast &amp; breadcrumb</p>
+      <h2>Feedback and wayfinding</h2>
+    </header>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="toast" role="status">
+          <svg class="icon"><use href="#i-check"/></svg>
+          <div><strong>Message sent. It's on its way up.</strong><p>We'll reply within 1 business day. Need us sooner? Chat on Telegram.</p></div>
+          <button class="close" type="button" aria-label="Dismiss"><svg class="icon" style="width:18px;height:18px"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="toast toast--error" role="alert">
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <div><strong>That didn't go through</strong><p>Check your connection and try again, or email us directly. Your text is still in the form.</p></div>
+          <button class="close" type="button" aria-label="Dismiss"><svg class="icon" style="width:18px;height:18px"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="lab-label">Breadcrumb (inner pages)</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#feedback">Home</a></li><li><a href="#feedback">Services</a></li><li><span aria-current="page">Mainland China Access</span></li></ol></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 DIVIDERS -->
+<section class="lab-sec" id="dividers" style="border:0;padding-bottom:0">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">12 · Cloud dividers</p>
+      <h2>Three edges between sections</h2>
+      <p class="note">Each divider is filled with the colour of the <em>next</em> section, so the clouds seem to roll over the edge. <strong>Soft</strong> is for day to day, <strong>Bank</strong> for the big change into night, and <strong>Wisp</strong> above the footer.</p>
+    </header>
+  </div>
+  <div style="background:var(--sky-100);padding-top:48px"><p class="wrap lab-label">Soft · day → white</p><svg class="cloud-divider" viewBox="0 0 1440 120" style="fill:#fff" aria-hidden="true"><use href="#div-soft"/></svg></div>
+  <div style="background:#fff;padding-top:48px"><p class="wrap lab-label">Bank · day → night</p><svg class="cloud-divider" viewBox="0 0 1440 120" style="fill:var(--night-1)" aria-hidden="true"><use href="#div-bank"/></svg></div>
+  <div style="background:var(--g-night);padding-top:48px"><p class="wrap lab-label" style="color:#B9C7DD">Wisp · night → footer</p><svg class="cloud-divider" viewBox="0 0 1440 120" style="fill:var(--sky-50)" aria-hidden="true"><use href="#div-wisp"/></svg></div>
+  <div style="background:var(--sky-50);height:48px"></div>
+</section>
+
+<!-- 13 GLASS BUTTONS -->
+<section class="lab-sec" id="glass">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">13 · Glass buttons · preview</p>
+      <h2>Frosted glass, tested for contrast</h2>
+      <p class="note">Glass only works if the text stays readable over <em>whatever</em> sits behind it. So each variant has a strong tint, and the scorecard below checks it over the worst background colour, not the average. Blur only softens the background; it never makes text contrast worse than these numbers.</p>
+      <p class="note">Usage rule: <strong>light glass</strong> on dawn/day, <strong>dark glass</strong> on night/sunrise. Both pass contrast everywhere, but light glass on night turns a muddy grey (see ✗), so it's a taste rule, not an accessibility one.</p>
+      <p class="note"><strong>Decided:</strong> glass adopted for secondary buttons and icon buttons.</p>
+      <p class="note" hidden>Adopt glass for <strong>secondary</strong> buttons on the hero, night and sunrise sections? The main CTA stays solid sun / sky either way. You can also see it live in the hero preview (<code>flow.html</code>, switch at bottom right).</p>
+    </header>
+    <div class="grid-2">
+      <div class="panel glass-bg glass-bg--dawn">
+        <p class="lab-label">Dawn + clouds (hero)</p>
+        <div class="row">
+          <a class="btn btn--sun" href="#glass">Book a free consultation</a>
+          <a class="btn btn--glass" href="#glass">See services</a>
+          <a class="btn btn--glass btn--sm" href="#glass"><svg class="icon"><use href="#i-telegram"/></svg>Telegram</a>
+        </div>
+      </div>
+      <div class="panel glass-bg glass-bg--day">
+        <p class="lab-label">Day sky with a cloud behind</p>
+        <div class="row">
+          <a class="btn btn--primary" href="#glass">Book a consultation</a>
+          <a class="btn btn--glass" href="#glass">Compare clouds</a>
+          <a class="btn btn--glass-sun" href="#glass">Glass sun (option)</a>
+        </div>
+      </div>
+      <div class="panel glass-bg glass-bg--night on-night">
+        <p class="lab-label" style="color:#B9C7DD">Night + stars (sky map)</p>
+        <div class="row">
+          <a class="btn btn--sun" href="#glass">Book a free consultation</a>
+          <a class="btn btn--glass-dark" href="#glass">Explore the network</a>
+          <a class="btn btn--glass" href="#glass">Light glass on night ✗</a>
+        </div>
+      </div>
+      <div class="panel glass-bg glass-bg--sunrise on-night">
+        <p class="lab-label" style="color:#E6DCF0">Sunrise (footer CTA)</p>
+        <div class="row">
+          <a class="btn btn--sun" href="#glass">Book a free consultation</a>
+          <a class="btn btn--glass-dark" href="#glass"><svg class="icon"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+          <a class="btn btn--glass-sun" href="#glass">Glass sun (option)</a>
+        </div>
+      </div>
+    </div>
+    <p class="lab-label" style="margin-top:32px">Worst-case text contrast (tint composited over a solid background, no blur credit)</p>
+    <div class="panel" style="overflow-x:auto"><table class="score" id="glass-score"></table></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* --- Lab: ?only=cards shows one section (for screenshots) --- */
+const only = new URLSearchParams(location.search).get('only');
+if (only) { document.querySelector('.lab-head').hidden = true; document.querySelectorAll('.lab-sec').forEach(s => s.hidden = s.id !== only); }
+
+/* --- Swatches with live contrast --- */
+const tokens = [
+  ['--sky-50','Page bg'],['--sky-100','Raised / card fill'],['--sky-200','Borders'],['--sky-400','Illustration'],
+  ['--sky-600','Primary, links'],['--sky-800','Hover, accents'],['--ink','Text'],['--ink-2','Muted text'],
+  ['--sun','Accent CTA, focus'],['--dawn-1','Dawn'],['--night-1','Night'],['--star','Stars on night'],
+  ['--ok-text','Success'],['--telegram','Telegram button'],['--err-text','Error text'],['--warn','Warning (icons)'],['--dusk','Dusk'],
+];
+const css = getComputedStyle(document.documentElement);
+const lum = hex => { const c = hex.replace('#','').match(/../g).map(h => { const v = parseInt(h,16)/255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const ratio = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((m,n)=>n-m); return (x+.05)/(y+.05); };
+const ink = css.getPropertyValue('--ink').trim();
+const box = document.getElementById('swatches');
+tokens.forEach(([t,use]) => {
+  const hex = css.getPropertyValue(t).trim();
+  const w = ratio(hex,'#FFFFFF'), k = ratio(hex, ink);
+  const best = w >= k ? ['white', w] : ['ink', k];
+  const el = document.createElement('div');
+  el.className = 'swatch';
+  el.innerHTML = `<div class="chip-c" style="background:${hex}"></div><div class="meta"><strong>${use}</strong><code>${t} ${hex}</code>
+    <span class="aa ${best[1] >= 4.5 ? 'pass' : 'fail'}">Best text: ${best[0]} ${best[1].toFixed(1)}:1 ${best[1] >= 4.5 ? 'AA' : '— large only'}</span>
+    <span class="aa ${w >= 4.5 ? 'pass':'fail'}">As text on white: ${w.toFixed(1)}:1</span></div>`;
+  box.appendChild(el);
+});
+
+/* --- Chips --- */
+document.querySelectorAll('.chip-group').forEach(g => g.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  g.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+}));
+
+/* --- Count-up --- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el) {
+  const end = +el.dataset.count; if (reduce || end < 2) { el.textContent = end; return; }
+  const t0 = performance.now(), dur = 1400;
+  const tick = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+const nums = document.querySelectorAll('[data-count]');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } }), { threshold: .6 });
+nums.forEach(n => io.observe(n));
+document.getElementById('replay').addEventListener('click', () => nums.forEach(countUp));
+
+/* --- Form validation demo --- */
+const form = document.getElementById('demo-form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let first = null;
+  form.querySelectorAll('[required]').forEach(f => {
+    const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim() || (f.type === 'email' && !f.validity.valid);
+    const wrap = f.closest('.field');
+    wrap.classList.toggle('is-error', bad);
+    f.setAttribute('aria-invalid', bad);
+    if (bad && !first) first = f;
+  });
+  if (first) first.focus();
+  else { form.querySelector('button[type=submit]').textContent = 'Sent (demo)'; }
+});
+form.addEventListener('input', e => {
+  const wrap = e.target.closest('.field');
+  if (wrap && wrap.classList.contains('is-error') && (e.target.type === 'checkbox' ? e.target.checked : e.target.validity.valid && e.target.value.trim())) {
+    wrap.classList.remove('is-error'); e.target.setAttribute('aria-invalid', 'false');
+  }
+});
+
+/* --- Glass scorecard: composite tint over each background, then measure --- */
+(() => {
+  const hex = h => h.replace('#','').match(/../g).map(x => parseInt(x,16));
+  const toHex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
+  const over = (fill, a, bg) => fill.map((v,i) => a*v + (1-a)*bg[i]);
+  const variants = [
+    ['Glass (light)',  [255,255,255], .55, '#0F2440'],
+    ['Glass dark',     [10,23,48],    .60, '#FFFFFF'],
+    ['Glass sun',      [245,158,61],  .85, '#0F2440'],
+  ];
+  const bgs = [['Cloud white','#FFFFFF'],['Dawn peach','#FFC9A8'],['Day sky','#E8F2FF'],['Sky 400','#6FAEEF'],
+               ['Sky 600','#2470C9'],['Night','#0A1730'],['Sunrise amber','#F59E3D'],['Star','#FFE9A8']];
+  let html = '<thead><tr><th>Variant</th>' + bgs.map(b => `<th><span class="sw" style="background:${b[1]}"></span>${b[0]}</th>`).join('') + '</tr></thead><tbody>';
+  variants.forEach(([name, fill, a, fg]) => {
+    html += `<tr><th>${name}<small>${Math.round(a*100)}% tint · ${fg === '#FFFFFF' ? 'white' : 'ink'} text</small></th>`;
+    bgs.forEach(([, b]) => {
+      const r = ratio(toHex(over(fill, a, hex(b))), fg);
+      html += `<td class="${r >= 4.5 ? 'pass' : r >= 3 ? 'large' : 'fail'}">${r.toFixed(1)}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody><caption>Green ≥ 4.5 (AA, any text) · amber 3–4.5 (large/bold text only) · red &lt; 3 (not allowed). Button text is 16px semibold, so it needs green.</caption>';
+  document.getElementById('glass-score').innerHTML = html;
+})();
+
+/* --- Toast dismiss --- */
+document.querySelectorAll('.toast .close').forEach(b => b.addEventListener('click', () => b.closest('.toast').remove()));
+</script>
+</body>
+</html>

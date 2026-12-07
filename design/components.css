@@ -1,0 +1,317 @@
+/* Terralume Cloud — base components (Phase B, round 1)
+   Small building blocks only. Composite sections (header, hero, finder, sky map) come in round 2. */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--sky-50);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-head);
+  margin: 0;
+}
+p { margin: 0; }
+a { color: var(--sky-600); text-underline-offset: 3px; }
+a:hover { color: var(--sky-800); }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--sky-600);
+}
+.on-night .eyebrow { color: var(--star); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Icon ---------- */
+.icon {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-badge {
+  display: inline-grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 16px;
+  background: var(--sky-100); color: var(--sky-600);
+}
+
+/* ---------- Button ---------- */
+.btn {
+  --btn-bg: var(--sky-600); --btn-fg: #fff; --btn-bd: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: 0 1.5rem;
+  font: 600 1rem/1 var(--font-body);
+  color: var(--btn-fg); background: var(--btn-bg);
+  border: 1.5px solid var(--btn-bd); border-radius: var(--r-pill);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease), box-shadow var(--t) var(--ease);
+}
+.btn:hover { color: var(--btn-fg); transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn:focus-visible { border-radius: var(--r-pill); }
+.btn .icon { width: 20px; height: 20px; }
+
+.btn--primary:hover   { --btn-bg: var(--sky-800); }
+.btn--sun             { --btn-bg: var(--sun); --btn-fg: var(--ink); }
+.btn--sun:hover       { --btn-bg: var(--sun-strong); }
+.btn--secondary       { --btn-bg: var(--cloud); --btn-fg: var(--sky-600); --btn-bd: var(--sky-200); }
+.btn--secondary:hover { --btn-bd: var(--sky-600); --btn-fg: var(--sky-800); }
+.btn--ghost           { --btn-bg: transparent; --btn-fg: var(--ink); padding: 0 .75rem; }
+.btn--ghost:hover     { --btn-bg: var(--sky-100); box-shadow: none; }
+.btn--telegram        { --btn-bg: var(--telegram); }
+.btn--telegram:hover  { --btn-bg: #135A84; }
+/* ---------- Glass buttons (round 2 — PREVIEW, pending decision) ----------
+   Rule: glass is for SECONDARY actions over sky/imagery. Main CTA stays solid sun / sky.
+   Tints are strong enough that text keeps ≥ 4.5:1 over the worst background it is allowed on
+   (scorecard in the lab, section 13). */
+.btn--glass, .btn--glass-dark, .btn--glass-sun {
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+.btn--glass {
+  --btn-bg: rgba(255,255,255,.55); --btn-fg: var(--ink); --btn-bd: rgba(255,255,255,.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 20px rgba(36,112,201,.12);
+}
+.btn--glass:hover { --btn-bg: rgba(255,255,255,.78); --btn-bd: #fff; }
+.btn--glass-dark {
+  --btn-bg: rgba(10,23,48,.6); --btn-fg: #fff; --btn-bd: rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 20px rgba(5,12,28,.25);
+}
+.btn--glass-dark:hover { --btn-bg: rgba(10,23,48,.74); --btn-bd: rgba(255,255,255,.6); }
+.btn--glass-sun {
+  --btn-bg: rgba(245,158,61,.85); --btn-fg: var(--ink); --btn-bd: rgba(255,226,190,.9);
+  box-shadow: inset 0 1px 0 rgba(255,240,220,.9), 0 8px 24px rgba(224,134,42,.3);
+}
+.btn--glass-sun:hover { --btn-bg: rgba(245,158,61,.95); }
+/* No blur support → nearly solid, so text never sits on raw background */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .btn--glass      { --btn-bg: rgba(255,255,255,.9); }
+  .btn--glass-dark { --btn-bg: rgba(10,23,48,.88); }
+  .btn--glass-sun  { --btn-bg: var(--sun); }
+}
+/* User asked for less transparency → solid */
+@media (prefers-reduced-transparency: reduce) {
+  .btn--glass, .btn--glass-dark, .btn--glass-sun { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .btn--glass      { --btn-bg: #fff; }
+  .btn--glass-dark { --btn-bg: var(--night-2); }
+  .btn--glass-sun  { --btn-bg: var(--sun); }
+}
+/* Windows high contrast: backgrounds are dropped, so keep a real border */
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }
+}
+
+.btn--sm { min-height: 40px; padding: 0 1.125rem; font-size: .875rem; }
+.btn--lg { min-height: 56px; padding: 0 2rem; font-size: 1.0625rem; }
+.btn[disabled], .btn[aria-disabled="true"] {
+  --btn-bg: var(--sky-100); --btn-fg: #7C8DA6; --btn-bd: transparent;
+  cursor: not-allowed; transform: none; box-shadow: none;
+}
+.btn .arrow { transition: transform var(--t) var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* Text link with arrow (replaces "Learn more") */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: .375rem;
+  font-weight: 600; text-decoration: none;
+}
+.link-arrow:hover { text-decoration: underline; }
+.link-arrow .icon { width: 18px; height: 18px; transition: transform var(--t) var(--ease); }
+.link-arrow:hover .icon { transform: translateX(3px); }
+
+/* ---------- Chip ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: .375rem;
+  min-height: 36px; padding: 0 .875rem;
+  font: 500 .875rem/1 var(--font-body);
+  color: var(--ink-2); background: var(--cloud);
+  border: 1.5px solid var(--sky-200); border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+}
+.chip:hover { border-color: var(--sky-400); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--sky-600); border-color: var(--sky-600); color: #fff; }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.on-night .chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); color: #C9D6EA; }
+.on-night .chip:hover { border-color: rgba(255,255,255,.5); color: #fff; }
+.on-night .chip[aria-pressed="true"] { background: var(--star); border-color: var(--star); color: var(--night-1); }
+
+/* Tag: static label, not interactive */
+.tag {
+  display: inline-flex; align-items: center; gap: .375rem;
+  padding: .25rem .625rem; border-radius: var(--r-pill);
+  font: 500 .75rem/1.4 var(--font-body);
+}
+.tag--own     { background: var(--sky-100); color: var(--sky-800); }
+.tag--partner { background: var(--dawn-2);  color: #7A3E0C; }
+
+/* ---------- Card base ---------- */
+.card {
+  position: relative;
+  background: var(--cloud);
+  border: 1px solid var(--sky-200);
+  border-radius: var(--r-card);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.card h3 { font-size: var(--fs-h4); }
+.card p  { color: var(--ink-2); }
+.card .eyebrow { color: var(--sky-600); }
+.card[class*="-card"], .card.forecast { align-content: start; }
+
+/* Pain card — "cloudy" problems. Muted, slightly grey sky. */
+.pain-card { background: linear-gradient(180deg, #EEF2F8, var(--cloud) 70%); display: grid; gap: 14px; }
+.pain-card .icon-badge { background: #E1E7F0; color: #5B6B82; }
+
+/* Service card — clickable whole card, real link inside */
+.service-card {
+  display: grid; gap: 14px; align-content: start;
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.service-card:hover, .service-card:focus-within { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--sky-400); }
+.service-card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.service-card .link-arrow::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
+.service-card .link-arrow:focus-visible { box-shadow: none; }
+.service-card .link-arrow:focus-visible::after { box-shadow: var(--focus); }
+
+/* Reason card — numbered, no box shadow, lives on afternoon sky */
+.reason-card { background: var(--glass); backdrop-filter: blur(var(--glass-blur)); box-shadow: none; display: grid; gap: 10px; }
+.reason-card .n { font: 500 .8125rem/1 var(--font-mono); color: var(--sky-600); }
+
+/* Forecast card — weather-style status. Used lightly. */
+.forecast {
+  display: grid; gap: 6px;
+  background: var(--g-day); border-color: var(--sky-200);
+}
+.forecast .row { display: flex; justify-content: space-between; align-items: center; }
+.forecast .cond { font: 600 1.5rem/1.1 var(--font-head); letter-spacing: var(--track-head); color: var(--ink); margin-top: 6px; }
+.forecast .metric { font: 500 .9375rem/1.4 var(--font-mono); color: var(--sky-800); }
+.forecast .note { font-size: .8125rem; color: var(--ink-2); }
+.forecast .sun { width: 40px; height: 40px; color: var(--sun); }
+.forecast .sun circle { fill: var(--sun); stroke: none; }
+
+/* ---------- Stat strip ---------- */
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+.stat { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--sky-200); }
+.stat .value { font: 600 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--font-head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: .9375rem; color: var(--ink-2); }
+.on-night .stat { border-top-color: rgba(255,233,168,.25); }
+.on-night .stat .value { color: #fff; }
+.on-night .stat .value .plus { color: var(--star); }
+.on-night .stat .label { color: #B9C7DD; }
+@media (max-width: 900px) { .stat-strip { grid-template-columns: repeat(2, 1fr); row-gap: 32px; } }
+
+/* ---------- FAQ (native details/summary) ---------- */
+.faq { border-top: 1px solid var(--sky-200); }
+.faq details { border-bottom: 1px solid var(--sky-200); }
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 22px 4px;
+  font: 600 1.125rem/1.35 var(--font-head);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--sky-600); }
+.faq .pm {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--sky-100); color: var(--sky-600);
+  transition: transform var(--t) var(--ease), background var(--t) var(--ease);
+}
+.faq details[open] .pm { transform: rotate(45deg); background: var(--sky-600); color: #fff; }
+.faq .answer { padding: 0 56px 24px 4px; color: var(--ink-2); max-width: 68ch; }
+
+/* ---------- Form field ---------- */
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: .9375rem; }
+.field .opt { font-weight: 400; color: var(--ink-2); }
+.field .hint { font-size: .8125rem; color: var(--ink-2); }
+.input, .select, .textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  font: 400 1rem/1.4 var(--font-body); color: var(--ink);
+  background: var(--cloud);
+  border: 1.5px solid var(--sky-200); border-radius: var(--r-input);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.textarea { min-height: 120px; resize: vertical; }
+.select {
+  appearance: none; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234A5E7A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.input::placeholder, .textarea::placeholder { color: #8A99AF; }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--sky-400); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none; border-color: var(--sky-600);
+  box-shadow: 0 0 0 4px rgba(36,112,201,.18);
+}
+.field.is-error .input, .field.is-error .select, .field.is-error .textarea { border-color: var(--err); }
+.field.is-error .input:focus { box-shadow: 0 0 0 4px rgba(210,70,60,.16); }
+.field .error { display: none; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 500; color: var(--err-text); }
+.field.is-error .error { display: flex; }
+.field .error .icon { width: 16px; height: 16px; }
+
+.field .check { font-weight: 400; font-size: .875rem; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: .875rem; color: var(--ink-2); cursor: pointer; }
+.check input {
+  appearance: none; flex: none; margin: 2px 0 0;
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 1.5px solid var(--sky-400); background: var(--cloud); cursor: pointer;
+  display: grid; place-items: center;
+}
+.check input:checked { background: var(--sky-600); border-color: var(--sky-600); }
+.check input:checked::after {
+  content: ""; width: 10px; height: 6px; margin-top: -2px;
+  border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  display: flex; gap: 12px; align-items: flex-start;
+  max-width: 420px; padding: 16px 18px;
+  background: var(--cloud); border-radius: 16px;
+  border: 1px solid var(--sky-200); border-left: 4px solid var(--ok);
+  box-shadow: var(--shadow-lg);
+}
+.toast--error { border-left-color: var(--err); }
+.toast .icon { color: var(--ok-text); margin-top: 2px; }
+.toast--error .icon { color: var(--err-text); }
+.toast strong { display: block; font-family: var(--font-head); font-size: 1.0625rem; }
+.toast p { font-size: .875rem; color: var(--ink-2); }
+.toast .close { margin-left: auto; background: none; border: 0; padding: 4px; color: var(--ink-2); cursor: pointer; border-radius: 8px; }
+.toast .close:hover { background: var(--sky-100); color: var(--ink); }
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: .875rem; }
+.breadcrumb li:not(:last-child)::after { content: "/"; margin-left: 8px; color: var(--sky-400); }
+.breadcrumb a { color: var(--ink-2); text-decoration: none; }
+.breadcrumb a:hover { color: var(--sky-600); text-decoration: underline; }
+.breadcrumb [aria-current] { color: var(--ink); font-weight: 500; }
+
+/* ---------- Cloud divider ---------- */
+.cloud-divider { display: block; width: 100%; height: auto; margin-bottom: -1px; }
+
+/* ---------- Logo ---------- */
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.logo svg { width: 40px; height: 40px; }
+.logo .word { font: 600 1.25rem/1 var(--font-head); letter-spacing: .06em; }
+.logo .word small { display: block; margin-top: 3px; font: 500 .5625rem/1 var(--font-mono); letter-spacing: .32em; color: var(--ink-2); }
+.logo--white { color: #fff; }
+.logo--white .word small { color: rgba(255,255,255,.75); }
