@@ -8,6 +8,7 @@
   --sky-200: #CFE3FB;
   --sky-400: #6FAEEF;
   --sky-600: #2470C9;   /* 4.96:1 on white — OK for text + buttons */
+  --sky-700: #1B5FB4;   /* 4.1:1 on the hero's bluest band (#B9D5F3), 6.4:1 on white */
   --sky-800: #163F75;
 
   /* Text */
