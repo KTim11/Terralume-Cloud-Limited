@@ -351,6 +351,16 @@ button.nav-link { border: 0; background: none; cursor: pointer; }
   .legal-other { display: none; }   /* the footer already lists the other policies */
 }
 
+/* Services in the header: the word is a link to the Services page, the chevron opens the menu.
+   Hover (on devices with a mouse) still opens the menu over either part. */
+.mega-pair { display: inline-flex; align-items: center; border-radius: var(--r-pill); transition: background var(--t-fast); }
+.mega-pair .nav-link--svc { padding-right: 2px; }
+.mega-pair .mega-toggle { padding: 10px 12px 10px 4px; }
+.mega-pair:hover, .mega-pair:has([aria-expanded="true"]) { background: rgba(255,255,255,.75); }
+.mega-pair .nav-link:hover, .mega-pair .nav-link[aria-expanded="true"] { background: none; }
+.mega-foot { justify-content: flex-end; }   /* one link left: "Not sure? Try the Cloud Finder" */
+.nowrap { white-space: nowrap; }
+
 /* ================= 404: "You've drifted off course" ================= */
 .page-hero.lost { min-height: min(100svh, 880px); display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-bottom: 96px; }
 .lost .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: clamp(32px, 5vw, 72px); }

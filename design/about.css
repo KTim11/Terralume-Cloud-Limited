@@ -1,0 +1,82 @@
+/* Terralume — About page (about.html), "editorial" layout
+   Calm and typographic, like a consulting firm: numbered sections, a sticky index on the left,
+   thin rules instead of boxes, one accent colour. */
+
+/* Hero: text plus a row of key figures */
+.aa-hero h1 { max-width: 15ch; }
+.aa-stats {
+  justify-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 28px 0 0;
+  border-radius: 24px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.95);
+}
+.aa-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 22px 24px; }
+.aa-stats > div + div { box-shadow: inset 1px 0 0 var(--sky-200); }
+.aa-stats dd { margin: 0; font: 400 clamp(2rem, 1.6rem + 1.2vw, 2.75rem)/1 var(--font-display); color: var(--sky-800); }
+.aa-stats dt { font-size: .875rem; line-height: 1.4; color: #3D5170; }
+
+/* Two-column layout: sticky index + content */
+.aa-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.aa-index { position: sticky; top: 112px; display: grid; gap: 14px; }
+.aa-index .small-label { color: var(--ink-2); }
+.aa-index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.aa-index a {
+  display: flex; gap: 12px; padding: 9px 12px; border-radius: 12px; text-decoration: none;
+  color: var(--ink-2); font-size: .9375rem; transition: background var(--t) var(--ease), color var(--t) var(--ease);
+}
+.aa-index a span { font: 500 .75rem/1.7 var(--font-mono); color: var(--sky-600); }
+.aa-index a:hover { background: rgba(255,255,255,.7); color: var(--ink); }
+.aa-index a[aria-current="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+.aa-body { display: grid; }
+.aa-sec { display: grid; gap: 18px; padding: 56px 0; box-shadow: inset 0 1px 0 var(--sky-200); scroll-margin-top: 96px; }
+.aa-sec:first-child { padding-top: 0; box-shadow: none; }
+.aa-num { font: 500 .8125rem/1 var(--font-mono); letter-spacing: var(--track-eyebrow); color: var(--sky-600); }
+.aa-sec h2 { font-size: var(--fs-h1); max-width: 22ch; }
+.aa-intro { color: var(--ink-2); font-size: 1.0625rem; max-width: 60ch; }
+.aa-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; color: var(--ink-2); font-size: 1.0625rem; }
+
+/* Mission and vision: two quiet statements with an accent rule */
+.aa-statements { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 6px; }
+.aa-statements figure { margin: 0; display: grid; gap: 12px; padding-left: 24px; box-shadow: inset 3px 0 0 var(--sun); }
+.aa-statements figure + figure { box-shadow: inset 3px 0 0 var(--sky-600); }
+.aa-statements figcaption { font: 600 .75rem/1 var(--font-mono); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--ink-2); }
+.aa-statements blockquote { margin: 0; font: 400 1.3125rem/1.55 var(--font-body); letter-spacing: -0.005em; color: var(--ink); }
+
+/* Principles and expertise: 2 × 2 list, no boxes */
+.aa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 6px 0 0; }
+.aa-grid > div { display: grid; gap: 8px; padding: 22px 0; box-shadow: inset 0 -1px 0 var(--sky-100); }
+.aa-grid dt { display: flex; align-items: center; gap: 12px; font: 600 1.0625rem/1.3 var(--font-head); color: var(--ink); }
+.aa-grid dt .icon { width: 22px; height: 22px; color: var(--sky-600); }
+.aa-grid dd { margin: 0 0 0 34px; color: var(--ink-2); font-size: .9375rem; }
+
+/* Approach: ordered rows */
+.aa-stages { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
+.aa-stages li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 22px 0; box-shadow: inset 0 -1px 0 var(--sky-100); }
+.aa-sn { font: 500 .8125rem/1 var(--font-mono); letter-spacing: .06em; color: var(--sky-600); text-transform: uppercase; }
+.aa-stages h3 { font-size: var(--fs-h4); margin-bottom: 6px; }
+.aa-stages p { color: var(--ink-2); font-size: .9375rem; max-width: 56ch; }
+.aa-tag { padding: 5px 12px; border-radius: var(--r-pill); background: var(--sky-100); color: var(--sky-800); font-size: .75rem; font-weight: 500; white-space: nowrap; }
+
+/* Company information: a formal two-column table */
+.aa-table { display: grid; grid-template-columns: 220px minmax(0, 1fr); margin: 6px 0 0; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--sky-200); }
+.aa-table dt, .aa-table dd { margin: 0; padding: 14px 20px; font-size: .9375rem; }
+.aa-table dt { color: var(--ink-2); background: var(--sky-50); }
+.aa-table dd { font-weight: 500; }
+.aa-table dt:not(:first-of-type), .aa-table dd:not(:first-of-type) { box-shadow: inset 0 1px 0 var(--sky-100); }
+.aa-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 24px; }
+
+@media (max-width: 1000px) {
+  .aa-layout { grid-template-columns: 1fr; }
+  .aa-index { display: none; }
+  .aa-stats { grid-template-columns: 1fr 1fr; }
+  .aa-stats > div:nth-child(3) { box-shadow: inset 0 1px 0 var(--sky-200); }
+  .aa-stats > div:nth-child(4) { box-shadow: inset 1px 0 0 var(--sky-200), inset 0 1px 0 var(--sky-200); }
+}
+@media (max-width: 700px) {
+  .aa-cols, .aa-statements, .aa-grid { grid-template-columns: 1fr; }
+  .aa-stages li { grid-template-columns: 1fr; gap: 8px; }
+  .aa-tag { justify-self: start; }
+  .aa-table { grid-template-columns: 1fr; }
+  .aa-table dt { padding-bottom: 4px; box-shadow: inset 0 1px 0 var(--sky-100); }
+  .aa-table dd { padding-top: 4px; box-shadow: none !important; }
+  .aa-table dt:first-of-type { box-shadow: none; }
+}

@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="description" content="Terralume is a Hong Kong multi-cloud team. Terra is ground, lume is light: we bring the cloud back down to earth.">
+<meta name="description" content="Terralume Cloud Limited is a Hong Kong cloud services provider helping businesses plan, migrate, manage and optimise infrastructure across seven cloud platforms.">
 <!-- LAB ONLY: Google Fonts for quick preview. The real site self-hosts woff2 (PLAN §6: no CDN). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="about.css">
 </head>
 <body>
 
@@ -75,12 +76,12 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <nav class="main-nav" aria-label="Main">
       <ul>
         <li class="has-mega">
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega" data-mega-btn>Services <svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <span class="mega-pair"><a class="nav-link nav-link--svc" href="services.html">Services</a><button class="nav-link mega-toggle" type="button" aria-expanded="false" aria-controls="mega" data-mega-btn aria-label="Show the services menu"><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button></span>
           <div class="mega" id="mega" hidden>
             <div class="mega-puffs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="mega-body">
               <div class="mega-groups"><div class="mega-group"><p class="mega-label">Move</p><ul><li><a class="mega-item" href="services.html#migration"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg></span><span><strong>Cloud Migration</strong><small>Planned moves, with a way back</small></span></a></li><li><a class="mega-item" href="services.html#china-access"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><span><strong>Mainland China Access</strong><small>ICP filing and mainland regions</small></span></a></li></ul></div><div class="mega-group"><p class="mega-label">Run</p><ul><li><a class="mega-item" href="services.html#managed-cloud"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg></span><span><strong>Managed Cloud</strong><small>Monitoring, patching and on-call</small></span></a></li><li><a class="mega-item" href="services.html#finops"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><span><strong>FinOps &amp; Cost Control</strong><small>Find and cut the waste</small></span></a></li><li><a class="mega-item" href="services.html#accounts-billing"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg></span><span><strong>Accounts &amp; Billing</strong><small>Seven clouds, one invoice</small></span></a></li></ul></div><div class="mega-group"><p class="mega-label">Protect &amp; grow</p><ul><li><a class="mega-item" href="services.html#edge-security"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg></span><span><strong>Edge Security</strong><small>CDN, DDoS and web firewall</small></span></a></li><li><a class="mega-item" href="services.html#ai-gpu"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><span><strong>AI &amp; GPU Cloud</strong><small>GPUs and model APIs</small></span></a></li></ul></div></div>
-              <div class="mega-foot"><a class="link-arrow" href="services.html">See all seven services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="index.html#finder">Not sure? Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="mega-foot"><a class="link-arrow" href="index.html#finder">Not sure? Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
           </div>
         </li>
@@ -110,112 +111,68 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
   </nav>
 </header>
 
-<main id="main">
+<main id="main" class="ab-a">
 
-<section class="page-hero" id="top" aria-labelledby="page-title">
-  <div class="ph-cloud ph-cloud--1" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div><div class="ph-cloud ph-cloud--2" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div><div class="ph-cloud ph-cloud--3" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div>
+<section class="page-hero aa-hero" id="top" aria-labelledby="page-title">
+  <div class="ph-cloud ph-cloud--1" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div><div class="ph-cloud ph-cloud--3" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div>
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">About us</span></li></ol></nav>
-    <p class="eyebrow">About Terralume</p>
-    <h1 id="page-title">We bring the cloud back down to earth</h1>
-    <p class="lede">A Hong Kong team that plans, moves and runs cloud for companies across China and Asia-Pacific, on seven platforms, in plain words.</p>
-    
+    <p class="eyebrow">About us</p>
+    <h1 id="page-title">Your <span class="nowrap">multi-cloud</span> partner in Hong Kong</h1>
+    <p class="lede">Terralume Cloud Limited helps businesses in Hong Kong, mainland China and Asia-Pacific plan, migrate, manage and optimise their cloud infrastructure across seven leading platforms.</p>
+    <dl class="aa-stats"><div><dt>Incorporated in Hong Kong</dt><dd>2025</dd></div><div><dt>Cloud platforms supported</dt><dd>7</dd></div><div><dt>Markets served: Hong Kong, mainland China and Asia-Pacific</dt><dd>3</dd></div><div><dt>Dedicated point of contact for every client</dt><dd>1</dd></div></dl>
   </div>
 </section>
 
-<section class="band" aria-labelledby="story-title">
-  <div class="wrap story">
-    <div class="story-art" aria-hidden="true">
-      <svg viewBox="0 0 200 160">
-        <defs><clipPath id="above-horizon"><rect x="0" y="0" width="200" height="130"/></clipPath></defs>
-        <g clip-path="url(#above-horizon)"><circle class="sun" cx="130" cy="55" r="27" style="fill:var(--sun)"/></g>
-        <g class="cloud-g"><path transform="translate(14 8) scale(3.4)" d="M13 36h22a9 9 0 0 0 1-17.94A12 12 0 0 0 12.6 19 8.5 8.5 0 0 0 13 36z" style="fill:#fff;stroke:#F4E3D3;stroke-width:.6"/></g>
-        <path d="M10 130h180" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>
-      </svg>
-    </div>
-    <div class="story-text">
-      <p class="eyebrow">Our name</p>
-      <h2 id="story-title">Ground and light</h2>
-      <div class="word-split"><span><b>Terra</b><small>ground</small></span><span><b>+</b><small>&nbsp;</small></span><span><b>Lume</b><small>light</small></span></div>
-      <p>Cloud can feel far away: hard to see, hard to price, hard to own. We started Terralume to bring it back down to earth, with clear plans, plain reports and a team you can call.</p>
-      <p>The light is the clarity. Knowing what you run, what it costs and why, every month.</p>
-    </div>
-  </div>
-</section>
+<div class="band">
+  <div class="wrap aa-layout">
+    <nav class="aa-index" aria-label="On this page">
+      <p class="small-label">On this page</p>
+      <ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#mission"><span>02</span>Mission and vision</a></li><li><a href="#principles"><span>03</span>Principles</a></li><li><a href="#approach"><span>04</span>Our approach</a></li><li><a href="#expertise"><span>05</span>Expertise</a></li><li><a href="#company"><span>06</span>Company information</a></li></ol>
+    </nav>
+    <div class="aa-body">
 
-<section class="band" aria-labelledby="mission-title">
-  <div class="wrap mission">
-    <p class="eyebrow" id="mission-title">Our mission</p>
-    <blockquote>Every company in Asia should be able to use <em>any cloud</em>, without needing a cloud team of its own.</blockquote>
-  </div>
-</section>
+      <section class="aa-sec" id="overview" aria-labelledby="overview-t">
+        <p class="aa-num">01</p><h2 id="overview-t">Who we are</h2>
+        <div class="aa-cols"><p>Terralume Cloud Limited is a cloud services provider incorporated in Hong Kong. We work across AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus, giving clients a single partner for cloud accounts, architecture, operations and billing.</p><p>Our name reflects our approach: <em>terra</em>, the ground, and <em>lume</em>, light. We keep every cloud decision grounded in business needs, and bring clarity to what our clients run, what it costs and why.</p></div>
+      </section>
 
-<section class="band" aria-labelledby="values-title">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">What we believe</p><h2 id="values-title">How we behave when it matters</h2></div>
-    <div class="about-cards"><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg></span><h3>Plain words</h3><p>No jargon walls. If we can’t explain it simply, we haven’t understood it well enough yet.</p></article><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-neutral"/></svg></span><h3>Advice before sales</h3><p>We recommend what fits, even when that means a smaller bill for you.</p></article><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg></span><h3>Small, safe steps</h3><p>Every change has a plan, a test and a way back.</p></article><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h3>We own the outcome</h3><p>When something breaks, we don’t point at the provider. We fix it, then explain what happened.</p></article></div>
-  </div>
-</section>
+      <section class="aa-sec" id="mission" aria-labelledby="mission-t">
+        <p class="aa-num">02</p><h2 id="mission-t">Mission and vision</h2>
+        <div class="aa-statements">
+          <figure><figcaption>Our mission</figcaption><blockquote>To give every business in Asia access to the right cloud, with the expertise and accountability of a dedicated cloud team.</blockquote></figure>
+          <figure><figcaption>Our vision</figcaption><blockquote>To be the most trusted multi-cloud partner for companies operating across Hong Kong, mainland China and the wider Asia-Pacific region.</blockquote></figure>
+        </div>
+      </section>
 
-<section class="band" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">How we work</p><h2 id="how-title">Four steps. Stop after any of them.</h2><p>Each step ends with something you keep, so you can pause or walk away.</p></div>
-    <div class="flight flight--light" data-flight>
-      <svg class="flight-path" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <mask id="fl-draw" maskUnits="userSpaceOnUse" x="-20" y="-40" width="1240" height="240">
-            <path class="fl-reveal" pathLength="1" d="M0 118 C60 112 110 96 150 80 C250 40 350 120 450 80 C550 40 650 120 750 80 C850 40 950 120 1050 80 C1110 56 1150 40 1196 22"/>
-          </mask>
-        </defs>
-        <path class="fl-line" mask="url(#fl-draw)" d="M0 118 C60 112 110 96 150 80 C250 40 350 120 450 80 C550 40 650 120 750 80 C850 40 950 120 1050 80 C1110 56 1150 40 1196 22"/>
-      </svg>
-      <svg class="icon fl-plane" aria-hidden="true"><use href="#i-plane"/></svg>
-      <ol class="steps">
-        <li class="step"><span class="wp" aria-hidden="true"></span><article class="step-card"><p class="step-n">Step 1</p><h3>Talk</h3><p>A free call. Tell us what you run, what hurts and where you want to be.</p><span class="step-tag">Free · 30 minutes</span></article></li>
-        <li class="step"><span class="wp" aria-hidden="true"></span><article class="step-card"><p class="step-n">Step 2</p><h3>Assess</h3><p>We look at your setup and your bills, then send a written plan: costs, risks and the right cloud for each part.</p><span class="step-tag">Written plan you keep</span></article></li>
-        <li class="step"><span class="wp" aria-hidden="true"></span><article class="step-card"><p class="step-n">Step 3</p><h3>Pilot</h3><p>We move or fix one workload first, so you can judge the result before you commit to more.</p><span class="step-tag">One workload</span></article></li>
-        <li class="step"><span class="wp" aria-hidden="true"></span><article class="step-card"><p class="step-n">Step 4</p><h3>Run &amp; review</h3><p>We run it day to day and meet you every month to go over cost, uptime and what's next.</p><span class="step-tag">Monthly review</span></article></li>
-      </ol>
+      <section class="aa-sec" id="principles" aria-labelledby="principles-t">
+        <p class="aa-num">03</p><h2 id="principles-t">The standards we hold ourselves to</h2>
+        <dl class="aa-grid"><div><dt><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>Transparency</dt><dd>Clear proposals, itemised billing and monthly reporting, so clients always know what they are paying for and why.</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-neutral"/></svg>Independent advice</dt><dd>We recommend the platform that best fits each workload, drawing on our experience across seven providers.</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg>Controlled delivery</dt><dd>Every change is planned, tested and supported by a documented rollback procedure.</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Accountability</dt><dd>One point of responsibility. When an issue arises, we resolve it and provide a full written account.</dd></div></dl>
+      </section>
+
+      <section class="aa-sec" id="approach" aria-labelledby="approach-t">
+        <p class="aa-num">04</p><h2 id="approach-t">A structured, <span class="nowrap">four-stage</span> engagement</h2>
+        <p class="aa-intro">Each stage has defined deliverables, so you can review progress and decide on next steps at every point.</p>
+        <ol class="aa-stages"><li><span class="aa-sn">Stage 1</span><div><h3>Consultation</h3><p>An initial meeting to understand your current environment, challenges and business objectives.</p></div><span class="aa-tag">Complimentary · 30 minutes</span></li><li><span class="aa-sn">Stage 2</span><div><h3>Assessment</h3><p>A review of your architecture and billing, followed by a written proposal covering cost, risk and the recommended platform for each workload.</p></div><span class="aa-tag">Written proposal</span></li><li><span class="aa-sn">Stage 3</span><div><h3>Pilot</h3><p>We migrate or optimise a single workload first, so results can be evaluated before a wider rollout.</p></div><span class="aa-tag">Single workload</span></li><li><span class="aa-sn">Stage 4</span><div><h3>Ongoing management</h3><p>Day-to-day operations, with monthly reviews of cost, availability and the road ahead.</p></div><span class="aa-tag">Monthly review</span></li></ol>
+      </section>
+
+      <section class="aa-sec" id="expertise" aria-labelledby="expertise-t">
+        <p class="aa-num">05</p><h2 id="expertise-t">Specialist teams, one point of contact</h2>
+        <p class="aa-intro">Each client has a dedicated account manager, supported by specialists in three further areas.</p>
+        <dl class="aa-grid"><div><dt><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Account management</dt><dd>A dedicated contact for your environment, contracts and invoicing. Your first call for anything you need.</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Cloud engineering</dt><dd>Architecture, migration and day-to-day operations across all seven platforms.</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg>Cost management</dt><dd>Billing analysis, cost optimisation and monthly spend reporting.</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg>China market access</dt><dd>ICP filing support, mainland region deployment and cross-border connectivity.</dd></div></dl>
+      </section>
+
+      <section class="aa-sec" id="company" aria-labelledby="company-t">
+        <p class="aa-num">06</p><h2 id="company-t">Company information</h2>
+        <dl class="aa-table"><dt>Registered name</dt><dd>Terralume Cloud Limited</dd><dt>Business Registration No.</dt><dd>78569983</dd><dt>Incorporated</dt><dd>5 August 2025, Hong Kong</dd><dt>Company type</dt><dd>Private company limited by shares</dd><dt>Office</dt><dd>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</dd><dt>Business hours</dt><dd>Monday to Friday, 9:00–18:00 HKT</dd><dt>Telegram</dt><dd><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">@HKGpikachu</a></dd></dl>
+        <p class="small-label" style="margin-top:28px">Cloud platforms we support</p>
+        <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+        <div class="aa-links"><a class="btn btn--primary" href="contact.html">Contact us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="https://hkg.databasesets.com/en/gongsimingdan/number/78569983" target="_blank" rel="noopener">View company registration details</a></div>
+      </section>
+
     </div>
   </div>
-</section>
-
-<section class="band" aria-labelledby="team-title">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Who you'll work with</p><h2 id="team-title">One team, four kinds of expert</h2><p>You get one point of contact. Behind them, the people you need for each job.</p></div>
-    <div class="about-cards"><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg></span><h3>Cloud engineers</h3><p>Design, move and run workloads on all seven platforms.</p></article><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><h3>FinOps analysts</h3><p>Read the bills, find the waste and write your monthly report.</p></article><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><h3>China access specialists</h3><p>ICP filings, mainland regions and cross-border links.</p></article><article class="card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Account managers</h3><p>One person who knows your setup, contracts and invoices.</p></article></div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="place-title">
-  <div class="wrap place">
-    <div class="section-head" style="margin:0">
-      <p class="eyebrow">Where we are</p>
-      <h2 id="place-title">Based in Hong Kong, working across Asia</h2>
-      <p>Hong Kong sits between the mainland and the rest of Asia-Pacific, and so do our clients. We work Hong Kong hours and know the rules on both sides of the border.</p>
-      <p>Terralume Cloud Limited is a private company incorporated in Hong Kong in August 2025. You can view our <a href="https://hkg.databasesets.com/en/gongsimingdan/number/78569983" target="_blank" rel="noopener">company registration details</a> online.</p>
-      <p class="small-label" style="margin-top:12px">Our cloud partners</p>
-      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
-    </div>
-    <div class="place-card">
-      <h3>Our company</h3>
-      <dl>
-        <dt>Company</dt><dd>Terralume Cloud Limited</dd>
-        <dt>BR No.</dt><dd>78569983</dd>
-        <dt>Incorporated</dt><dd>5 August 2025, Hong Kong</dd>
-        <dt>Type</dt><dd>Private company limited by shares</dd>
-        <dt>Address</dt><dd>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</dd>
-        <dt>Hours</dt><dd>Mon–Fri, 9:00–18:00 HKT</dd>
-        <dt>Email</dt><dd><span class="ph">[[EMAIL]]</span></dd>
-        <dt>Telegram</dt><dd><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">@HKGpikachu</a></dd>
-        <dt>Serving</dt><dd>Hong Kong · China · Asia-Pacific</dd>
-      </dl>
-      <a class="link-arrow" href="contact.html">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
-
+</div>
 
 <div class="sky-fade" aria-hidden="true"></div>
 
@@ -254,7 +211,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
         </nav>
         <div>
           <h3>Contact</h3>
-          <ul><li><a href="contact.html#channels">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Telegram: @HKGpikachu</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+          <ul><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Telegram: @HKGpikachu</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
         </div>
         <nav aria-labelledby="f-legal">
           <h3 id="f-legal">Legal</h3>
@@ -339,5 +296,6 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 </footer>
 
 <script src="site.js"></script>
+<script src="about.js"></script>
 </body>
 </html>
