@@ -171,6 +171,78 @@
     new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }).observe(dockTo);
   }
 
+  /* ---- Footer dome reveal: scroll (or drag) past the end of the page and the page scrolls on a little
+     further while the sunrise scene rises into the new room as a dome. No space is kept for it at rest.
+     While you keep pulling it stays; once you stop it finishes rising, holds for HOLD ms, then sinks back. Scrolling up sinks it at once. ---- */
+  const scene = document.querySelector('.footer-scene');
+  if (scene && !reduce.matches && !only) {
+    document.documentElement.classList.add('has-reveal');
+    const HOLD = 2000, NUDGE = 24;   // ms on screen after the last input · pulls smaller than this are ignored
+    let pull = 0, x = 0, raf = 0, idle = 0, hold = 0, touchY = null;
+    const max = () => scene.offsetHeight;
+    const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const ease = d => max() * (1 - Math.exp(-d / max()));            // rubber band: harder the higher it goes
+    const unease = s => -max() * Math.log(1 - Math.min(s / max(), .999));
+
+    const legal = document.querySelector('.footer-legal'), GAP = 32;   // space between the legal line and the dome's top
+    const paint = () => {
+      const shown = x > .5, H = max(), stick = atEnd();
+      scene.classList.toggle('is-out', shown);
+      scene.style.transform = shown ? `translate(-50%, ${H - x}px)` : '';
+      // Grow the page by as much dome as is showing, and stay pinned to the new end while at it
+      legal.style.setProperty('--lift', shown ? `${x * (H + GAP) / H}px` : '');
+      if (stick) scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    };
+    const tween = (to, ms, curve, done) => {
+      cancelAnimationFrame(raf);
+      const from = x, t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / ms);
+        x = from + (to - from) * curve(k); paint();
+        if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; done && done(); }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const outCubic = k => 1 - (1 - k) ** 3, inOutCubic = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+    const sink = () => { clearTimeout(hold); tween(0, 650, inOutCubic, () => { pull = 0; }); };
+    // Input has stopped: rise the rest of the way, stay up until HOLD after the last input, then sink
+    const settle = () => {
+      if (x < NUDGE) { sink(); return; }
+      tween(max(), 320, outCubic, () => { pull = unease(x); });
+      clearTimeout(hold); hold = setTimeout(sink, HOLD);
+    };
+    const pullBy = dy => {
+      clearTimeout(hold);
+      if (raf) { cancelAnimationFrame(raf); raf = 0; pull = unease(x); }   // caught mid-rise or mid-sink
+      pull = Math.max(0, pull + dy);
+      x = ease(pull); paint();
+    };
+
+    addEventListener('wheel', e => {
+      if (e.ctrlKey) return;                          // pinch-zoom
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+      if (dy < 0) { if (x > 0) { clearTimeout(idle); sink(); } return; }   // heading back up: sink, let the page scroll
+      if (!(x > 0 || atEnd())) return;
+      e.preventDefault();
+      pullBy(dy * .6);
+      clearTimeout(idle); idle = setTimeout(settle, 160);   // still wheeling (or trackpad momentum) = still holding
+    }, { passive: false });
+
+    addEventListener('touchstart', e => { touchY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (touchY === null) return;
+      const y = e.touches[0].clientY, dy = touchY - y; touchY = y;
+      if (!(x > 0 || (dy > 0 && atEnd()))) return;
+      e.preventDefault();
+      pullBy(dy);                                     // finger down = holding: no timers until it lifts
+    }, { passive: false });
+    const letGo = () => { if (touchY !== null && x > 0) settle(); touchY = null; };
+    addEventListener('touchend', letGo, { passive: true });
+    addEventListener('touchcancel', letGo, { passive: true });
+
+    if (q.has('pull')) addEventListener('load', () => { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); x = max(); paint(); });   // LAB ONLY: ?pull holds it open
+  }
+
   /* ---- Contact form ---- */
   const form = document.querySelector('[data-contact-form]');
   if (form) {

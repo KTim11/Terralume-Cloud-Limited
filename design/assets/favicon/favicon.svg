@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.5 -0.5 45 45">
+  <!-- Terralume mark (same paths as #mark). The gap around the cloud is a real cut-out, so it works on any tab colour. -->
+  <style>
+    .line { stroke: #0F2440; }
+    @media (prefers-color-scheme: dark) { .line { stroke: #FFE9A8; } }
+  </style>
+  <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="-2" width="48" height="50">
+    <rect x="0" y="-2" width="48" height="50" fill="#fff"/>
+    <path d="M13 36h22a9 9 0 0 0 1-17.94A12 12 0 0 0 12.6 19 8.5 8.5 0 0 0 13 36z" fill="#000" stroke="#000" stroke-width="2.5"/>
+  </mask>
+  <circle cx="34" cy="14" r="8" fill="#F59E3D" mask="url(#gap)"/>
+  <path d="M13 36h22a9 9 0 0 0 1-17.94A12 12 0 0 0 12.6 19 8.5 8.5 0 0 0 13 36z" fill="#2470C9"/>
+  <path class="line" d="M4 36h40" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

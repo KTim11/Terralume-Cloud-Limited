@@ -503,6 +503,34 @@
 .footer-legal .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
 .footer-legal .tm { color: #C5D6B6; }
 
+/* Pull reveal (site.js adds .has-reveal): the page ends at the legal line. Scrolling (or dragging) past
+   the end makes room under it and raises the sunrise scene into that room as a dome.
+   It holds while you keep pulling, then 2s after you stop it sinks back.
+   Without JS, or with reduced motion, the scene stays in the flow as above. */
+.has-reveal .site-footer {
+  --dome-w: clamp(480px, 76vw, 1320px);
+  --dome-h: calc(var(--dome-w) * .21);
+  position: relative; overflow: clip;
+}
+.has-reveal .footer-legal { background: #1B4580; color: #9FB6D8; padding: 0 0 calc(28px + var(--lift, 0px)); }   /* --lift: room made only while the dome is up */
+.has-reveal .footer-legal .wrap { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 20px; }
+.has-reveal .footer-legal .tm { color: #7F9BC4; }
+.has-reveal .footer-scene {
+  position: absolute; left: 50%; bottom: 0;
+  width: var(--dome-w); height: var(--dome-h);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;     /* the curve: a half-ellipse rising off the bottom edge */
+  transform: translate(-50%, 100%);
+  visibility: hidden; pointer-events: none; will-change: transform;
+  background:
+    radial-gradient(circle at 12% 92%, rgba(255, 246, 224, 1) 0, rgba(255, 214, 150, .85) 6%, rgba(255, 190, 120, .3) 22%, transparent 46%),
+    linear-gradient(180deg, #3B78BF 0%, #5D94D3 24%, #A6C9EA 52%, #EFDCC2 76%, #F7C88F 90%);
+  box-shadow: 0 0 80px rgba(166, 201, 234, .22);
+}
+.has-reveal .footer-scene.is-out { visibility: visible; }
+.has-reveal .footer-scene .cloud { width: 28%; bottom: 36%; }
+.has-reveal .footer-scene .shadow { width: 19%; height: 14px; bottom: 21%; }
+.has-reveal .footer-scene .hill { height: 36%; }
+
 /* ================= Logo marquee (hero) ================= */
 .marquee {
   width: min(1200px, 100vw);

@@ -317,7 +317,7 @@ button.nav-link { border: 0; background: none; cursor: pointer; }
 /* ================= Legal pages (privacy, terms, cookies) ================= */
 .page-hero--short h1 { font-size: var(--fs-h1); }
 .band.legal { padding-top: 16px; }
-.legal-date { font: 500 .8125rem/1.4 var(--font-mono); color: var(--ink-2); }
+.legal-date { font: 500 .8125rem/1.4 var(--font-mono); color: var(--sky-800); }
 .ph--ink { color: var(--sky-800); }
 .legal-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 .legal-aside { position: sticky; top: 104px; display: grid; gap: 32px; }
@@ -349,4 +349,29 @@ button.nav-link { border: 0; background: none; cursor: pointer; }
   .legal-grid { grid-template-columns: 1fr; }
   .legal-aside { position: static; }
   .legal-other { display: none; }   /* the footer already lists the other policies */
+}
+
+/* ================= 404: "You've drifted off course" ================= */
+.page-hero.lost { min-height: min(100svh, 880px); display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-bottom: 96px; }
+.lost .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: clamp(32px, 5vw, 72px); }
+.lost-copy { display: grid; gap: 18px; justify-items: start; }
+.lost-links { margin-top: 18px; }
+.lost-links .small-label, .lost-links .link-arrow { color: var(--sky-800); }  /* sky-600 drops under 4.5:1 on the hero gradient */
+.lost-links ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.lost-art svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; overflow: visible; }
+.lost-cloud { filter: drop-shadow(0 14px 22px rgba(36,112,201,.14)); }  /* on the wrapper, so the gap casts no shadow edges */
+.lost-route { fill: none; stroke: var(--sky-600); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 10; opacity: .7; }
+.lost-plane { color: var(--sky-800); fill: currentColor; stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lost-half { animation: lost-drift 7s ease-in-out infinite alternate; }
+  .lost-half--l { --dx: -5px; }
+  .lost-half--r { --dx: 5px; }
+  .lost-plane { animation: lost-bob 5s ease-in-out infinite alternate; }
+}
+@keyframes lost-drift { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
+@keyframes lost-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@media (max-width: 900px) {
+  .lost .wrap { grid-template-columns: minmax(0, 1fr); }
+  .lost-art { order: -1; }
+  .lost-art svg { max-width: 360px; }
 }

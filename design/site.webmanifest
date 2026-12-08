@@ -1,0 +1,12 @@
+{
+  "name": "Terralume Cloud",
+  "short_name": "Terralume",
+  "icons": [
+    { "src": "assets/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/favicon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "theme_color": "#F5F9FF",
+  "background_color": "#F5F9FF",
+  "display": "browser"
+}
