@@ -276,7 +276,7 @@ button.nav-link { border: 0; background: none; cursor: pointer; }
 .channel-card { display: grid; gap: 4px; padding: 24px; border-radius: var(--r-card); background: rgba(255,255,255,.8); border: 1px solid #fff; box-shadow: var(--shadow-sm); }
 .channel-card h2 { font: 600 var(--fs-h4)/1.2 var(--font-head); letter-spacing: var(--track-head); margin-bottom: 8px; }
 .channel { display: flex; gap: 14px; align-items: center; padding: 10px 0; }
-.channel .icon-badge { width: 44px; height: 44px; border-radius: 14px; }
+.channel .icon-badge { width: 44px; height: 44px; border-radius: 14px; flex: none; }
 .channel .k { font-size: .8125rem; color: var(--ink-2); }
 .channel .v { font-weight: 600; }
 .channel .v a { color: var(--ink); }

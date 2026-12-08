@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<script>/* Arriving at page.html#section: take the hash off before the browser jumps, so site.js can glide there. Fresh visits only. */
+if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preference)').matches) { try { const nav = performance.getEntriesByType('navigation')[0]; if (!nav || nav.type === 'navigate') { window.TL_ARRIVE = location.hash; history.scrollRestoration = 'manual'; history.replaceState(history.state, '', location.pathname + location.search); } } catch (e) {} }</script>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="sections.css">
@@ -113,7 +115,7 @@
   <div class="hero-fallback" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="eyebrow">Hong Kong · <span style="white-space:nowrap">Multi-cloud for Asia-Pacific</span></p>
-    <h1 id="hero-title">Every cloud.<br>One clear sky.</h1>
+    <h1 id="hero-title">Every cloud.<br>One <em>clear</em> sky.</h1>
     <p class="lede">We plan, move, run and protect your cloud across seven platforms and into mainland China, with one Hong Kong team you can reach on Telegram or email.</p>
     <div class="cta-row">
       <a class="btn btn--sun btn--lg" href="contact.html">Book a free consultation <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -258,7 +260,7 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Term, notice period, currency and payment terms</span></li>
         </ul>
         <p class="ag-foot">Send it to your procurement and security teams. We answer vendor questionnaires in writing too.</p>
-        <p class="ag-entity">Terralume Cloud Limited · Hong Kong · CR No. <span class="ph ph--ink">[[CR_NO]]</span></p>
+        <p class="ag-entity">Terralume Cloud Limited · Hong Kong · CR No. 78569983</p>
       </article>
     </div>
     <ol class="reasons">
@@ -453,7 +455,7 @@
         </nav>
         <div>
           <h3>Contact</h3>
-          <ul><li><a href="contact.html#channels">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="contact.html#channels">Telegram: <span class="ph">[[TELEGRAM]]</span></a></li><li><span class="ph">[[ADDRESS]]</span>, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+          <ul><li><a href="contact.html#channels">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="contact.html#channels">Telegram: <span class="ph">[[TELEGRAM]]</span></a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
         </div>
         <nav aria-labelledby="f-legal">
           <h3 id="f-legal">Legal</h3>
@@ -531,7 +533,7 @@
 
   <div class="footer-legal">
     <div class="wrap">
-      <span>© 2026 Terralume Cloud Limited · CR No. <span class="ph" style="color:#C5D6B6">[[CR_NO]]</span></span>
+      <span>© 2026 Terralume Cloud Limited · CR No. 78569983</span>
       <span class="tm">AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus names and logos are trademarks of their respective owners. Their use here does not imply endorsement.</span>
     </div>
   </div>

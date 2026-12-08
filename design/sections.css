@@ -95,6 +95,7 @@
   font-size: clamp(2.5rem, 1.4rem + 5vw, 5rem);
   line-height: 1.02; letter-spacing: -0.015em;
 }
+.hero h1 em { font-style: italic; color: var(--sky-600); }   /* the promise word, in daylight blue (large text, 4.96:1 on white) */
 .hero .lede { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); color: #3D5170; max-width: 54ch; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
 
@@ -265,6 +266,16 @@
 .step-card h3 { font-size: var(--fs-h4); }
 .step-card p { color: var(--ink-2); font-size: .9375rem; }
 .step-tag { justify-self: start; margin-top: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--sky-100); color: var(--sky-800); font-size: .75rem; font-weight: 500; }
+/* Wide screens: each step card rises just after the plane reaches its waypoint.
+   .is-armed is set by site.js, so without JS the cards are simply there. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .flight.is-armed .step-card { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .flight.is-armed:not(.is-drawn) .step-card { opacity: 0; transform: translateY(22px); }
+  .flight.is-drawn .step:nth-child(1) .step-card { transition-delay: .2s; }
+  .flight.is-drawn .step:nth-child(2) .step-card { transition-delay: .8s; }
+  .flight.is-drawn .step:nth-child(3) .step-card { transition-delay: 1.4s; }
+  .flight.is-drawn .step:nth-child(4) .step-card { transition-delay: 2s; }
+}
 .flight-note { display: flex; justify-content: center; margin-top: 40px; }
 .flight-note p {
   display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: var(--r-pill);

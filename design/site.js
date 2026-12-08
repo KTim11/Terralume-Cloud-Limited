@@ -1,6 +1,6 @@
 /* Terralume — shared page behaviour (every page). Becomes assets/js/main.js in Phase C.
    Header glass on scroll · Services dropdown · mobile drawer ·
-   flight path draw · contact form (validation + demo success). */
+   flight path draw · scroll reveals · smooth arrival at #sections · contact form (validation + demo success). */
 (() => {
   const q = new URLSearchParams(location.search);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -89,12 +89,67 @@
   });
   syncHeader();
 
-  /* ---- Flight path draws once when it comes into view ---- */
+  /* ---- Flight path draws once when it comes into view (the step cards follow the plane) ---- */
   document.querySelectorAll('[data-flight]').forEach(f => {
     if (reduce.matches || !('IntersectionObserver' in window)) { f.classList.add('is-drawn'); return; }
+    f.classList.add('is-armed');
+    addEventListener('beforeprint', () => f.classList.add('is-drawn'));
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { f.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .35 });
     io.observe(f);
   });
+
+  /* ---- Scroll reveals: content drifts up out of a light haze as it enters ----
+     Marketing sections only: the hero, the contact form and the legal pages stay still.
+     Groups reveal their children one after another (capped); singles reveal on their own. */
+  const RV_HAZE = '.section-head, .svc-set-head, .group-head, .plan-copy, .story-text, .mission, .footer-cta';
+  const RV_SINGLE = RV_HAZE + ', .plan-doc, .sm-stage, .svc-block, .story-art, .flight-note';
+  const RV_GROUP = '.grid-3, .svc-cards, .reasons, .about-cards, .sol-grid, .place, .faq--night'
+    + (matchMedia('(min-width: 901px)').matches ? '' : ', .steps');   // wide screens: steps follow the flight path instead
+  const RV_SKIP = '.hero, .page-hero, .legal, .contact-grid, .site-header, .mega, .drawer';
+  if ('IntersectionObserver' in window && !q.has('open') && !q.has('only')) {   // LAB ONLY flags: ?open / ?only show everything at once for screenshots
+    const done = el => { el.classList.remove('rv', 'rv--haze', 'is-in'); el.style.removeProperty('--rv-i'); };
+    const show = (el, instant) => {
+      if (instant) { el.style.transition = 'none'; el.classList.add('is-in'); requestAnimationFrame(() => { done(el); el.style.removeProperty('transition'); }); return; }
+      el.classList.add('is-in');
+      const t = setTimeout(() => done(el), 1600 + 80 * (+el.style.getPropertyValue('--rv-i') || 0));
+      el.addEventListener('transitionend', function end(e) {
+        if (e.target !== el || e.propertyName !== 'opacity') return;
+        el.removeEventListener('transitionend', end); clearTimeout(t); done(el);
+      });
+    };
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+      else if (e.boundingClientRect.bottom < 0) { show(e.target, true); io.unobserve(e.target); }   // already scrolled past: no show
+    }), { rootMargin: '0px 0px -8% 0px' });
+    const mark = (el, i = 0) => {
+      if (el.closest(RV_SKIP) || el.closest('.rv') || el.querySelector('.rv')) return;   // never nest reveals
+      el.classList.add('rv');
+      if (el.matches(RV_HAZE)) el.classList.add('rv--haze');
+      if (i) el.style.setProperty('--rv-i', Math.min(i, 5));
+      io.observe(el);
+    };
+    document.querySelectorAll(RV_GROUP).forEach(g => [...g.children].forEach((c, i) => mark(c, i)));
+    document.querySelectorAll(RV_SINGLE).forEach(el => mark(el));
+    addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(done));
+  }
+
+  /* ---- Arriving from another page at page.html#section: glide down to it ----
+     The inline script in <head> takes the hash off before the browser jumps (fresh visits only,
+     not reload or back/forward), so the page opens at the top and scrolls smoothly from there. */
+  const arrive = window.TL_ARRIVE;
+  if (arrive) {
+    const go = () => {
+      history.replaceState(history.state, '', location.pathname + location.search + arrive);
+      let target = null;
+      try { target = document.getElementById(decodeURIComponent(arrive.slice(1))); } catch (e) {}
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });   // keyboard and screen-reader users continue from the section
+    };
+    if (document.readyState === 'complete') setTimeout(go, 250);
+    else addEventListener('load', () => setTimeout(go, 250), { once: true });
+  }
 
   /* ---- Services page: highlight the service you are reading in the sticky sub-nav ---- */
   const subLinks = [...document.querySelectorAll('[data-subnav] a')];
