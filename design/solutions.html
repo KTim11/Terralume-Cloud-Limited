@@ -15,6 +15,8 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="pages.css">
+<!-- TEST PAGE: "Bento" concept for the Solutions page -->
+<link rel="stylesheet" href="solutions.css">
 </head>
 <body>
 
@@ -57,6 +59,12 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
   <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5h14M5 11h14M5 15.5h9"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 6.2a3 3 0 0 1 0 5.6M17 14.2a5 5 0 0 1 3.5 4.8"/></symbol>
   <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.2l2.1 10.2h9.6l2.1-7.2H6.6"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="10" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.8" cy="13.8" r=".9"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5.5 10.5v7M9.8 10.5v7M14.2 10.5v7M18.5 10.5v7M3.5 20.5h17"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2.2 4.5 5.6 4.3 9.6L14.5 16h-5l-1.8-3.4C7.5 8.6 9 5.2 12 3z"/><circle cx="12" cy="9.6" r="1.7"/><path d="M9.5 16 8 20.5l2.6-1.6M14.5 16l1.5 4.5-2.6-1.6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4.2l3 3.4v3.6h-7.2"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 5l9.5 4L12 13z"/><path d="M6.5 11.2v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4M21.5 9v5"/></symbol>
   <symbol id="cloud-s" viewBox="0 0 200 92"><g style="fill:currentColor"><circle cx="52" cy="60" r="28"/><circle cx="88" cy="42" r="36"/><circle cx="128" cy="48" r="30"/><circle cx="158" cy="64" r="22"/><rect x="40" y="56" width="132" height="32" rx="16"/></g></symbol>
 </svg>
 
@@ -71,12 +79,12 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <nav class="main-nav" aria-label="Main">
       <ul>
         <li class="has-mega">
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega" data-mega-btn>Services <svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <span class="mega-pair"><a class="nav-link nav-link--svc" href="services.html">Services</a><button class="nav-link mega-toggle" type="button" aria-expanded="false" aria-controls="mega" data-mega-btn aria-label="Show the services menu"><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button></span>
           <div class="mega" id="mega" hidden>
             <div class="mega-puffs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="mega-body">
               <div class="mega-groups"><div class="mega-group"><p class="mega-label">Move</p><ul><li><a class="mega-item" href="services.html#migration"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg></span><span><strong>Cloud Migration</strong><small>Planned moves, with a way back</small></span></a></li><li><a class="mega-item" href="services.html#china-access"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><span><strong>Mainland China Access</strong><small>ICP filing and mainland regions</small></span></a></li></ul></div><div class="mega-group"><p class="mega-label">Run</p><ul><li><a class="mega-item" href="services.html#managed-cloud"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg></span><span><strong>Managed Cloud</strong><small>Monitoring, patching and on-call</small></span></a></li><li><a class="mega-item" href="services.html#finops"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><span><strong>FinOps &amp; Cost Control</strong><small>Find and cut the waste</small></span></a></li><li><a class="mega-item" href="services.html#accounts-billing"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg></span><span><strong>Accounts &amp; Billing</strong><small>Seven clouds, one invoice</small></span></a></li></ul></div><div class="mega-group"><p class="mega-label">Protect &amp; grow</p><ul><li><a class="mega-item" href="services.html#edge-security"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg></span><span><strong>Edge Security</strong><small>CDN, DDoS and web firewall</small></span></a></li><li><a class="mega-item" href="services.html#ai-gpu"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><span><strong>AI &amp; GPU Cloud</strong><small>GPUs and model APIs</small></span></a></li></ul></div></div>
-              <div class="mega-foot"><a class="link-arrow" href="services.html">See all seven services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="index.html#finder">Not sure? Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="mega-foot"><a class="link-arrow" href="index.html#finder">Not sure? Try the Cloud Finder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
           </div>
         </li>
@@ -108,92 +116,127 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 
 <main id="main">
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FAEEF"/><stop offset="1" stop-color="#2470C9"/></linearGradient>
+  <linearGradient id="g-ai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2470C9"/><stop offset="1" stop-color="#F59E3D"/></linearGradient>
+  <linearGradient id="g-traffic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FAEEF" stop-opacity=".35"/><stop offset="1" stop-color="#6FAEEF" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
 <section class="page-hero" id="top" aria-labelledby="page-title">
   <div class="ph-cloud ph-cloud--1" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div><div class="ph-cloud ph-cloud--2" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div><div class="ph-cloud ph-cloud--3" aria-hidden="true"><svg viewBox="0 0 200 92"><use href="#cloud-s"/></svg></div>
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Solutions</span></li></ol></nav>
     <p class="eyebrow">Solutions</p>
     <h1 id="page-title">Start from your problem, not our product list</h1>
-    <p class="lede">Most companies come to us with one of six problems. Find yours, see how we would solve it, and which services and clouds are involved.</p>
-    <div class="cta-row"><a class="btn btn--primary btn--lg" href="contact.html">Talk it through with us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--glass btn--lg" href="services.html" data-glass="light">See all services</a></div>
+    <p class="lede">Most companies come to us with one of six problems. Find yours, see where you'll land, and open it for the plan, services and clouds involved.</p>
+    <div class="cta-row"><a class="btn btn--primary btn--lg" href="contact.html">Talk it through with us</a><a class="btn btn--glass btn--lg" href="services.html" data-glass="light">See all services</a></div>
   </div>
 </section>
 
 <section class="band" aria-labelledby="sol-title">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Common situations</p><h2 id="sol-title">Which one sounds like you?</h2></div>
-    <div class="sol-grid">
-      <article class="sol-card" id="china" aria-labelledby="china-t">
-        <div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg></span><p class="small-label">Overseas brands · Hong Kong companies</p></div>
-        <h2 id="china-t">Launch in mainland China</h2>
-        <p class="sol-problem"><strong>The problem:</strong> Your site is slow or blocked for mainland users, and the rules for hosting there are unclear.</p>
-        <ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Choose the mainland cloud and region that suit your users</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Prepare your ICP filing with you</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Link Hong Kong and the mainland with steady, legal connections</span></li></ul>
-        <div class="sol-foot">
-          <p class="small-label">Services involved</p>
-          <div class="svc-links"><a href="services.html#china-access"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg>Mainland China Access</a><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a><a href="services.html#migration"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg>Cloud Migration</a></div>
-          <p class="small-label">Clouds that often fit</p>
-          <ul class="cloud-pills"><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li></ul>
+    <div class="bento">
+      <article class="b-card b-china" id="china" aria-labelledby="china-t">
+        <div class="b-head">
+          <div class="b-meta"><span class="b-num">01</span><span class="b-who">Overseas brands · Hong Kong companies</span></div>
+          <h2 id="china-t">Launch in mainland China</h2>
+          <p class="b-result">Fast, legal access for mainland users, with your ICP filing done and a steady link back to Hong Kong.</p>
         </div>
+        <div class="b-vis" aria-hidden="true"><svg viewBox="0 0 520 470" preserveAspectRatio="xMidYMid meet">
+      <path class="v-route" d="M150 410 Q170 380 205 345"/><path class="v-route" d="M150 410 Q60 300 95 190"/><path class="v-route" d="M150 410 Q200 300 285 235"/><path class="v-route" d="M150 410 Q190 200 330 70"/><path class="v-route" d="M150 410 Q330 340 430 205"/>
+      <circle class="v-packet" r="4"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M150 410 Q190 200 330 70"/></circle><circle class="v-packet" r="4"><animateMotion dur="3.8s" begin="1.1s" repeatCount="indefinite" path="M150 410 Q330 340 430 205"/></circle><circle class="v-packet" r="4"><animateMotion dur="2.8s" begin="0.6s" repeatCount="indefinite" path="M150 410 Q200 300 285 235"/></circle><circle class="v-packet" r="4"><animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M150 410 Q170 380 205 345"/></circle>
+      <g class="v-pop" style="--i:0"><circle class="v-node" cx="205" cy="345" r="7"/><text class="v-label" x="217" y="349" text-anchor="start">Shenzhen</text></g><g class="v-pop" style="--i:1"><circle class="v-node" cx="95" cy="190" r="7"/><text class="v-label" x="107" y="194" text-anchor="start">Chengdu</text></g><g class="v-pop" style="--i:2"><circle class="v-node" cx="285" cy="235" r="7"/><text class="v-label" x="297" y="239" text-anchor="start">Wuhan</text></g><g class="v-pop" style="--i:3"><circle class="v-node" cx="330" cy="70" r="7"/><text class="v-label" x="342" y="74" text-anchor="start">Beijing</text></g><g class="v-pop" style="--i:4"><circle class="v-node" cx="430" cy="205" r="7"/><text class="v-label" x="442" y="209" text-anchor="start">Shanghai</text></g>
+      <circle class="v-halo" cx="150" cy="410" r="18"/>
+      <circle class="v-node v-node--home" cx="150" cy="410" r="10"/>
+      <text class="v-label v-label--strong" x="146" y="442" text-anchor="middle">Hong Kong</text>
+      <g class="v-pop" style="--i:6"><rect class="v-chip" x="300" y="384" width="190" height="56" rx="16"/>
+        <path class="v-tick" d="M320 412 l6 6 l11 -12"/><text class="v-label v-label--strong" x="348" y="408" text-anchor="start">ICP filing</text><text class="v-label" x="348" y="425" text-anchor="start">Ready to go live</text></g>
+    </svg></div>
+        <button class="b-open" type="button" data-open="china" aria-haspopup="dialog">See how we do it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="sol-card" id="costs" aria-labelledby="costs-t">
-        <div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg></span><p class="small-label">Any team on the cloud for 2+ years</p></div>
-        <h2 id="costs-t">Cut a cloud bill that keeps rising</h2>
-        <p class="sol-problem"><strong>The problem:</strong> Each month costs more, but traffic is flat and nobody can say where the money goes.</p>
-        <ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Rank every saving by size and effort</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Clean up idle resources and right-size the rest</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Report costs by team or product every month</span></li></ul>
-        <div class="sol-foot">
-          <p class="small-label">Services involved</p>
-          <div class="svc-links"><a href="services.html#finops"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg>FinOps &amp; Cost Control</a><a href="services.html#accounts-billing"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg>Accounts &amp; Billing</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a></div>
-          <p class="small-label">Clouds that often fit</p>
-          <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+      <article class="b-card b-costs" id="costs" aria-labelledby="costs-t">
+        <div class="b-head">
+          <div class="b-meta"><span class="b-num">02</span><span class="b-who">Any team on the cloud for 2+ years</span></div>
+          <h2 id="costs-t">Cut a cloud bill that keeps rising</h2>
+          <p class="b-result">A smaller bill, and a monthly report that shows which team or product spends what.</p>
         </div>
+        <div class="b-vis" aria-hidden="true"><svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet">
+      <line class="v-baseline" x1="20" y1="18" x2="300" y2="18"/>
+      <rect class="v-bar v-bar--before" style="--i:0" x="30" y="24" width="30" height="118" rx="7"/><rect class="v-bar v-bar--before" style="--i:1" x="76" y="18" width="30" height="124" rx="7"/><rect class="v-bar v-bar--after" style="--i:2" x="122" y="40" width="30" height="102" rx="7"/><rect class="v-bar v-bar--after" style="--i:3" x="168" y="56" width="30" height="86" rx="7"/><rect class="v-bar v-bar--after" style="--i:4" x="214" y="70" width="30" height="72" rx="7"/><rect class="v-bar v-bar--after" style="--i:5" x="260" y="80" width="30" height="62" rx="7"/>
+      <path class="v-trend v-draw" pathLength="1" style="--i:2" d="M91 8 L137 30 L183 46 L229 60 L275 70"/>
+      <text class="v-label" x="68" y="162" text-anchor="middle">Before</text><text class="v-label v-label--strong" x="213" y="162" text-anchor="middle">With Terralume</text>
+    </svg></div>
+        <button class="b-open" type="button" data-open="costs" aria-haspopup="dialog">See how we do it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="sol-card" id="multi" aria-labelledby="multi-t">
-        <div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><p class="small-label">Scale-ups · groups with several brands</p></div>
-        <h2 id="multi-t">Use more than one cloud, without the mess</h2>
-        <p class="sol-problem"><strong>The problem:</strong> You are tied to one provider, or you already use three and nobody sees the whole picture.</p>
-        <ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Decide which workload belongs on which cloud, and why</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Move what should move, in safe waves</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Run and bill every cloud from one team</span></li></ul>
-        <div class="sol-foot">
-          <p class="small-label">Services involved</p>
-          <div class="svc-links"><a href="services.html#migration"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg>Cloud Migration</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a><a href="services.html#accounts-billing"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg>Accounts &amp; Billing</a></div>
-          <p class="small-label">Clouds that often fit</p>
-          <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+      <article class="b-card b-multi" id="multi" aria-labelledby="multi-t">
+        <div class="b-head">
+          <div class="b-meta"><span class="b-num">03</span><span class="b-who">Scale-ups · groups with several brands</span></div>
+          <h2 id="multi-t">Use more than one cloud, without the mess</h2>
+          <p class="b-result">Each workload on the cloud that suits it, all run and billed by one team.</p>
         </div>
+        <div class="b-vis" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+      <line class="v-spoke" x1="160" y1="100" x2="160.0" y2="26.0"/><line class="v-spoke" x1="160" y1="100" x2="255.4" y2="53.9"/><line class="v-spoke" x1="160" y1="100" x2="278.9" y2="116.5"/><line class="v-spoke" x1="160" y1="100" x2="212.9" y2="166.7"/><line class="v-spoke" x1="160" y1="100" x2="107.1" y2="166.7"/><line class="v-spoke" x1="160" y1="100" x2="41.1" y2="116.5"/><line class="v-spoke" x1="160" y1="100" x2="64.6" y2="53.9"/><g class="v-orb" style="--i:0"><circle cx="160.0" cy="26.0" r="19"/><image href="assets/partners/aws.svg" x="149.0" y="15.0" width="22" height="22"/></g><g class="v-orb" style="--i:1"><circle cx="255.4" cy="53.9" r="19"/><image href="assets/partners/azure.svg" x="244.4" y="42.9" width="22" height="22"/></g><g class="v-orb" style="--i:2"><circle cx="278.9" cy="116.5" r="19"/><image href="assets/partners/google-cloud.svg" x="267.9" y="105.5" width="22" height="22"/></g><g class="v-orb" style="--i:3"><circle cx="212.9" cy="166.7" r="19"/><image href="assets/partners/alibaba-cloud.svg" x="201.9" y="155.7" width="22" height="22"/></g><g class="v-orb" style="--i:4"><circle cx="107.1" cy="166.7" r="19"/><image href="assets/partners/tencent-cloud.svg" x="96.1" y="155.7" width="22" height="22"/></g><g class="v-orb" style="--i:5"><circle cx="41.1" cy="116.5" r="19"/><image href="assets/partners/huawei-cloud.svg" x="30.1" y="105.5" width="22" height="22"/></g><g class="v-orb" style="--i:6"><circle cx="64.6" cy="53.9" r="19"/><image href="assets/partners/byteplus.svg" x="53.6" y="42.9" width="22" height="22"/></g>
+      <circle class="v-hub" cx="160" cy="100" r="30"/>
+      <use href="#mark" x="140" y="80" width="40" height="40" style="--m-sun:var(--sun);--m-cloud:var(--sky-600);--m-line:var(--ink);--m-gap:#fff"/>
+    </svg></div>
+        <button class="b-open" type="button" data-open="multi" aria-haspopup="dialog">See how we do it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="sol-card" id="ai" aria-labelledby="ai-t">
-        <div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg></span><p class="small-label">Product teams · start-ups</p></div>
-        <h2 id="ai-t">Add AI features without a surprise bill</h2>
-        <p class="sol-problem"><strong>The problem:</strong> You want AI in your product, but model choice, GPU supply and costs keep changing.</p>
-        <ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Compare models by price, speed and region for your use case</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Find GPU capacity close to your users</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Set spending limits and alerts from day one</span></li></ul>
-        <div class="sol-foot">
-          <p class="small-label">Services involved</p>
-          <div class="svc-links"><a href="services.html#ai-gpu"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>AI &amp; GPU Cloud</a><a href="services.html#finops"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg>FinOps &amp; Cost Control</a></div>
-          <p class="small-label">Clouds that often fit</p>
-          <ul class="cloud-pills"><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+      <article class="b-card b-ai" id="ai" aria-labelledby="ai-t">
+        <div class="b-head">
+          <div class="b-meta"><span class="b-num">04</span><span class="b-who">Product teams · start-ups</span></div>
+          <h2 id="ai-t">Add AI features without a surprise bill</h2>
+          <p class="b-result">AI features live on the right model, close to your users, with spending capped from day one.</p>
         </div>
+        <div class="b-vis" aria-hidden="true"><svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet">
+      <line class="v-pin" x1="55" y1="36" x2="55" y2="45"/><line class="v-pin" x1="55" y1="125" x2="55" y2="134"/><line class="v-pin" x1="21" y1="70" x2="30" y2="70"/><line class="v-pin" x1="110" y1="70" x2="119" y2="70"/><line class="v-pin" x1="70" y1="36" x2="70" y2="45"/><line class="v-pin" x1="70" y1="125" x2="70" y2="134"/><line class="v-pin" x1="21" y1="85" x2="30" y2="85"/><line class="v-pin" x1="110" y1="85" x2="119" y2="85"/><line class="v-pin" x1="85" y1="36" x2="85" y2="45"/><line class="v-pin" x1="85" y1="125" x2="85" y2="134"/><line class="v-pin" x1="21" y1="100" x2="30" y2="100"/><line class="v-pin" x1="110" y1="100" x2="119" y2="100"/><rect class="v-chipbody" x="30" y="45" width="80" height="80" rx="18"/>
+      <path class="v-spark" d="M70 63 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 l15 -5 z"/>
+      <text class="v-label v-label--strong" x="140" y="60" text-anchor="start">Monthly AI spend</text>
+      <rect class="v-track" x="140" y="72" width="150" height="14" rx="7"/>
+      <rect class="v-fill" x="140" y="72" width="112" height="14" rx="7"/>
+      <line class="v-cap" x1="270" y1="64" x2="270" y2="94"/><text class="v-label" x="270" y="110" text-anchor="middle">Cap</text>
+      <g class="v-pop" style="--i:2"><rect x="140" y="122" width="122" height="28" rx="14" fill="#FFF4E3"/><text class="v-label v-label--strong" x="201" y="140" text-anchor="middle">Alert at 80%</text></g>
+    </svg></div>
+        <button class="b-open" type="button" data-open="ai" aria-haspopup="dialog">See how we do it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="sol-card" id="spikes" aria-labelledby="spikes-t">
-        <div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span><p class="small-label">E-commerce · games · live streaming</p></div>
-        <h2 id="spikes-t">Stay up on your busiest day</h2>
-        <p class="sol-problem"><strong>The problem:</strong> A sale, a launch or a live event brings ten times the traffic, and last time the site slowed down.</p>
-        <ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Load-test before the big day</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Put the right CDN and DDoS protection in front</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Have engineers watching live during the event</span></li></ul>
-        <div class="sol-foot">
-          <p class="small-label">Services involved</p>
-          <div class="svc-links"><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a></div>
-          <p class="small-label">Clouds that often fit</p>
-          <ul class="cloud-pills"><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li></ul>
+      <article class="b-card b-spikes" id="spikes" aria-labelledby="spikes-t">
+        <div class="b-head">
+          <div class="b-meta"><span class="b-num">05</span><span class="b-who">E-commerce · games · live streaming</span></div>
+          <h2 id="spikes-t">Stay up on your busiest day</h2>
+          <p class="b-result">A site that stays fast at ten times the traffic, with engineers watching live.</p>
         </div>
+        <div class="b-vis" aria-hidden="true"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet">
+      <text class="v-label" x="12" y="14" text-anchor="start">Traffic</text>
+      <g class="v-pop" style="--i:1"><rect x="262" y="0" width="134" height="24" rx="12" fill="#EAF2FD" stroke="#CFE3FB"/><text class="v-label v-label--strong" x="329" y="16" text-anchor="middle">CDN + DDoS on</text></g>
+      <path class="v-area" d="M10 104 L60 100 L100 102 L140 96 L168 54 L190 26 L212 58 L240 94 L290 98 L340 94 L390 100 L390 112 L10 112 Z"/>
+      <path class="v-traffic v-draw" pathLength="1" d="M10 104 L60 100 L100 102 L140 96 L168 54 L190 26 L212 58 L240 94 L290 98 L340 94 L390 100"/>
+      <text class="v-label" x="190" y="18" text-anchor="middle">Peak</text>
+      <path class="v-flat v-draw" pathLength="1" style="--i:2" d="M10 138 L390 138"/>
+      <text class="v-label v-label--strong" x="12" y="160" text-anchor="start">Response time: steady</text>
+    </svg></div>
+        <button class="b-open" type="button" data-open="spikes" aria-haspopup="dialog">See how we do it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="sol-card" id="regulated" aria-labelledby="regulated-t">
-        <div class="top"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg></span><p class="small-label">Finance · healthcare · public sector</p></div>
-        <h2 id="regulated-t">Get ready for audits and regulators</h2>
-        <p class="sol-problem"><strong>The problem:</strong> Auditors ask about access, logging and backups, and the answers are spread across people and clouds.</p>
-        <ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Set up access control, logging and backups the way auditors expect</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Keep data in the regions your rules require</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Hand you clear records for every review</span></li></ul>
-        <div class="sol-foot">
-          <p class="small-label">Services involved</p>
-          <div class="svc-links"><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a></div>
-          <p class="small-label">Clouds that often fit</p>
-          <ul class="cloud-pills"><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li></ul>
+      <article class="b-card b-regulated" id="regulated" aria-labelledby="regulated-t">
+        <div class="b-head">
+          <div class="b-meta"><span class="b-num">06</span><span class="b-who">Finance · healthcare · public sector</span></div>
+          <h2 id="regulated-t">Get ready for audits and regulators</h2>
+          <p class="b-result">Access, logs and backups set up the way auditors expect, with clear records for every review.</p>
         </div>
+        <div class="b-vis" aria-hidden="true"><svg viewBox="0 0 470 210" preserveAspectRatio="xMidYMid meet">
+      <rect class="v-sheet" x="20" y="14" width="300" height="182" rx="16"/>
+      <text class="v-label" x="40" y="42" text-anchor="start">Audit checklist</text>
+      <rect class="v-row" x="36" y="58" width="268" height="24" rx="8"/><rect class="v-box" x="44" y="62" width="16" height="16" rx="5"/>
+        <path class="v-tick v-draw" pathLength="1" style="--i:1" d="M48 70 l4 4 l7 -8"/><text class="v-label v-label--strong" x="70" y="74" text-anchor="start">Access control</text><rect class="v-row" x="36" y="90" width="268" height="24" rx="8"/><rect class="v-box" x="44" y="94" width="16" height="16" rx="5"/>
+        <path class="v-tick v-draw" pathLength="1" style="--i:2" d="M48 102 l4 4 l7 -8"/><text class="v-label v-label--strong" x="70" y="106" text-anchor="start">Activity logs</text><rect class="v-row" x="36" y="122" width="268" height="24" rx="8"/><rect class="v-box" x="44" y="126" width="16" height="16" rx="5"/>
+        <path class="v-tick v-draw" pathLength="1" style="--i:3" d="M48 134 l4 4 l7 -8"/><text class="v-label v-label--strong" x="70" y="138" text-anchor="start">Daily backups</text><rect class="v-row" x="36" y="154" width="268" height="24" rx="8"/><rect class="v-box" x="44" y="158" width="16" height="16" rx="5"/>
+        <path class="v-tick v-draw" pathLength="1" style="--i:4" d="M48 166 l4 4 l7 -8"/><text class="v-label v-label--strong" x="70" y="170" text-anchor="start">Data kept in region</text>
+      <g transform="rotate(-10 392 108)"><g class="v-pop" style="--i:5">
+        <circle class="v-stamp" cx="392" cy="108" r="58"/><circle class="v-stamp" cx="392" cy="108" r="49" stroke-dasharray="3 5" stroke-width="1.5"/>
+        <text x="392" y="104" text-anchor="middle" style="font:700 15px/1 var(--font-mono);letter-spacing:.1em;fill:var(--ok-text)">READY</text>
+        <text x="392" y="124" text-anchor="middle" style="font:600 10px/1 var(--font-mono);letter-spacing:.14em;fill:var(--ok-text)">FOR REVIEW</text>
+      </g></g>
+    </svg></div>
+        <button class="b-open" type="button" data-open="regulated" aria-haspopup="dialog">See how we do it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
     </div>
   </div>
@@ -202,15 +245,247 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 <section class="band" aria-labelledby="ind-title">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Industries</p><h2 id="ind-title">Who we work with</h2><p>Different industries, the same promise: the right cloud for each job, run by one team.</p></div>
-    <div class="industries"><article class="industry"><h3>E-commerce &amp; retail</h3><p>Fast pages across Asia, steady checkouts on sale days and a path into mainland China.</p></article><article class="industry"><h3>Games &amp; media</h3><p>Low-latency regions, live-stream delivery and protection against attacks at launch.</p></article><article class="industry"><h3>Finance &amp; fintech</h3><p>Clear access control, logs and backups, with data kept where the rules say.</p></article><article class="industry"><h3>SaaS &amp; start-ups</h3><p>Credits for new accounts, a cost report from month one and room to grow.</p></article><article class="industry"><h3>Logistics &amp; manufacturing</h3><p>Offices, warehouses and factories in Hong Kong and the mainland on one network.</p></article><article class="industry"><h3>Education &amp; non-profit</h3><p>Simple set-ups that a small team can live with, and bills that stay predictable.</p></article></div>
+    <div class="ind-switch">
+      <div class="ind-tabs" role="tablist" aria-label="Industries">
+        <button class="ind-tab" type="button" role="tab" id="tab-e-commerce-retail" aria-controls="panel-e-commerce-retail" aria-selected="true" tabindex="0" style="--accent:#E0862A">
+          <span class="ind-n">01</span><span class="ind-name">E-commerce &amp; retail</span><span class="ind-tag">Sale days</span>
+        </button>
+        <button class="ind-tab" type="button" role="tab" id="tab-games-media" aria-controls="panel-games-media" aria-selected="false" tabindex="-1" style="--accent:#6B5FD3">
+          <span class="ind-n">02</span><span class="ind-name">Games &amp; media</span><span class="ind-tag">Launch week</span>
+        </button>
+        <button class="ind-tab" type="button" role="tab" id="tab-finance-fintech" aria-controls="panel-finance-fintech" aria-selected="false" tabindex="-1" style="--accent:#177A55">
+          <span class="ind-n">03</span><span class="ind-name">Finance &amp; fintech</span><span class="ind-tag">Audit season</span>
+        </button>
+        <button class="ind-tab" type="button" role="tab" id="tab-saas-start-ups" aria-controls="panel-saas-start-ups" aria-selected="false" tabindex="-1" style="--accent:#2470C9">
+          <span class="ind-n">04</span><span class="ind-name">SaaS &amp; start-ups</span><span class="ind-tag">Month one</span>
+        </button>
+        <button class="ind-tab" type="button" role="tab" id="tab-logistics-manufacturing" aria-controls="panel-logistics-manufacturing" aria-selected="false" tabindex="-1" style="--accent:#B8612A">
+          <span class="ind-n">05</span><span class="ind-name">Logistics &amp; manufacturing</span><span class="ind-tag">HK ⇄ mainland</span>
+        </button>
+        <button class="ind-tab" type="button" role="tab" id="tab-education-non-profit" aria-controls="panel-education-non-profit" aria-selected="false" tabindex="-1" style="--accent:#1B5FB4">
+          <span class="ind-n">06</span><span class="ind-name">Education &amp; non-profit</span><span class="ind-tag">Small teams</span>
+        </button>
+      </div>
+      <div class="ind-panels">
+        <div class="ind-panel is-on" role="tabpanel" id="panel-e-commerce-retail" aria-labelledby="tab-e-commerce-retail" tabindex="0" style="--accent:#E0862A">
+          <div class="ip-head"><span class="ip-icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span><div><p class="ip-tag">Sale days</p><h3>E-commerce &amp; retail</h3></div></div>
+          <p class="ip-text">Fast pages across Asia, steady checkouts on sale days and a path into mainland China.</p>
+          <div class="ip-cols">
+            <div><p class="small-label">What matters most</p><ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Pages that load fast across Asia</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A checkout that holds on sale days</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A legal route into mainland China</span></li></ul></div>
+            <div class="ip-side">
+              <p class="small-label">Clouds we often use</p><ul class="cloud-pills"><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li></ul>
+              <p class="small-label">Related solutions</p>
+              <ul class="ip-rel"><li><a href="#spikes">Stay up on your busiest day <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#china">Launch in mainland China <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="ind-panel" role="tabpanel" id="panel-games-media" aria-labelledby="tab-games-media" tabindex="0" style="--accent:#6B5FD3" hidden>
+          <div class="ip-head"><span class="ip-icon"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg></span><div><p class="ip-tag">Launch week</p><h3>Games &amp; media</h3></div></div>
+          <p class="ip-text">Low-latency regions, live-stream delivery and protection against attacks at launch.</p>
+          <div class="ip-cols">
+            <div><p class="small-label">What matters most</p><ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Low-latency regions close to players</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Smooth live-stream and download delivery</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Protection from attacks at launch</span></li></ul></div>
+            <div class="ip-side">
+              <p class="small-label">Clouds we often use</p><ul class="cloud-pills"><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li></ul>
+              <p class="small-label">Related solutions</p>
+              <ul class="ip-rel"><li><a href="#spikes">Stay up on your busiest day <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#multi">Multi-cloud, without the mess <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="ind-panel" role="tabpanel" id="panel-finance-fintech" aria-labelledby="tab-finance-fintech" tabindex="0" style="--accent:#177A55" hidden>
+          <div class="ip-head"><span class="ip-icon"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span><div><p class="ip-tag">Audit season</p><h3>Finance &amp; fintech</h3></div></div>
+          <p class="ip-text">Clear access control, logs and backups, with data kept where the rules say.</p>
+          <div class="ip-cols">
+            <div><p class="small-label">What matters most</p><ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Access control and full activity logs</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Backups you can prove to an auditor</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Data kept where the rules say</span></li></ul></div>
+            <div class="ip-side">
+              <p class="small-label">Clouds we often use</p><ul class="cloud-pills"><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li></ul>
+              <p class="small-label">Related solutions</p>
+              <ul class="ip-rel"><li><a href="#regulated">Ready for audits <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#multi">Multi-cloud, without the mess <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="ind-panel" role="tabpanel" id="panel-saas-start-ups" aria-labelledby="tab-saas-start-ups" tabindex="0" style="--accent:#2470C9" hidden>
+          <div class="ip-head"><span class="ip-icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><p class="ip-tag">Month one</p><h3>SaaS &amp; start-ups</h3></div></div>
+          <p class="ip-text">Credits for new accounts, a cost report from month one and room to grow.</p>
+          <div class="ip-cols">
+            <div><p class="small-label">What matters most</p><ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Credits on new cloud accounts</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A cost report from month one</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Room to grow without rebuilding</span></li></ul></div>
+            <div class="ip-side">
+              <p class="small-label">Clouds we often use</p><ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li></ul>
+              <p class="small-label">Related solutions</p>
+              <ul class="ip-rel"><li><a href="#costs">Cut a rising cloud bill <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#ai">AI without a surprise bill <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="ind-panel" role="tabpanel" id="panel-logistics-manufacturing" aria-labelledby="tab-logistics-manufacturing" tabindex="0" style="--accent:#B8612A" hidden>
+          <div class="ip-head"><span class="ip-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span><div><p class="ip-tag">HK ⇄ mainland</p><h3>Logistics &amp; manufacturing</h3></div></div>
+          <p class="ip-text">Offices, warehouses and factories in Hong Kong and the mainland on one network.</p>
+          <div class="ip-cols">
+            <div><p class="small-label">What matters most</p><ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Offices and warehouses on one network</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Steady links between Hong Kong and the mainland</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Systems that run around the clock</span></li></ul></div>
+            <div class="ip-side">
+              <p class="small-label">Clouds we often use</p><ul class="cloud-pills"><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li></ul>
+              <p class="small-label">Related solutions</p>
+              <ul class="ip-rel"><li><a href="#china">Launch in mainland China <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#multi">Multi-cloud, without the mess <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="ind-panel" role="tabpanel" id="panel-education-non-profit" aria-labelledby="tab-education-non-profit" tabindex="0" style="--accent:#1B5FB4" hidden>
+          <div class="ip-head"><span class="ip-icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span><div><p class="ip-tag">Small teams</p><h3>Education &amp; non-profit</h3></div></div>
+          <p class="ip-text">Simple set-ups that a small team can live with, and bills that stay predictable.</p>
+          <div class="ip-cols">
+            <div><p class="small-label">What matters most</p><ul class="checklist"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Simple set-ups a small team can run</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bills that stay predictable</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Help when your team needs it</span></li></ul></div>
+            <div class="ip-side">
+              <p class="small-label">Clouds we often use</p><ul class="cloud-pills"><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li></ul>
+              <p class="small-label">Related solutions</p>
+              <ul class="ip-rel"><li><a href="#costs">Cut a rising cloud bill <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="#multi">Multi-cloud, without the mess <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-
-
 
 <div class="sky-fade" aria-hidden="true"></div>
 
 </main>
+
+<dialog class="b-dialog" id="d-china" aria-labelledby="d-china-t">
+  <div class="d-top"><span class="b-num">01 / 06 · Solution</span><button class="d-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="d-body">
+    <h2 id="d-china-t">Launch in mainland China</h2>
+    <p class="d-who">Overseas brands · Hong Kong companies</p>
+    <div class="d-pair">
+      <div class="d-box d-box--now"><p class="d-k">The problem</p><p>Your site is slow or blocked for mainland users, and the rules for hosting there are unclear.</p></div>
+      <div class="d-box d-box--then"><p class="d-k">Where you land</p><p>Fast, legal access for mainland users, with your ICP filing done and a steady link back to Hong Kong.</p></div>
+    </div>
+    <div><p class="small-label" style="color:var(--ink-2);margin-bottom:4px">How we get you there</p>
+    <ol class="d-steps"><li><span>Choose the mainland cloud and region that suit your users</span></li><li><span>Prepare your ICP filing with you</span></li><li><span>Link Hong Kong and the mainland with steady, legal connections</span></li></ol></div>
+    <div class="d-meta">
+      <p class="small-label">Services</p>
+      <div class="svc-links"><a href="services.html#china-access"><svg class="icon" aria-hidden="true"><use href="#i-china"/></svg>Mainland China Access</a><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a><a href="services.html#migration"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg>Cloud Migration</a></div>
+      <p class="small-label">Clouds that often fit</p>
+      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li></ul>
+    </div>
+    <div class="d-cta">
+      <a class="btn btn--primary" href="contact.html?about=launching%20in%20mainland%20China">Talk to us about this <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </div>
+</dialog>
+<dialog class="b-dialog" id="d-costs" aria-labelledby="d-costs-t">
+  <div class="d-top"><span class="b-num">02 / 06 · Solution</span><button class="d-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="d-body">
+    <h2 id="d-costs-t">Cut a cloud bill that keeps rising</h2>
+    <p class="d-who">Any team on the cloud for 2+ years</p>
+    <div class="d-pair">
+      <div class="d-box d-box--now"><p class="d-k">The problem</p><p>Each month costs more, but traffic is flat and nobody can say where the money goes.</p></div>
+      <div class="d-box d-box--then"><p class="d-k">Where you land</p><p>A smaller bill, and a monthly report that shows which team or product spends what.</p></div>
+    </div>
+    <div><p class="small-label" style="color:var(--ink-2);margin-bottom:4px">How we get you there</p>
+    <ol class="d-steps"><li><span>Rank every saving by size and effort</span></li><li><span>Clean up idle resources and right-size the rest</span></li><li><span>Report costs by team or product every month</span></li></ol></div>
+    <div class="d-meta">
+      <p class="small-label">Services</p>
+      <div class="svc-links"><a href="services.html#finops"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg>FinOps &amp; Cost Control</a><a href="services.html#accounts-billing"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg>Accounts &amp; Billing</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a></div>
+      <p class="small-label">Clouds that often fit</p>
+      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+    </div>
+    <div class="d-cta">
+      <a class="btn btn--primary" href="contact.html?about=cutting%20our%20cloud%20bill">Talk to us about this <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </div>
+</dialog>
+<dialog class="b-dialog" id="d-multi" aria-labelledby="d-multi-t">
+  <div class="d-top"><span class="b-num">03 / 06 · Solution</span><button class="d-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="d-body">
+    <h2 id="d-multi-t">Use more than one cloud, without the mess</h2>
+    <p class="d-who">Scale-ups · groups with several brands</p>
+    <div class="d-pair">
+      <div class="d-box d-box--now"><p class="d-k">The problem</p><p>You are tied to one provider, or you already use three and nobody sees the whole picture.</p></div>
+      <div class="d-box d-box--then"><p class="d-k">Where you land</p><p>Each workload on the cloud that suits it, all run and billed by one team.</p></div>
+    </div>
+    <div><p class="small-label" style="color:var(--ink-2);margin-bottom:4px">How we get you there</p>
+    <ol class="d-steps"><li><span>Decide which workload belongs on which cloud, and why</span></li><li><span>Move what should move, in safe waves</span></li><li><span>Run and bill every cloud from one team</span></li></ol></div>
+    <div class="d-meta">
+      <p class="small-label">Services</p>
+      <div class="svc-links"><a href="services.html#migration"><svg class="icon" aria-hidden="true"><use href="#i-migration"/></svg>Cloud Migration</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a><a href="services.html#accounts-billing"><svg class="icon" aria-hidden="true"><use href="#i-billing"/></svg>Accounts &amp; Billing</a></div>
+      <p class="small-label">Clouds that often fit</p>
+      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+    </div>
+    <div class="d-cta">
+      <a class="btn btn--primary" href="contact.html?about=a%20multi-cloud%20setup">Talk to us about this <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </div>
+</dialog>
+<dialog class="b-dialog" id="d-ai" aria-labelledby="d-ai-t">
+  <div class="d-top"><span class="b-num">04 / 06 · Solution</span><button class="d-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="d-body">
+    <h2 id="d-ai-t">Add AI features without a surprise bill</h2>
+    <p class="d-who">Product teams · start-ups</p>
+    <div class="d-pair">
+      <div class="d-box d-box--now"><p class="d-k">The problem</p><p>You want AI in your product, but model choice, GPU supply and costs keep changing.</p></div>
+      <div class="d-box d-box--then"><p class="d-k">Where you land</p><p>AI features live on the right model, close to your users, with spending capped from day one.</p></div>
+    </div>
+    <div><p class="small-label" style="color:var(--ink-2);margin-bottom:4px">How we get you there</p>
+    <ol class="d-steps"><li><span>Compare models by price, speed and region for your use case</span></li><li><span>Find GPU capacity close to your users</span></li><li><span>Set spending limits and alerts from day one</span></li></ol></div>
+    <div class="d-meta">
+      <p class="small-label">Services</p>
+      <div class="svc-links"><a href="services.html#ai-gpu"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>AI &amp; GPU Cloud</a><a href="services.html#finops"><svg class="icon" aria-hidden="true"><use href="#i-finops"/></svg>FinOps &amp; Cost Control</a></div>
+      <p class="small-label">Clouds that often fit</p>
+      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
+    </div>
+    <div class="d-cta">
+      <a class="btn btn--primary" href="contact.html?about=adding%20AI%20features">Talk to us about this <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </div>
+</dialog>
+<dialog class="b-dialog" id="d-spikes" aria-labelledby="d-spikes-t">
+  <div class="d-top"><span class="b-num">05 / 06 · Solution</span><button class="d-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="d-body">
+    <h2 id="d-spikes-t">Stay up on your busiest day</h2>
+    <p class="d-who">E-commerce · games · live streaming</p>
+    <div class="d-pair">
+      <div class="d-box d-box--now"><p class="d-k">The problem</p><p>A sale, a launch or a live event brings ten times the traffic, and last time the site slowed down.</p></div>
+      <div class="d-box d-box--then"><p class="d-k">Where you land</p><p>A site that stays fast at ten times the traffic, with engineers watching live.</p></div>
+    </div>
+    <div><p class="small-label" style="color:var(--ink-2);margin-bottom:4px">How we get you there</p>
+    <ol class="d-steps"><li><span>Load-test before the big day</span></li><li><span>Put the right CDN and DDoS protection in front</span></li><li><span>Have engineers watching live during the event</span></li></ol></div>
+    <div class="d-meta">
+      <p class="small-label">Services</p>
+      <div class="svc-links"><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a></div>
+      <p class="small-label">Clouds that often fit</p>
+      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li></ul>
+    </div>
+    <div class="d-cta">
+      <a class="btn btn--primary" href="contact.html?about=getting%20ready%20for%20a%20traffic%20peak">Talk to us about this <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </div>
+</dialog>
+<dialog class="b-dialog" id="d-regulated" aria-labelledby="d-regulated-t">
+  <div class="d-top"><span class="b-num">06 / 06 · Solution</span><button class="d-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="d-body">
+    <h2 id="d-regulated-t">Get ready for audits and regulators</h2>
+    <p class="d-who">Finance · healthcare · public sector</p>
+    <div class="d-pair">
+      <div class="d-box d-box--now"><p class="d-k">The problem</p><p>Auditors ask about access, logging and backups, and the answers are spread across people and clouds.</p></div>
+      <div class="d-box d-box--then"><p class="d-k">Where you land</p><p>Access, logs and backups set up the way auditors expect, with clear records for every review.</p></div>
+    </div>
+    <div><p class="small-label" style="color:var(--ink-2);margin-bottom:4px">How we get you there</p>
+    <ol class="d-steps"><li><span>Set up access control, logging and backups the way auditors expect</span></li><li><span>Keep data in the regions your rules require</span></li><li><span>Hand you clear records for every review</span></li></ol></div>
+    <div class="d-meta">
+      <p class="small-label">Services</p>
+      <div class="svc-links"><a href="services.html#managed-cloud"><svg class="icon" aria-hidden="true"><use href="#i-managed"/></svg>Managed Cloud</a><a href="services.html#edge-security"><svg class="icon" aria-hidden="true"><use href="#i-security"/></svg>Edge Security</a></div>
+      <p class="small-label">Clouds that often fit</p>
+      <ul class="cloud-pills"><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li></ul>
+    </div>
+    <div class="d-cta">
+      <a class="btn btn--primary" href="contact.html?about=audit%20and%20compliance%20readiness">Talk to us about this <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
+    </div>
+  </div>
+</dialog>
 
 <!-- ================= FOOTER: sunrise ================= -->
 <footer class="site-footer" id="contact">
@@ -245,7 +520,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
         </nav>
         <div>
           <h3>Contact</h3>
-          <ul><li><a href="contact.html#channels">Email: <span class="ph">[[EMAIL]]</span></a></li><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Telegram: @HKGpikachu</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+          <ul><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Telegram: @HKGpikachu</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
         </div>
         <nav aria-labelledby="f-legal">
           <h3 id="f-legal">Legal</h3>
@@ -330,5 +605,6 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 </footer>
 
 <script src="site.js"></script>
+<script src="solutions.js"></script>
 </body>
 </html>
