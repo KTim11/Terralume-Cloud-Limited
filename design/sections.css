@@ -330,6 +330,8 @@
 /* ---- Sky map ---- */
 .skymap .section-head { max-width: 640px; }   /* keeps the intro under ~80 characters a line */
 .sm-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+/* Filter chips: a solid night fill under the glassy tint, so the background stars don't show through */
+.sm-filter .chip:not([aria-pressed="true"]) { background: linear-gradient(rgba(255,255,255,.06), rgba(255,255,255,.06)), #111D3E; }
 .sm-stage { position: relative; max-width: 1060px; margin: 0 auto; }
 .sm-map { position: relative; aspect-ratio: 1100 / 880; }
 .sm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -363,6 +365,7 @@
   position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none;
   font: 500 .75rem/1 var(--font-mono); letter-spacing: .02em; color: #D3DEEF;
   padding: 4px 6px; border-radius: 6px; transition: background .2s, color .2s;
+  background: var(--night-1);   /* solid, so the background stars don't show through the name */
 }
 .sm-star--r .sm-label { left: calc(100% - 6px); }
 .sm-star--l .sm-label { right: calc(100% - 6px); }
@@ -372,7 +375,7 @@
 }
 .sm-star.is-home .sm-label { color: var(--star); font-weight: 600; }
 .sm-star:hover .sm-dot, .sm-star[aria-pressed="true"] .sm-dot { animation: none; transform: scale(1.25); }
-.sm-star[aria-pressed="true"] .sm-label { background: rgba(255,255,255,.14); color: #fff; }
+.sm-star[aria-pressed="true"] .sm-label { background: linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.14)), var(--night-1); color: #fff; }
 .sm-star:focus-visible { box-shadow: var(--focus); }
 .sm-star.is-off { opacity: .22; }
 

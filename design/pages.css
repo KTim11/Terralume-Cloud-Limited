@@ -385,3 +385,8 @@ button.nav-link { border: 0; background: none; cursor: pointer; }
   .lost-art { order: -1; }
   .lost-art svg { max-width: 360px; }
 }
+
+/* ================= Language switcher (header pill; in the drawer on small screens) ================= */
+.site-header .lang { gap: 6px; }
+.site-header .lang .icon { width: 17px; height: 17px; }
+@media (max-width: 900px) { .site-header .lang { display: none; } }

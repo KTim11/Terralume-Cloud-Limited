@@ -37,3 +37,14 @@ window.TL_REGIONS = [
   { id: 'auckland', city: 'Auckland', country: 'New Zealand', lat: -36.85, lon: 174.76, label: 'l',
     clouds: ['aws', 'azure'] }
 ];
+
+/* Chinese pages: city and country names */
+if (document.documentElement.lang.startsWith('zh')) {
+  const zh = {
+    'hong-kong': ['香港', '中国香港特别行政区'], singapore: ['新加坡', '新加坡'], tokyo: ['东京', '日本'], seoul: ['首尔', '韩国'],
+    beijing: ['北京', '中国内地'], shanghai: ['上海', '中国内地'], taipei: ['台北', '中国台湾'], manila: ['马尼拉', '菲律宾'],
+    bangkok: ['曼谷', '泰国'], jakarta: ['雅加达', '印度尼西亚'], mumbai: ['孟买', '印度'], sydney: ['悉尼', '澳大利亚'],
+    melbourne: ['墨尔本', '澳大利亚'], auckland: ['奥克兰', '新西兰']
+  };
+  window.TL_REGIONS.forEach(r => { if (zh[r.id]) [r.city, r.country] = zh[r.id]; });
+}

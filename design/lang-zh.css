@@ -1,0 +1,47 @@
+/* Terralume — Chinese pages (design/zh-cn/). Loaded after the other stylesheets on those pages only.
+   Latin text keeps the site fonts; Chinese characters fall through to the system's CJK fonts:
+   PingFang SC (Apple), Microsoft YaHei (Windows), Noto Sans SC / Source Han Sans SC (Android, Linux).
+   Headings: 思源宋体 (Noto Serif SC), the Chinese partner of DM Serif Display. Only the characters our
+   headings use are kept (~60 KB); design/i18n/build.mjs rebuilds the file when the text changes. */
+
+@font-face {
+  font-family: "Terralume Serif SC";
+  font-style: normal;
+  font-weight: 100 900;   /* one instance (600) answers every weight, so the browser never fakes bold */
+  font-display: swap;
+  src: url("assets/fonts/noto-serif-sc-headings.woff2") format("woff2");
+}
+
+:root:lang(zh) {
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-display: "DM Serif Display", "Terralume Serif SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", var(--cjk);
+  --font-head: "DM Sans", var(--cjk);
+  --font-body: "DM Sans", var(--cjk);
+  --font-mono: "JetBrains Mono", ui-monospace, var(--cjk);
+  /* Tight Latin tracking squeezes Chinese characters together; wide eyebrow tracking pulls them apart */
+  --track-head: 0;
+  --track-display: .01em;
+  --track-eyebrow: .06em;
+}
+
+:lang(zh) body { line-break: strict; overflow-wrap: anywhere; }
+/* Serif headings: DM Serif Display has a single weight, so Latin keeps it while the Chinese serif sets 600 */
+:lang(zh) h1, :lang(zh) h2, :lang(zh) .display, :lang(zh) .mission blockquote { font-weight: 600; font-synthesis: none; }
+
+/* Chinese has no italic: a slanted Han character reads as a rendering fault */
+:lang(zh) em, :lang(zh) i { font-style: normal; }
+
+/* Chinese reads better with a little more air between lines */
+:lang(zh) p, :lang(zh) li, :lang(zh) dd, :lang(zh) td { line-height: 1.75; }
+:lang(zh) h1, :lang(zh) .page-hero h1, :lang(zh) .hero h1 { line-height: 1.2; }
+:lang(zh) h2, :lang(zh) h3 { line-height: 1.3; }
+
+/* Widths set in ch fit about half as many Chinese characters: give headings room again */
+:lang(zh) .page-hero h1, :lang(zh) .aa-hero h1 { max-width: 13em; }
+:lang(zh) .aa-sec h2 { max-width: 16em; }
+:lang(zh) .mission blockquote { max-width: 18em; }
+:lang(zh) .b-card h2 { max-width: 14em; }
+:lang(zh) .footer-brand p { max-width: 18em; }
+
+/* Uppercase eyebrows and labels: nothing to uppercase in Chinese, and the mono face has no Han glyphs */
+:lang(zh) .eyebrow, :lang(zh) .small-label, :lang(zh) .mega-label { font-family: var(--cjk); letter-spacing: .08em; }

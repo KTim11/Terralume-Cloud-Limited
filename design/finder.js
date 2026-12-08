@@ -22,6 +22,27 @@
   const POS = [[50, 7], [16, 19], [84, 19], [5, 56], [95, 56], [19, 91], [81, 91]];
   let open = false, active = null, preview = null, need = null;
 
+  // Words, in English or (on the zh-cn pages) Simplified Chinese
+  const T = document.documentElement.lang.startsWith('zh') ? {
+    list: a => a.join('、'), selected: (n, l) => `已选择 ${n}。${l}`, cleared: '已取消选择。',
+    fits: (l, a) => `最适合“${l}”的平台：${a}。`, all: '显示全部七大云平台。',
+    cnNo: '无中国内地区域', cnVia: '通过本地运营商进入中国内地', cnYes: '设有中国内地区域',
+    hkYes: '设有香港区域', hkNo: '无香港区域', hkAsk: '香港：请咨询我们',
+    bestFor: '最适合：', about: (n, l) => n + (l ? `（${l}）` : ''), ask: n => `咨询 ${n}`, clear: '清除',
+    fitsHead: l => `最佳选择 · ${l}`, via: a => `也可通过本地运营商以独立账户接入（虚线圈）：${a}。`,
+    fitsHint: '点击任一平台查看推荐理由。仍不确定？欢迎预约免费通话，我们帮您逐一比较；如果维持现状更划算，我们也会如实告知。',
+    introHead: '七大云平台，一支团队', introTitle: '请选择一个服务商', introHint: '了解每个平台的强项，以及它是否在香港和中国内地设有区域。'
+  } : {
+    list: a => a.join(', '), selected: (n, l) => `${n} selected. ${l}`, cleared: 'Selection cleared.',
+    fits: (l, a) => `Best fits for ${l}: ${a}.`, all: 'Showing all seven clouds.',
+    cnNo: 'No mainland China regions', cnVia: 'Mainland China via a local operator', cnYes: 'Mainland China regions',
+    hkYes: 'Hong Kong region', hkNo: 'No Hong Kong region', hkAsk: 'Hong Kong: ask us',
+    bestFor: 'Best for:', about: (n, l) => n + (l ? ` for ${l}` : ''), ask: n => `Ask us about ${n}`, clear: 'Clear',
+    fitsHead: l => `Best fits · ${l}`, via: a => `Also possible through a local operator, on separate accounts (dashed ring): ${a}.`,
+    fitsHint: 'Select one to see why. Not sure? We’ll compare them on a free call, and tell you if staying where you are is the better deal.',
+    introHead: 'Seven clouds, one team', introTitle: 'Select a provider', introHint: 'See what each one does best, and whether it runs in Hong Kong and mainland China.'
+  };
+
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const say = t => { if (status) status.textContent = t; };
   const needLabel = () => (needs.find(n => n.id === need) || {}).label || '';
@@ -55,7 +76,7 @@
 
   function select(id) {
     active = id; preview = null; render();
-    say(id ? `${byId[id].name} selected. ${byId[id].line}` : 'Selection cleared.');
+    say(id ? T.selected(byId[id].name, byId[id].line) : T.cleared);
   }
   stage.addEventListener('keydown', e => { if (e.key === 'Escape' && active) select(null); });
   detail.addEventListener('click', e => {
@@ -86,8 +107,8 @@
       if (!open) setOpen(true); else render();   // a chip used before the reveal opens it at once
       if (need) {
         const fits = clouds.filter(c => c.tags.includes(need));
-        say(`Best fits for ${needLabel()}: ${fits.map(c => c.name).join(', ')}.`);
-      } else say('Showing all seven clouds.');
+        say(T.fits(needLabel(), T.list(fits.map(c => c.name))));
+      } else say(T.all);
     });
   }
 
@@ -110,14 +131,14 @@
 
   /* ---- Detail panel ---- */
   function chinaFact(c) {
-    if (!c.china) return ['no', 'No mainland China regions'];
-    if (/partner|21vianet/i.test(c.china)) return ['via', 'Mainland China via a local operator'];
-    return ['yes', 'Mainland China regions'];
+    if (!c.china) return ['no', T.cnNo];
+    if (/partner|21vianet/i.test(c.china)) return ['via', T.cnVia];
+    return ['yes', T.cnYes];
   }
   function hkFact(c) {
-    if (c.hk === true) return ['yes', 'Hong Kong region'];
-    if (c.hk === false) return ['no', 'No Hong Kong region'];
-    return ['ask', 'Hong Kong: ask us'];
+    if (c.hk === true) return ['yes', T.hkYes];
+    if (c.hk === false) return ['no', T.hkNo];
+    return ['ask', T.hkAsk];
   }
   const mark = { yes: '✓', via: '✓', no: '–', ask: '?' };
 
@@ -136,13 +157,13 @@
     if (shown) {
       const c = byId[shown];
       const facts = [hkFact(c), chinaFact(c)];
-      const about = c.name + (need ? ` for ${needLabel()}` : '');
+      const about = T.about(c.name, need && needLabel());
       detail.innerHTML = `
         <div class="fd-head"><div><p class="fd-title">${esc(c.name)}</p>${c.full !== c.name ? `<p class="fd-sub">${esc(c.full)}</p>` : ''}</div></div>
         <p class="fd-line">${esc(c.line)}</p>
-        <p class="fd-best"><strong>Best for:</strong> ${esc(c.best)}</p>
+        <p class="fd-best"><strong>${T.bestFor}</strong> ${esc(c.best)}</p>
         <ul class="fd-facts">${facts.map(([k, t]) => `<li class="is-${k}"><span aria-hidden="true">${mark[k]}</span>${esc(t)}</li>`).join('')}</ul>
-        <div class="fd-actions"><a class="link-arrow" href="contact.html?about=${encodeURIComponent(about)}">Ask us about ${esc(c.name)} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>${shown === active ? '<button class="fd-clear" type="button" data-clear>Clear</button>' : ''}</div>`;
+        <div class="fd-actions"><a class="link-arrow" href="contact.html?about=${encodeURIComponent(about)}">${esc(T.ask(c.name))} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>${shown === active ? '<button class="fd-clear" type="button" data-clear>' + T.clear + '</button>' : ''}</div>`;
       detail.querySelector('.fd-head').prepend(window.TL_logo(c, 'fd-logo'));
       return;
     }
@@ -152,16 +173,16 @@
       const direct = need === 'china' ? fits.filter(c => chinaFact(c)[0] === 'yes') : fits;
       const via = need === 'china' ? fits.filter(c => chinaFact(c)[0] === 'via') : [];
       detail.innerHTML = `
-        <p class="fd-eyebrow">Best fits · ${esc(needLabel())}</p>
-        <p class="fd-title">${esc(direct.map(c => c.name).join(', '))}</p>
-        ${via.length ? `<p class="fd-line">Also possible through a local operator, on separate accounts (dashed ring): ${esc(via.map(c => c.name).join(', '))}.</p>` : ''}
-        <p class="fd-hint">Select one to see why. Not sure? We’ll compare them on a free call, and tell you if staying where you are is the better deal.</p>`;
+        <p class="fd-eyebrow">${esc(T.fitsHead(needLabel()))}</p>
+        <p class="fd-title">${esc(T.list(direct.map(c => c.name)))}</p>
+        ${via.length ? `<p class="fd-line">${esc(T.via(T.list(via.map(c => c.name))))}</p>` : ''}
+        <p class="fd-hint">${esc(T.fitsHint)}</p>`;
       return;
     }
     detail.innerHTML = `
-      <p class="fd-eyebrow">Seven clouds, one team</p>
-      <p class="fd-title">Select a provider</p>
-      <p class="fd-hint">See what each one does best, and whether it runs in Hong Kong and mainland China.</p>`;
+      <p class="fd-eyebrow">${esc(T.introHead)}</p>
+      <p class="fd-title">${esc(T.introTitle)}</p>
+      <p class="fd-hint">${esc(T.introHint)}</p>`;
   }
   render();
 

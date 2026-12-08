@@ -65,6 +65,27 @@ window.TL_NEEDS = [
   { id: 'budget',    label: 'Tight budget' }
 ];
 
+/* Chinese pages (design/zh-cn/): the same data in Simplified Chinese. Brand names that Chinese readers
+   use in English (AWS, Azure, Google Cloud, BytePlus) stay in English. */
+const TL_ZH = document.documentElement.lang.startsWith('zh');
+if (TL_ZH) {
+  const zh = {
+    'aws': { line: '云服务种类最全，几乎任何工作负载都有成熟的工具。', best: '全球化 SaaS、快速成长的初创企业、已在使用 AWS 的团队' },
+    'azure': { line: 'Microsoft 365、Entra ID 和 Windows Server 工作负载的天然归属。', best: '以微软技术为主的企业、.NET 应用、混合云架构' },
+    'google-cloud': { line: '数据、分析和 Kubernetes 实力强劲，内置 Vertex AI 和 Gemini。', best: '数据密集型产品、数据分析、容器平台、AI 应用' },
+    'alibaba-cloud': { name: '阿里云', full: '阿里云', line: '中国内地规模最大的云，CDN 覆盖亚洲各地。', best: '进入中国内地市场、电商、中国与亚太联动的架构' },
+    'tencent-cloud': { name: '腾讯云', full: '腾讯云', line: '专为游戏、实时音视频和微信生态打造。', best: '游戏、直播、微信小程序、社交应用' },
+    'huawei-cloud': { name: '华为云', full: '华为云', line: '擅长混合云和受监管行业，拥有自研昇腾 AI 芯片。', best: '政府及受监管行业、混合云、新兴市场' },
+    'byteplus': { full: 'BytePlus（字节跳动）', line: '字节跳动的企业级技术：推荐算法、视频工具和 ModelArk AI 模型。', best: '消费类应用、视频与直播电商、预算有限的 AI 功能' }
+  };
+  window.TL_CLOUDS.forEach(c => Object.assign(c, zh[c.id]));
+  const needs = { china: '中国内地', global: '全球覆盖', microsoft: '微软技术栈', data: '数据与分析', media: '视频与游戏', regulated: '受监管行业', budget: '预算有限' };
+  window.TL_NEEDS.forEach(n => { n.label = needs[n.id] || n.label; });
+}
+
+/* Folder this script sits in, so logos load from the Chinese pages in zh-cn/ too */
+const TL_ROOT = new URL('.', document.currentScript ? document.currentScript.src : location.href).href;
+
 /* Logo with monogram fallback. Used by the marquee and the finder. */
 window.TL_logo = function (c, cls) {
   const span = document.createElement('span');
@@ -74,7 +95,7 @@ window.TL_logo = function (c, cls) {
   img.alt = '';
   img.decoding = 'async';
   img.onerror = () => { img.remove(); span.classList.add('no-logo'); };
-  img.src = 'assets/partners/' + c.id + '.svg';
+  img.src = TL_ROOT + 'assets/partners/' + c.id + '.svg';
   span.appendChild(img);
   return span;
 };

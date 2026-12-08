@@ -8,7 +8,9 @@
 <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="description" content="Terralume Cloud Limited is a Hong Kong cloud services provider helping businesses plan, migrate, manage and optimise infrastructure across seven cloud platforms.">
+<link rel="alternate" hreflang="en" href="about.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-cn/about.html">
+<meta name="description" content="Terralume is a Hong Kong cloud services provider helping businesses plan, migrate, manage and optimise infrastructure across seven cloud platforms.">
 <!-- LAB ONLY: Google Fonts for quick preview. The real site self-hosts woff2 (PLAN §6: no CDN). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +33,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <path d="M4 36h40" style="stroke:var(--m-line);stroke-width:2.5;stroke-linecap:round;fill:none"/>
   </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
   <symbol id="i-down"  viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-menu"  viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
@@ -91,6 +94,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
       </ul>
     </nav>
     <div class="actions">
+      <a class="btn btn--glass btn--sm lang" data-lang-switch href="zh-cn/about.html" hreflang="zh-CN" lang="zh-CN" data-glass="light"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>简体中文</span></a>
       <a class="btn btn--glass btn--sm tg" href="https://t.me/HKGpikachu" target="_blank" rel="noopener" data-glass="light" aria-label="Chat on Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg><span class="tg-text">Telegram</span></a>
       <a class="btn btn--sun btn--sm book" href="contact.html">Book<span class="book-more"> a free consultation</span></a>
       <button class="btn btn--glass btn--sm menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-glass="light">
@@ -104,6 +108,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <a class="nav-link" href="solutions.html">Solutions</a>
     <a class="nav-link" href="about.html" aria-current="page">About</a>
     <a class="nav-link" href="contact.html">Contact</a>
+    <a class="nav-link" data-lang-switch href="zh-cn/about.html" hreflang="zh-CN" lang="zh-CN"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>简体中文</span></a>
     <div class="cta">
       <a class="btn btn--sun" href="contact.html">Book a free consultation</a>
       <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
@@ -119,7 +124,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">About us</span></li></ol></nav>
     <p class="eyebrow">About us</p>
     <h1 id="page-title">Your <span class="nowrap">multi-cloud</span> partner in Hong Kong</h1>
-    <p class="lede">Terralume Cloud Limited helps businesses in Hong Kong, mainland China and Asia-Pacific plan, migrate, manage and optimise their cloud infrastructure across seven leading platforms.</p>
+    <p class="lede">Terralume helps businesses in Hong Kong, mainland China and Asia-Pacific plan, migrate, manage and optimise their cloud infrastructure across seven leading platforms.</p>
     <dl class="aa-stats"><div><dt>Incorporated in Hong Kong</dt><dd>2025</dd></div><div><dt>Cloud platforms supported</dt><dd>7</dd></div><div><dt>Markets served: Hong Kong, mainland China and Asia-Pacific</dt><dd>3</dd></div><div><dt>Dedicated point of contact for every client</dt><dd>1</dd></div></dl>
   </div>
 </section>
@@ -134,7 +139,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 
       <section class="aa-sec" id="overview" aria-labelledby="overview-t">
         <p class="aa-num">01</p><h2 id="overview-t">Who we are</h2>
-        <div class="aa-cols"><p>Terralume Cloud Limited is a cloud services provider incorporated in Hong Kong. We work across AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus, giving clients a single partner for cloud accounts, architecture, operations and billing.</p><p>Our name reflects our approach: <em>terra</em>, the ground, and <em>lume</em>, light. We keep every cloud decision grounded in business needs, and bring clarity to what our clients run, what it costs and why.</p></div>
+        <div class="aa-cols"><p>Terralume is a cloud services provider incorporated in Hong Kong. We work across AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus, giving clients a single partner for cloud accounts, architecture, operations and billing.</p><p>Our name reflects our approach: <em>terra</em>, the ground, and <em>lume</em>, light. We keep every cloud decision grounded in business needs, and bring clarity to what our clients run, what it costs and why.</p></div>
       </section>
 
       <section class="aa-sec" id="mission" aria-labelledby="mission-t">
@@ -164,7 +169,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
 
       <section class="aa-sec" id="company" aria-labelledby="company-t">
         <p class="aa-num">06</p><h2 id="company-t">Company information</h2>
-        <dl class="aa-table"><dt>Registered name</dt><dd>Terralume Cloud Limited</dd><dt>Business Registration No.</dt><dd>78569983</dd><dt>Incorporated</dt><dd>5 August 2025, Hong Kong</dd><dt>Company type</dt><dd>Private company limited by shares</dd><dt>Office</dt><dd>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</dd><dt>Business hours</dt><dd>Monday to Friday, 9:00–18:00 HKT</dd><dt>Telegram</dt><dd><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">@HKGpikachu</a></dd></dl>
+        <dl class="aa-table"><dt>Registered name</dt><dd>Terralume Cloud Limited</dd><dt>Business Registration No.</dt><dd>78569983</dd><dt>Incorporated</dt><dd>5 August 2025, Hong Kong</dd><dt>Company type</dt><dd>Private company limited by shares</dd><dt>Office</dt><dd>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</dd><dt>Business hours</dt><dd>Monday to Friday, 9:00–18:00 HKT</dd><dt>Telegram</dt><dd><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Chat with us</a></dd></dl>
         <p class="small-label" style="margin-top:28px">Cloud platforms we support</p>
         <ul class="cloud-pills"><li><span class="pill-logo" data-mono="AWS"><img src="assets/partners/aws.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>AWS</li><li><span class="pill-logo" data-mono="Az"><img src="assets/partners/azure.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Microsoft Azure</li><li><span class="pill-logo" data-mono="G"><img src="assets/partners/google-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Google Cloud</li><li><span class="pill-logo" data-mono="Ali"><img src="assets/partners/alibaba-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Alibaba Cloud</li><li><span class="pill-logo" data-mono="Tc"><img src="assets/partners/tencent-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Tencent Cloud</li><li><span class="pill-logo" data-mono="Hw"><img src="assets/partners/huawei-cloud.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>Huawei Cloud</li><li><span class="pill-logo" data-mono="BP"><img src="assets/partners/byteplus.svg" alt="" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span>BytePlus</li></ul>
         <div class="aa-links"><a class="btn btn--primary" href="contact.html">Contact us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="https://hkg.databasesets.com/en/gongsimingdan/number/78569983" target="_blank" rel="noopener">View company registration details</a></div>
@@ -211,7 +216,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
         </nav>
         <div>
           <h3>Contact</h3>
-          <ul><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Telegram: @HKGpikachu</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+          <ul><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Chat on Telegram</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
         </div>
         <nav aria-labelledby="f-legal">
           <h3 id="f-legal">Legal</h3>

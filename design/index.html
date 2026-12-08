@@ -8,6 +8,8 @@
 <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-cn/index.html">
 <meta name="description" content="Hong Kong multi-cloud partner for AWS, Azure, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud and BytePlus. We plan, move, run and protect your cloud.">
 <!-- LAB ONLY: Google Fonts for quick preview. The real site self-hosts woff2 (PLAN §6: no CDN). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +32,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <path d="M4 36h40" style="stroke:var(--m-line);stroke-width:2.5;stroke-linecap:round;fill:none"/>
   </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
   <symbol id="i-down"  viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-menu"  viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
@@ -91,6 +94,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
       </ul>
     </nav>
     <div class="actions">
+      <a class="btn btn--glass btn--sm lang" data-lang-switch href="zh-cn/index.html" hreflang="zh-CN" lang="zh-CN" data-glass="light"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>简体中文</span></a>
       <a class="btn btn--glass btn--sm tg" href="https://t.me/HKGpikachu" target="_blank" rel="noopener" data-glass="light" aria-label="Chat on Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg><span class="tg-text">Telegram</span></a>
       <a class="btn btn--sun btn--sm book" href="contact.html">Book<span class="book-more"> a free consultation</span></a>
       <button class="btn btn--glass btn--sm menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-glass="light">
@@ -104,6 +108,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
     <a class="nav-link" href="solutions.html">Solutions</a>
     <a class="nav-link" href="about.html">About</a>
     <a class="nav-link" href="contact.html">Contact</a>
+    <a class="nav-link" data-lang-switch href="zh-cn/index.html" hreflang="zh-CN" lang="zh-CN"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>简体中文</span></a>
     <div class="cta">
       <a class="btn btn--sun" href="contact.html">Book a free consultation</a>
       <a class="btn btn--telegram" href="https://t.me/HKGpikachu" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Chat on Telegram</a>
@@ -271,7 +276,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
       <li><article class="card reason-card"><div class="card-head"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-neutral"/></svg></span><h3>We don't sell one cloud</h3></div><p>With seven platforms to choose from, we have no reason to push any of them. We recommend the one that fits, and say so when staying where you are is the better deal.</p></article></li>
       <li><article class="card reason-card"><div class="card-head"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg></span><h3>Start with one workload</h3></div><p>No big-bang projects. Begin with one app or one cost review, see the result, then decide what comes next.</p></article></li>
       <li><article class="card reason-card"><div class="card-head"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg></span><h3>A cost report every month</h3></div><p>Every plan includes a plain report: what you spent, what changed and what we would cut next.</p></article></li>
-      <li><article class="card reason-card"><div class="card-head"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><h3>A Hong Kong team, in your time zone</h3></div><p>Office hours are Mon–Fri, 9:00–18:00 HKT, on Telegram and email. Managed Cloud plans add <span class="ph ph--ink">[[ON_CALL]]</span> on-call for incidents.</p></article></li>
+      <li><article class="card reason-card"><div class="card-head"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><h3>A Hong Kong team, in your time zone</h3></div><p>Office hours are Mon–Fri, 9:00–18:00 HKT, on Telegram. Managed Cloud plans add <span class="ph ph--ink">[[ON_CALL]]</span> on-call for incidents.</p></article></li>
     </ol>
   </div>
   <div class="wrap plan">
@@ -459,7 +464,7 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
         </nav>
         <div>
           <h3>Contact</h3>
-          <ul><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Telegram: @HKGpikachu</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
+          <ul><li><a href="https://t.me/HKGpikachu" target="_blank" rel="noopener">Chat on Telegram</a></li><li>Room 602, 6/F, Kai Yue Commercial Building, No. 2C Argyle Street, Mong Kok, Kowloon, Hong Kong</li><li>Mon–Fri, 9:00–18:00 HKT</li></ul>
         </div>
         <nav aria-labelledby="f-legal">
           <h3 id="f-legal">Legal</h3>

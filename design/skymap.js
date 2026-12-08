@@ -25,6 +25,27 @@
   const NS = 'http://www.w3.org/2000/svg';
   let active = null, preview = null, filter = null;
 
+  const T = document.documentElement.lang.startsWith('zh') ? {
+    equator: '赤道', list: a => a.join('、'), of: (n, t) => `${t} 个云平台中的 ${n} 个`, allClouds: '全部云平台',
+    selected: (c, n, t) => `已选择${c}：${t} 个云平台中有 ${n} 个在此设有区域。`, cleared: '已取消选择。',
+    home: '（我们的总部）', askCity: c => `咨询${c} `, askAny: '咨询某个区域 ', aboutCity: c => `${c}的云区域`, aboutAny: '云区域',
+    homeTag: '我们的总部', line: (n, t) => `七大云平台中有 <strong>${n} 个</strong>在此设有区域。`,
+    noteHome: '我们的团队就在这里，按香港时间工作。', noteCn: '在中国内地托管的公开网站需要办理 ICP备案，我们会与您一起准备。',
+    oneHead: '仅显示一个云平台', runs: (n, t, list) => `在其中 <strong>${n} 座城市</strong>设有区域：${list}。`,
+    introHead: '亚太地区', introTitle: (r, c) => `${r} 座城市，${c} 个云平台`,
+    introLine: '点击一颗星，查看哪些云平台在那里运行。星星越亮，选择越多。',
+    legend: '<span class="sc-key sc-key--home" aria-hidden="true"></span>香港，我们的总部 <span class="sc-key" aria-hidden="true"></span>云区域'
+  } : {
+    equator: 'EQUATOR', list: a => a.join(', '), of: (n, t) => `${n} of ${t} clouds`, allClouds: 'All clouds',
+    selected: (c, n, t) => `${c} selected: ${n} of ${t} clouds run a region here.`, cleared: 'Selection cleared.',
+    home: ' (our home)', askCity: c => `Ask about ${c} `, askAny: 'Ask about a region ', aboutCity: c => 'cloud regions in ' + c, aboutAny: 'cloud regions',
+    homeTag: 'Our home', line: (n, t) => `<strong>${n} of ${t}</strong> of the seven clouds run a region here.`,
+    noteHome: 'Our team is based here and works Hong Kong hours.', noteCn: 'Public websites hosted in mainland China need an ICP filing. We prepare it with you.',
+    oneHead: 'Showing one cloud', runs: (n, t, list) => `Runs regions in <strong>${n} of these ${t} cities</strong>: ${list}.`,
+    introHead: 'Asia-Pacific', introTitle: (r, c) => `${r} cities, ${c} clouds`,
+    introLine: 'Select a star to see which clouds run there. The brighter the star, the more choice you have.',
+    legend: '<span class="sc-key sc-key--home" aria-hidden="true"></span>Hong Kong, our home <span class="sc-key" aria-hidden="true"></span>Cloud region'
+  };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
 
@@ -33,14 +54,14 @@
   for (let lon = 80; lon <= 170; lon += 20) grat.append(el('line', { x1: X(lon), x2: X(lon), y1: 0, y2: H }));
   for (let lat = 40; lat >= -40; lat -= 20) grat.append(el('line', { x1: 0, x2: W, y1: Y(lat), y2: Y(lat) }));
   grat.append(el('line', { x1: 0, x2: W, y1: Y(0), y2: Y(0), class: 'sm-eq' }));
-  const eqLabel = el('text', { x: 8, y: Y(0) - 8, class: 'sm-eq-label' }); eqLabel.textContent = 'EQUATOR';
+  const eqLabel = el('text', { x: 8, y: Y(0) - 8, class: 'sm-eq-label' }); eqLabel.textContent = T.equator;
   grat.append(eqLabel);
   svg.append(grat);
 
-  /* ---- Constellation: arcs only where we run a real link, Hong Kong ↔ mainland China ---- */
+  /* ---- Constellation: an arc from Hong Kong, our base, to every city ---- */
   const links = {};
   const hx = X(home.lon), hy = Y(home.lat);
-  R.filter(r => !r.home && r.cn).forEach(r => {
+  R.filter(r => !r.home).forEach(r => {
     const x = X(r.lon), y = Y(r.lat), mx = (hx + x) / 2, my = (hy + y) / 2;
     const dx = x - hx, dy = y - hy, len = Math.hypot(dx, dy) || 1, bend = len * 0.12;
     const cx = mx - dy / len * bend, cy = my + dx / len * bend;   // always bow to the same side
@@ -62,7 +83,7 @@
     b.style.setProperty('--s', (5 + r.clouds.length * 1.4) + 'px');   // more clouds → bigger, brighter
     b.style.setProperty('--d', (-(i * 0.73) % 4) + 's');
     b.innerHTML = `<span class="sm-dot" aria-hidden="true"></span><span class="sm-label">${esc(r.city)}</span>` +
-      `<span class="visually-hidden">, ${r.clouds.length} of ${C.length} clouds</span>`;
+      `<span class="visually-hidden">, ${T.of(r.clouds.length, C.length)}</span>`;
     const show = () => { preview = r.id; render(); };
     const hide = () => { if (preview === r.id) { preview = null; render(); } };
     b.addEventListener('mouseenter', show);
@@ -82,7 +103,7 @@
     b.setAttribute('aria-pressed', String(!id));
     chips.append(b);
   };
-  addChip(null, 'All clouds');
+  addChip(null, T.allClouds);
   C.forEach(c => addChip(c.id, c.name));
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip');
@@ -95,7 +116,7 @@
 
   function select(id) {
     active = id; preview = null; render();
-    if (status) status.textContent = id ? `${byId(id).city} selected: ${byId(id).clouds.length} of ${C.length} clouds run a region here.` : 'Selection cleared.';
+    if (status) status.textContent = id ? T.selected(byId(id).city, byId(id).clouds.length, C.length) : T.cleared;
   }
   root.addEventListener('keydown', e => { if (e.key === 'Escape' && active) select(null); });
   // Phones: the map is too small to tap accurately, so the list leads and the map illustrates
@@ -103,7 +124,7 @@
 
   /* ---- Text version of the map ---- */
   if (listBox) {
-    listBox.innerHTML = R.map(r => `<li><strong>${esc(r.city)}</strong>${r.home ? ' (our home)' : ''}: ${esc(r.clouds.map(id => cloudById[id].name).join(', '))}</li>`).join('');
+    listBox.innerHTML = R.map(r => `<li><strong>${esc(r.city)}</strong>${r.home ? T.home : ''}: ${esc(T.list(r.clouds.map(id => cloudById[id].name)))}</li>`).join('');
   }
   document.querySelectorAll('[data-stat="cities"]').forEach(n => { n.textContent = R.length; });
 
@@ -126,8 +147,8 @@
     const shown = preview || active;
     if (ask) {
       const r = active && byId(active);
-      ask.href = r ? `contact.html?about=${encodeURIComponent('cloud regions in ' + r.city)}` : 'contact.html?about=cloud%20regions';
-      ask.firstChild.textContent = r ? `Ask about ${r.city} ` : 'Ask about a region ';
+      ask.href = 'contact.html?about=' + encodeURIComponent(r ? T.aboutCity(r.city) : T.aboutAny);
+      ask.firstChild.textContent = r ? T.askCity(r.city) : T.askAny;
     }
     starsBox.querySelectorAll('.sm-star').forEach(b => {
       const r = byId(b.dataset.id);
@@ -145,11 +166,11 @@
       const r = byId(shown);
       card.innerHTML = `
         <p class="sc-eyebrow">${esc(r.country)}</p>
-        <p class="sc-title">${esc(r.city)}${r.home ? ' <span class="sc-home">Our home</span>' : ''}</p>
-        <p class="sc-line"><strong>${r.clouds.length} of ${C.length}</strong> of the seven clouds run a region here.</p>`;
+        <p class="sc-title">${esc(r.city)}${r.home ? ` <span class="sc-home">${T.homeTag}</span>` : ''}</p>
+        <p class="sc-line">${T.line(r.clouds.length, C.length)}</p>`;
       card.append(cloudPills(r.clouds));
-      const note = r.home ? 'Our team is based here and works Hong Kong hours.'
-        : r.cn ? 'Public websites hosted in mainland China need an ICP filing. We prepare it with you.'
+      const note = r.home ? T.noteHome
+        : r.cn ? T.noteCn
         : '';
       if (note) card.insertAdjacentHTML('beforeend', `<p class="sc-note">${esc(note)}</p>`);
       return;
@@ -158,16 +179,16 @@
       const c = cloudById[filter];
       const cities = R.filter(r => r.clouds.includes(filter));
       card.innerHTML = `
-        <p class="sc-eyebrow">Showing one cloud</p>
+        <p class="sc-eyebrow">${T.oneHead}</p>
         <p class="sc-title">${esc(c.name)}</p>
-        <p class="sc-line">Runs regions in <strong>${cities.length} of these ${R.length} cities</strong>: ${esc(cities.map(r => r.city).join(', '))}.</p>`;
+        <p class="sc-line">${T.runs(cities.length, R.length, esc(T.list(cities.map(r => r.city))))}</p>`;
       return;
     }
     card.innerHTML = `
-      <p class="sc-eyebrow">Asia-Pacific</p>
-      <p class="sc-title">${R.length} cities, ${C.length} clouds</p>
-      <p class="sc-line">Select a star to see which clouds run there. The brighter the star, the more choice you have.</p>
-      <p class="sc-legend"><span class="sc-key sc-key--home" aria-hidden="true"></span>Hong Kong, our home <span class="sc-key" aria-hidden="true"></span>Cloud region</p>`;
+      <p class="sc-eyebrow">${T.introHead}</p>
+      <p class="sc-title">${T.introTitle(R.length, C.length)}</p>
+      <p class="sc-line">${T.introLine}</p>
+      <p class="sc-legend">${T.legend}</p>`;
   }
   render();
 

@@ -1,0 +1,8 @@
+{
+  "name": "terralume-i18n",
+  "private": true,
+  "description": "Builds design/zh-cn/ from the English pages, and the Chinese heading font subset.",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "subset-font": "^2.10.0" }
+}

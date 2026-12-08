@@ -4,6 +4,7 @@
 (() => {
   const q = new URLSearchParams(location.search);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ZH = document.documentElement.lang.startsWith('zh');   // Chinese pages (design/zh-cn/)
 
   /* LAB ONLY (remove in Phase C): ?only=<section id> or ?only=footer, for headless screenshots */
   const only = q.get('only');
@@ -251,7 +252,9 @@
     if (svc && sel && [...sel.options].some(o => o.value === svc)) sel.value = svc;
     // Carry context from the Cloud Finder and sky map, e.g. contact.html?about=AWS%20for%20Mainland%20China
     const about = (q.get('about') || '').trim().slice(0, 120), msg = form.querySelector('[name="message"]');
-    if (about && msg && !msg.value) msg.value = `I'd like to talk about ${about}.
+    if (about && msg && !msg.value) msg.value = ZH ? `我想咨询：${about}。
+
+` : `I'd like to talk about ${about}.
 
 `;
 
@@ -288,8 +291,8 @@
     if (!wrap) return;
     wrap.innerHTML = `<div class="toast" role="status">
       <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-      <div><strong>Message sent. It's on its way up.</strong><p>We'll reply within 1 business day. Need us sooner? Chat on Telegram.</p></div>
-      <button class="close" type="button" aria-label="Dismiss"><svg class="icon" aria-hidden="true" style="width:18px;height:18px"><use href="#i-close"/></svg></button></div>`;
+      <div>${ZH ? '<strong>留言已发送，正在送达。</strong><p>我们会在 1 个工作日内回复。急需联系？请在 Telegram 上找我们。</p>' : '<strong>Message sent. It\'s on its way up.</strong><p>We\'ll reply within 1 business day. Need us sooner? Chat on Telegram.</p>'}</div>
+      <button class="close" type="button" aria-label="${ZH ? '关闭' : 'Dismiss'}"><svg class="icon" aria-hidden="true" style="width:18px;height:18px"><use href="#i-close"/></svg></button></div>`;
     wrap.querySelector('.close').addEventListener('click', () => { wrap.innerHTML = ''; });
   }
   if (q.has('sent')) showToast();                     // LAB ONLY: ?sent shows the success toast
