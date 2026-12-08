@@ -1,6 +1,7 @@
 /* Terralume — Sky map: cloud regions shown as stars on a night sky.
    Becomes assets/js/skymap.js in Phase C. Needs clouds.js and regions.js.
-   Hover, focus or tap a star → which clouds run there. Provider chips dim the other stars.
+   Hover or focus a star to preview it; click or tap to select it (again, or Esc, to clear).
+   Provider chips dim the other stars. Only the selection is announced to screen readers.
    Brighter star = more clouds in that city. Hong Kong (home) is the sun-coloured star. */
 (() => {
   const root = document.querySelector('[data-skymap]');
@@ -18,8 +19,11 @@
   const card = root.querySelector('.sm-card');
   const chips = root.querySelector('[data-sm-filter]');
   const listBox = root.querySelector('[data-sm-list]');
+  const status = root.querySelector('[data-sm-status]');
+  const ask = root.querySelector('[data-sm-ask]');
+  const listDetails = root.querySelector('.sm-list');
   const NS = 'http://www.w3.org/2000/svg';
-  let active = null, filter = null;
+  let active = null, preview = null, filter = null;
 
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
@@ -33,10 +37,10 @@
   grat.append(eqLabel);
   svg.append(grat);
 
-  /* ---- Constellation: a soft arc from Hong Kong to every other city ---- */
+  /* ---- Constellation: arcs only where we run a real link, Hong Kong ↔ mainland China ---- */
   const links = {};
   const hx = X(home.lon), hy = Y(home.lat);
-  R.filter(r => !r.home).forEach(r => {
+  R.filter(r => !r.home && r.cn).forEach(r => {
     const x = X(r.lon), y = Y(r.lat), mx = (hx + x) / 2, my = (hy + y) / 2;
     const dx = x - hx, dy = y - hy, len = Math.hypot(dx, dy) || 1, bend = len * 0.12;
     const cx = mx - dy / len * bend, cy = my + dx / len * bend;   // always bow to the same side
@@ -59,10 +63,13 @@
     b.style.setProperty('--d', (-(i * 0.73) % 4) + 's');
     b.innerHTML = `<span class="sm-dot" aria-hidden="true"></span><span class="sm-label">${esc(r.city)}</span>` +
       `<span class="visually-hidden">, ${r.clouds.length} of ${C.length} clouds</span>`;
-    const pick = () => { active = r.id; render(); };
-    b.addEventListener('mouseenter', pick);
-    b.addEventListener('focus', pick);
-    b.addEventListener('click', pick);
+    const show = () => { preview = r.id; render(); };
+    const hide = () => { if (preview === r.id) { preview = null; render(); } };
+    b.addEventListener('mouseenter', show);
+    b.addEventListener('mouseleave', hide);
+    b.addEventListener('focus', show);
+    b.addEventListener('blur', hide);
+    b.addEventListener('click', () => select(active === r.id ? null : r.id));
     li.append(b);
     starsBox.append(li);
   });
@@ -86,6 +93,14 @@
     render();
   });
 
+  function select(id) {
+    active = id; preview = null; render();
+    if (status) status.textContent = id ? `${byId(id).city} selected: ${byId(id).clouds.length} of ${C.length} clouds run a region here.` : 'Selection cleared.';
+  }
+  root.addEventListener('keydown', e => { if (e.key === 'Escape' && active) select(null); });
+  // Phones: the map is too small to tap accurately, so the list leads and the map illustrates
+  if (listDetails && matchMedia('(max-width: 600px)').matches) listDetails.open = true;
+
   /* ---- Text version of the map ---- */
   if (listBox) {
     listBox.innerHTML = R.map(r => `<li><strong>${esc(r.city)}</strong>${r.home ? ' (our home)' : ''}: ${esc(r.clouds.map(id => cloudById[id].name).join(', '))}</li>`).join('');
@@ -108,6 +123,12 @@
   }
 
   function render() {
+    const shown = preview || active;
+    if (ask) {
+      const r = active && byId(active);
+      ask.href = r ? `contact.html?about=${encodeURIComponent('cloud regions in ' + r.city)}` : 'contact.html?about=cloud%20regions';
+      ask.firstChild.textContent = r ? `Ask about ${r.city} ` : 'Ask about a region ';
+    }
     starsBox.querySelectorAll('.sm-star').forEach(b => {
       const r = byId(b.dataset.id);
       const off = !!filter && !r.clouds.includes(filter);
@@ -116,16 +137,16 @@
       const link = links[r.id];
       if (link) {
         link.classList.toggle('is-off', off);
-        link.classList.toggle('is-on', r.id === active);
+        link.classList.toggle('is-on', r.id === shown);
       }
     });
 
-    if (active) {
-      const r = byId(active);
+    if (shown) {
+      const r = byId(shown);
       card.innerHTML = `
         <p class="sc-eyebrow">${esc(r.country)}</p>
         <p class="sc-title">${esc(r.city)}${r.home ? ' <span class="sc-home">Our home</span>' : ''}</p>
-        <p class="sc-line"><strong>${r.clouds.length} of ${C.length}</strong> of our clouds run a region here.</p>`;
+        <p class="sc-line"><strong>${r.clouds.length} of ${C.length}</strong> of the seven clouds run a region here.</p>`;
       card.append(cloudPills(r.clouds));
       const note = r.home ? 'Our team is based here and works Hong Kong hours.'
         : r.cn ? 'Public websites hosted in mainland China need an ICP filing. We prepare it with you.'
@@ -145,7 +166,7 @@
     card.innerHTML = `
       <p class="sc-eyebrow">Asia-Pacific</p>
       <p class="sc-title">${R.length} cities, ${C.length} clouds</p>
-      <p class="sc-line">Hover or tap a star to see which clouds run there. The brighter the star, the more choice you have.</p>
+      <p class="sc-line">Select a star to see which clouds run there. The brighter the star, the more choice you have.</p>
       <p class="sc-legend"><span class="sc-key sc-key--home" aria-hidden="true"></span>Hong Kong, our home <span class="sc-key" aria-hidden="true"></span>Cloud region</p>`;
   }
   render();

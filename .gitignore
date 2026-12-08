@@ -1,5 +1,10 @@
 # Internal planning notes (kept locally, not in the repo)
 PLAN.md
+PRODUCT.md
+
+# Design tooling and lab-only scratch pages (not part of the site)
+.impeccable/
+design/type-lab.html
 
 # Local screenshots and scratch output
 *.png.tmp

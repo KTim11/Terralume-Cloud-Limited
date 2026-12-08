@@ -1,5 +1,5 @@
 /* Terralume — shared page behaviour (every page). Becomes assets/js/main.js in Phase C.
-   Header glass on scroll · Services dropdown · mobile drawer · logo marquee pause ·
+   Header glass on scroll · Services dropdown · mobile drawer ·
    flight path draw · contact form (validation + demo success). */
 (() => {
   const q = new URLSearchParams(location.search);
@@ -89,18 +89,6 @@
   });
   syncHeader();
 
-  /* ---- Logo marquee: pause button (WCAG 2.2.2). Hover/focus also pause via CSS. ---- */
-  document.querySelectorAll('[data-marquee]').forEach(m => {
-    const b = m.querySelector('[data-mq-toggle]');
-    b.addEventListener('click', () => {
-      const paused = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', paused);
-      m.classList.toggle('is-paused', paused);
-      b.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
-      b.querySelector('.visually-hidden').textContent = paused ? 'Play the logo strip' : 'Pause the logo strip';
-    });
-  });
-
   /* ---- Flight path draws once when it comes into view ---- */
   document.querySelectorAll('[data-flight]').forEach(f => {
     if (reduce.matches || !('IntersectionObserver' in window)) { f.classList.add('is-drawn'); return; }
@@ -118,12 +106,27 @@
     subLinks.forEach(a => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
   }
 
+  /* ---- Phone booking dock: visible between the hero and the footer CTA ---- */
+  const dock = document.querySelector('[data-dock]');
+  const dockFrom = document.querySelector('.hero'), dockTo = document.querySelector('.footer-cta');
+  if (dock && dockFrom && dockTo && 'IntersectionObserver' in window) {
+    let pastHero = false, atEnd = false;
+    const sync = () => dock.classList.toggle('is-shown', pastHero && !atEnd);
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(dockFrom);
+    new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }).observe(dockTo);
+  }
+
   /* ---- Contact form ---- */
   const form = document.querySelector('[data-contact-form]');
   if (form) {
     // Pre-select the service from links like contact.html?service=finops
     const svc = q.get('service'), sel = form.querySelector('[name="service"]');
     if (svc && sel && [...sel.options].some(o => o.value === svc)) sel.value = svc;
+    // Carry context from the Cloud Finder and sky map, e.g. contact.html?about=AWS%20for%20Mainland%20China
+    const about = (q.get('about') || '').trim().slice(0, 120), msg = form.querySelector('[name="message"]');
+    if (about && msg && !msg.value) msg.value = `I'd like to talk about ${about}.
+
+`;
 
     const checks = {
       name: v => v.trim() !== '',

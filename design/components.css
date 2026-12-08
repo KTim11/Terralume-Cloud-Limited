@@ -13,27 +13,35 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4 {
+  text-wrap: balance;
   font-family: var(--font-head);
   font-weight: 600;
   line-height: var(--lh-head);
   letter-spacing: var(--track-head);
   margin: 0;
 }
-p { margin: 0; }
+/* Large headings use the serif display face (it only has weight 400) */
+h1, h2, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--track-display);
+}
+p { margin: 0; text-wrap: pretty; }
 a { color: var(--sky-600); text-underline-offset: 3px; }
 a:hover { color: var(--sky-800); }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+.on-night, .site-footer { --focus: var(--focus-night); }   /* dark skies keep the white + sun ring */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
+/* Section label: DM Sans, sentence case. Mono is kept for data (step numbers, regions, labels on maps). */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-eyebrow);
-  font-weight: 500;
-  letter-spacing: var(--track-eyebrow);
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--sky-600);
 }
 .on-night .eyebrow { color: var(--star); }
@@ -171,7 +179,7 @@ a:hover { color: var(--sky-800); }
   padding: 28px;
   box-shadow: var(--shadow-sm);
 }
-.card h3 { font-size: var(--fs-h4); }
+.card h3, .card h4 { font-size: var(--fs-h4); }
 .card p  { color: var(--ink-2); }
 .card .eyebrow { color: var(--sky-600); }
 .card[class*="-card"], .card.forecast { align-content: start; }
@@ -179,6 +187,10 @@ a:hover { color: var(--sky-800); }
 /* Pain card — "cloudy" problems. Muted, slightly grey sky. */
 .pain-card { background: linear-gradient(180deg, #EEF2F8, var(--cloud) 70%); display: grid; gap: 14px; }
 .pain-card .icon-badge { background: #E1E7F0; color: #5B6B82; }
+
+/* Card heading: icon beside the title, not stacked above it */
+.card-head { display: flex; align-items: center; gap: 14px; }
+.card-head .icon-badge { flex: none; width: 44px; height: 44px; border-radius: 14px; }
 
 /* Service card — clickable whole card, real link inside */
 .service-card {
@@ -201,7 +213,7 @@ a:hover { color: var(--sky-800); }
   background: var(--g-day); border-color: var(--sky-200);
 }
 .forecast .row { display: flex; justify-content: space-between; align-items: center; }
-.forecast .cond { font: 600 1.5rem/1.1 var(--font-head); letter-spacing: var(--track-head); color: var(--ink); margin-top: 6px; }
+.forecast .cond { font: 600 1.375rem/1.15 var(--font-head); letter-spacing: var(--track-head); color: var(--ink); margin-top: 6px; }
 .forecast .metric { font: 500 .9375rem/1.4 var(--font-mono); color: var(--sky-800); }
 .forecast .note { font-size: .8125rem; color: var(--ink-2); }
 .forecast .sun { width: 40px; height: 40px; color: var(--sun); }
@@ -210,7 +222,7 @@ a:hover { color: var(--sky-800); }
 /* ---------- Stat strip ---------- */
 .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
 .stat { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--sky-200); }
-.stat .value { font: 600 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--font-head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat .value { font: 400 clamp(2.75rem, 2.2rem + 2vw, 3.75rem)/1 var(--font-display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .stat .label { font-size: .9375rem; color: var(--ink-2); }
 .on-night .stat { border-top-color: rgba(255,233,168,.25); }
 .on-night .stat .value { color: #fff; }
@@ -225,7 +237,7 @@ a:hover { color: var(--sky-800); }
   list-style: none; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 22px 4px;
-  font: 600 1.125rem/1.35 var(--font-head);
+  font: 600 1.125rem/1.35 var(--font-body);
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary:hover { color: var(--sky-600); }
@@ -311,7 +323,7 @@ a:hover { color: var(--sky-800); }
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .logo svg { width: 40px; height: 40px; }
-.logo .word { font: 600 1.25rem/1 var(--font-head); letter-spacing: .06em; }
+.logo .word { font: 600 1.25rem/1 var(--font-logo); letter-spacing: .06em; }
 .logo .word small { display: block; margin-top: 3px; font: 500 .5625rem/1 var(--font-mono); letter-spacing: .32em; color: var(--ink-2); }
 .logo--white { color: #fff; }
 .logo--white .word small { color: rgba(255,255,255,.75); }

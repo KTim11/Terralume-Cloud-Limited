@@ -53,8 +53,10 @@
   --g-sunrise: linear-gradient(180deg, #132A52 0%, #5B4A7A 45%, #F59E3D 100%);
 
   /* Type */
-  --font-head: "Outfit", ui-rounded, system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;  /* one weight (400) + italic: large text only, 24px+ */
+  --font-head: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;  /* small headings: card titles, labels, buttons */
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Outfit", ui-rounded, system-ui, sans-serif;  /* wordmark only */
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
 
   --fs-display: clamp(2.375rem, 1.6rem + 3.4vw, 3.75rem); /* 38 → 60 */
@@ -69,6 +71,7 @@
   --lh-head: 1.1;
   --lh-body: 1.6;
   --track-head: -0.02em;
+  --track-display: -0.01em;
   --track-eyebrow: 0.12em;
 
   /* Layout */
@@ -87,7 +90,8 @@
   --shadow-lg: 0 24px 64px rgba(36, 112, 201, .18);
 
   /* Focus */
-  --focus: 0 0 0 3px var(--cloud), 0 0 0 6px var(--sun);
+  --focus: 0 0 0 2px #fff, 0 0 0 4px var(--sky-800);   /* light surfaces: dark ring (sun on white is only 2.1:1) */
+  --focus-night: 0 0 0 3px var(--cloud), 0 0 0 6px var(--sun);
 
   /* Motion */
   --ease: cubic-bezier(.22, .61, .36, 1);
