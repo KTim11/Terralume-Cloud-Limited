@@ -338,43 +338,50 @@ if (location.hash.length > 1 && matchMedia('(prefers-reduced-motion: no-preferen
   <!-- Decorative: cloud floating over the hill at sunrise. Terra (ground) + lume (light). -->
   <div class="footer-scene" aria-hidden="true">
     <div class="shadow"></div>
-    <svg class="cloud" viewBox="0 0 600 270">
+    <svg class="cloud" viewBox="0 0 600 270" overflow="visible">
       <defs>
-        <filter id="fc-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
-        <mask id="fc-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="270">
-          <g fill="#fff" filter="url(#fc-soft)">
-            <circle cx="135" cy="200" r="62"/><circle cx="210" cy="152" r="84"/><circle cx="305" cy="114" r="102"/>
-            <circle cx="400" cy="146" r="84"/><circle cx="472" cy="192" r="64"/><circle cx="532" cy="222" r="38"/>
-            <circle cx="78" cy="226" r="36"/><rect x="78" y="196" width="456" height="56" rx="20"/>
-          </g>
-          <rect x="0" y="248" width="600" height="30" fill="#000" filter="url(#fc-soft)"/>
-        </mask>
+        <filter id="fc-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>
         <linearGradient id="fc-body" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F6FC"/><stop offset="1" stop-color="#C3CFE6"/>
         </linearGradient>
         <radialGradient id="fc-warm" cx=".1" cy=".95" r=".65">
-          <stop offset="0" stop-color="#FFC994" stop-opacity=".9"/><stop offset="1" stop-color="#FFC994" stop-opacity="0"/>
+          <stop offset="0" stop-color="#FFC994" stop-opacity=".85"/><stop offset="1" stop-color="#FFC994" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="fc-cool" cx=".9" cy=".9" r=".55">
-          <stop offset="0" stop-color="#8EA3CC" stop-opacity=".55"/><stop offset="1" stop-color="#8EA3CC" stop-opacity="0"/>
+          <stop offset="0" stop-color="#8EA3CC" stop-opacity=".5"/><stop offset="1" stop-color="#8EA3CC" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="fc-top" cx=".45" cy=".05" r=".5">
           <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
         </radialGradient>
+        <mask id="fc-m-a" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="200">
+          <g fill="#fff" filter="url(#fc-soft)"><circle cx="78" cy="108" r="40"/><circle cx="132" cy="76" r="56"/><circle cx="196" cy="70" r="50"/><circle cx="244" cy="104" r="38"/><rect x="40" y="96" width="232" height="52" rx="26"/></g>
+        </mask>
+        <mask id="fc-m-b" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="200">
+          <g fill="#fff" filter="url(#fc-soft)"><circle cx="56" cy="118" r="30"/><circle cx="96" cy="94" r="46"/><circle cx="168" cy="78" r="58"/><circle cx="234" cy="106" r="40"/><rect x="30" y="100" width="250" height="48" rx="24"/></g>
+        </mask>
+        <symbol id="fc-a" viewBox="0 0 300 160" overflow="visible">
+          <g mask="url(#fc-m-a)">
+            <rect width="300" height="160" fill="url(#fc-body)"/>
+            <g fill="#9FB3D8" opacity=".24"><circle cx="140" cy="130" r="44"/><circle cx="216" cy="126" r="36"/></g>
+            <g fill="#fff" opacity=".9"><circle cx="126" cy="64" r="40"/><circle cx="192" cy="60" r="34"/><circle cx="76" cy="100" r="26"/></g>
+            <rect width="300" height="160" fill="url(#fc-warm)"/><rect width="300" height="160" fill="url(#fc-cool)"/><rect width="300" height="160" fill="url(#fc-top)" opacity=".6"/>
+          </g>
+        </symbol>
+        <symbol id="fc-b" viewBox="0 0 300 160" overflow="visible">
+          <g mask="url(#fc-m-b)">
+            <rect width="300" height="160" fill="url(#fc-body)"/>
+            <g fill="#9FB3D8" opacity=".24"><circle cx="120" cy="130" r="40"/><circle cx="204" cy="128" r="40"/></g>
+            <g fill="#fff" opacity=".9"><circle cx="162" cy="68" r="42"/><circle cx="92" cy="88" r="30"/></g>
+            <rect width="300" height="160" fill="url(#fc-warm)"/><rect width="300" height="160" fill="url(#fc-cool)"/><rect width="300" height="160" fill="url(#fc-top)" opacity=".6"/>
+          </g>
+        </symbol>
       </defs>
-      <g mask="url(#fc-mask)">
-        <rect width="600" height="270" fill="url(#fc-body)"/>
-        <!-- billow shading: soft crescents where puffs overlap -->
-        <g fill="#9FB3D8" opacity=".22">
-          <circle cx="228" cy="196" r="70"/><circle cx="330" cy="170" r="84"/><circle cx="418" cy="200" r="64"/><circle cx="150" cy="232" r="46"/>
-        </g>
-        <g fill="#fff" opacity=".9">
-          <circle cx="205" cy="140" r="66"/><circle cx="300" cy="100" r="84"/><circle cx="392" cy="134" r="66"/><circle cx="128" cy="192" r="46"/><circle cx="466" cy="184" r="46"/>
-        </g>
-        <rect width="600" height="270" fill="url(#fc-warm)"/>
-        <rect width="600" height="270" fill="url(#fc-cool)"/>
-        <rect width="600" height="270" fill="url(#fc-top)" opacity=".6"/>
-      </g>
+      <!-- five small clouds; each drifts in from its side (--dx) and they overlap into one -->
+      <g class="fc-p fc-p1" style="--dx:-380px;--s0:0.6;--d:0.1s"><use href="#fc-a" x="150" y="0" width="290" height="155"/></g>
+      <g class="fc-p fc-p2" style="--dx:-440px;--s0:0.55;--d:0s"><use href="#fc-b" x="30" y="62" width="330" height="176"/></g>
+      <g class="fc-p fc-p3" style="--dx:440px;--s0:0.55;--d:0.05s"><use href="#fc-a" x="250" y="58" width="320" height="171"/></g>
+      <g class="fc-p fc-p4" style="--dx:-500px;--s0:0.7;--d:0.2s"><use href="#fc-b" x="0" y="132" width="210" height="112"/></g>
+      <g class="fc-p fc-p5" style="--dx:480px;--s0:0.7;--d:0.25s"><use href="#fc-a" x="390" y="128" width="200" height="107"/></g>
     </svg>
     <svg class="hill" viewBox="0 0 1440 240" preserveAspectRatio="none">
       <defs>

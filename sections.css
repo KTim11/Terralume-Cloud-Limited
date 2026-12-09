@@ -495,12 +495,28 @@
   .footer-scene .shadow { bottom: 17%; }
   .footer-scene .daisies { display: none; }   /* the stretched hill squashes them on narrow screens */
 }
+/* The cloud gathers: five small clouds drift in from left and right, overlap into one big cloud,
+   rest there, then drift back out. 6s a round: in 1.8s · together 1.8s · out 1.8s · apart .6s.
+   Each .fc-p sets --dx (start offset, in the cloud's own units: the cloud is 600 wide), --s0 (start size), --d (delay). */
+.footer-scene .cloud { overflow: visible; }
+.footer-scene .fc-p { transform-box: fill-box; transform-origin: 50% 85%; }
 @media (prefers-reduced-motion: no-preference) {
   .footer-scene .cloud { animation: float 9s ease-in-out infinite alternate; }
-  .footer-scene .shadow { animation: shadow 9s ease-in-out infinite alternate; }
+  .footer-scene .fc-p { animation: fc-gather 6s var(--d, 0s) infinite both; }
+  .footer-scene .shadow { animation: fc-shadow 6s infinite both; }
+  /* With the pull reveal, start the round each time the dome rises, so it always opens with the gathering */
+  .has-reveal .footer-scene:not(.is-out) :is(.fc-p, .shadow) { animation: none; }
 }
-@keyframes float  { to { transform: translateY(-14px); } }
-@keyframes shadow { to { transform: scaleX(.86); opacity: .7; } }
+@keyframes float { to { transform: translateY(-14px); } }
+@keyframes fc-gather {
+  0%, 100% { transform: translateX(var(--dx)) scale(var(--s0)); opacity: .9; animation-timing-function: cubic-bezier(.33, 0, .2, 1); }
+  30%, 60% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .67, 1); }
+  90% { transform: translateX(var(--dx)) scale(var(--s0)); opacity: .9; }
+}
+@keyframes fc-shadow {
+  0%, 90%, 100% { transform: scaleX(.45); opacity: .35; animation-timing-function: ease-in-out; }
+  30%, 60% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
+}
 
 .footer-legal { background: var(--terra-3); padding: 18px 0 26px; font-size: .8125rem; color: #E3ECD9; }
 .footer-legal .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }

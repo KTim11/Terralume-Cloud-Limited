@@ -174,11 +174,11 @@
 
   /* ---- Footer dome reveal: scroll (or drag) past the end of the page and the page scrolls on a little
      further while the sunrise scene rises into the new room as a dome. No space is kept for it at rest.
-     While you keep pulling it stays; once you stop it finishes rising, holds for HOLD ms, then sinks back. Scrolling up sinks it at once. ---- */
+     While you keep pulling it stays; once you stop it finishes rising, holds for HOLD ms (the cloud gathers meanwhile), then sinks back. Scrolling up sinks it at once. ---- */
   const scene = document.querySelector('.footer-scene');
   if (scene && !reduce.matches && !only) {
     document.documentElement.classList.add('has-reveal');
-    const HOLD = 2000, NUDGE = 24;   // ms on screen after the last input · pulls smaller than this are ignored
+    const HOLD = 4200, NUDGE = 24;   // ms on screen after the last input (long enough to watch the cloud gather) · pulls smaller than this are ignored
     let pull = 0, x = 0, raf = 0, idle = 0, hold = 0, touchY = null;
     const max = () => scene.offsetHeight;
     const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
