@@ -1,8 +1,8 @@
-/* Terralume — Chinese pages (design/zh-cn/). Loaded after the other stylesheets on those pages only.
+/* Terralume — Chinese pages (zh-cn/). Loaded after the other stylesheets on those pages only.
    Latin text keeps the site fonts; Chinese characters fall through to the system's CJK fonts:
    PingFang SC (Apple), Microsoft YaHei (Windows), Noto Sans SC / Source Han Sans SC (Android, Linux).
    Headings: 思源宋体 (Noto Serif SC), the Chinese partner of DM Serif Display. Only the characters our
-   headings use are kept (~60 KB); design/i18n/build.mjs rebuilds the file when the text changes. */
+   headings use are kept (~60 KB); i18n/build.mjs rebuilds the file when the text changes. */
 
 @font-face {
   font-family: "Terralume Serif SC";

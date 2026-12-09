@@ -4,7 +4,7 @@
 (() => {
   const q = new URLSearchParams(location.search);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const ZH = document.documentElement.lang.startsWith('zh');   // Chinese pages (design/zh-cn/)
+  const ZH = document.documentElement.lang.startsWith('zh');   // Chinese pages (zh-cn/)
 
   /* LAB ONLY (remove in Phase C): ?only=<section id> or ?only=footer, for headless screenshots */
   const only = q.get('only');

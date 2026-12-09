@@ -4,7 +4,7 @@ PRODUCT.md
 
 # Design tooling and lab-only scratch pages (not part of the site)
 .impeccable/
-design/type-lab.html
+type-lab.html
 
 # Local screenshots and scratch output
 *.png.tmp

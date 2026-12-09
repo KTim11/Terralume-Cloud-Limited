@@ -4,24 +4,38 @@ Marketing site for Terralume Cloud Limited, a Hong Kong multi-cloud solutions an
 provider working across AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud,
 Huawei Cloud and BytePlus.
 
-Plain HTML, CSS and JavaScript: no framework, no build step, no CDN.
+Plain HTML, CSS and JavaScript: no framework, no CDN. Live at
+<https://ktim11.github.io/Terralume-Cloud-Limited/> (GitHub Pages, from `main`).
 
 ## Folders
 
 | Path | What it is |
 |---|---|
-| `design/` | Design lab (code instead of Figma). `components.html` tests single components; `index.html`, `services.html`, `solutions.html`, `about.html` and `contact.html` are the page drafts. |
-| `design/assets/partners/` | Official partner logos (see the README there). |
+| `*.html`, `*.css`, `*.js` | The English site: Home, Services, Solutions, About, Contact, legal pages and 404. |
+| `zh-cn/` | The Simplified Chinese site. **Generated: do not edit by hand.** |
+| `i18n/` | Builds `zh-cn/`: `zh-cn.json` holds the translations, `build.mjs` applies them. |
+| `assets/` | Favicons, fonts and the official partner logos (see `assets/partners/README.md`). |
 
-The production pages (`index.html`, `assets/`, service pages and so on) are added in the build phase.
+## Chinese pages
+
+After changing an English page, rebuild the Chinese pages:
+
+```sh
+node i18n/build.mjs
+```
+
+It lists any English text without a translation: add it to `i18n/zh-cn.json` (or to `_keep` if it
+stays in English, like brand names) and run it again. The Chinese headings use a cut-down copy of
+Noto Serif SC (思源宋体); to refresh it when headings gain new characters, run `npm install` in
+`i18n/` once and have Noto Serif SC installed.
 
 ## Preview locally
 
-```sh
-python -m http.server 8080 --bind 127.0.0.1
-```
+Open `index.html` in a browser, or serve the folder:
 
-Then open <http://127.0.0.1:8080/design/index.html>. Opening the files directly (`file://`) also works.
+```sh
+npx serve .
+```
 
 ## Design notes
 

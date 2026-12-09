@@ -1,6 +1,6 @@
 /* Terralume — cloud provider data (DRAFT: confirm every line with the client before launch).
    Becomes assets/data/clouds.json in Phase C. A JS global here because fetch() is blocked on file://.
-   Logos: drop the official SVGs (from each partner's brand kit) into design/assets/partners/<id>.svg.
+   Logos: drop the official SVGs (from each partner's brand kit) into assets/partners/<id>.svg.
    Until a file exists, a neutral monogram is shown instead. */
 window.TL_CLOUDS = [
   {
@@ -65,7 +65,7 @@ window.TL_NEEDS = [
   { id: 'budget',    label: 'Tight budget' }
 ];
 
-/* Chinese pages (design/zh-cn/): the same data in Simplified Chinese. Brand names that Chinese readers
+/* Chinese pages (zh-cn/): the same data in Simplified Chinese. Brand names that Chinese readers
    use in English (AWS, Azure, Google Cloud, BytePlus) stay in English. */
 const TL_ZH = document.documentElement.lang.startsWith('zh');
 if (TL_ZH) {
