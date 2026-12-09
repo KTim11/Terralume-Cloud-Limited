@@ -61,7 +61,7 @@ for (const name of PAGES) {
   // 4. hreflang alternates, then every other local file one folder up (pages stay side by side in zh-cn/)
   html = html.replace(/(<link rel="alternate" hreflang="en" href=")([^"]+)"/, '$1../$2"')
              .replace(/(<link rel="alternate" hreflang="zh-CN" href=")zh-cn\/([^"]+)"/, '$1$2"');
-  html = html.replace(/(<(?:link|script|img|source)\b[^>]*?\s(?:href|src)=")([^"]*)"/g, (m, pre, url) =>
+  html = html.replace(/(<(?:link|script|img|source|image)\b[^>]*?\s(?:href|src)=")([^"]*)"/g, (m, pre, url) =>
     isLocalFile(url) && !isPage(url) && !url.startsWith('../') ? `${pre}../${url}"` : m);
 
   // 5. Chinese typography, after the page's own stylesheets
