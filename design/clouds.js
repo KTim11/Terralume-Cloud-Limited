@@ -46,11 +46,11 @@ window.TL_CLOUDS = [
     tags: ['china', 'regulated']
   },
   {
-    id: 'byteplus', name: 'BytePlus', full: 'BytePlus (ByteDance)', mono: 'BP',
-    line: 'ByteDance’s enterprise tech: recommendation, video tools and ModelArk AI models.',
-    best: 'Consumer apps, video and live commerce, AI features on a budget',
-    hk: null, china: false,
-    tags: ['media', 'budget']
+    id: 'byteplus', name: 'BytePlus / Volcengine', full: 'ByteDance’s cloud: BytePlus internationally, Volcengine (火山引擎) in mainland China', mono: 'BP',
+    line: 'ByteDance’s enterprise cloud and AI: recommendation, video tools and Doubao models, through ModelArk on BytePlus or Volcano Ark on Volcengine.',
+    best: 'Consumer apps, video and live commerce, AI features on a budget, in or out of mainland China',
+    hk: null, china: 'Mainland regions through Volcengine (火山引擎)',
+    tags: ['china', 'media', 'budget']
   }
 ];
 
@@ -66,7 +66,7 @@ window.TL_NEEDS = [
 ];
 
 /* Chinese pages (design/zh-cn/): the same data in Simplified Chinese. Brand names that Chinese readers
-   use in English (AWS, Azure, Google Cloud, BytePlus) stay in English. */
+   use in English (AWS, Azure, Google Cloud) stay in English. BytePlus also shows its mainland name, 火山引擎. */
 const TL_ZH = document.documentElement.lang.startsWith('zh');
 if (TL_ZH) {
   const zh = {
@@ -76,7 +76,7 @@ if (TL_ZH) {
     'alibaba-cloud': { name: '阿里云', full: '阿里云', line: '中国内地规模最大的云，CDN 覆盖亚洲各地。', best: '进入中国内地市场、电商、中国与亚太联动的架构' },
     'tencent-cloud': { name: '腾讯云', full: '腾讯云', line: '专为游戏、实时音视频和微信生态打造。', best: '游戏、直播、微信小程序、社交应用' },
     'huawei-cloud': { name: '华为云', full: '华为云', line: '擅长混合云和受监管行业，拥有自研昇腾 AI 芯片。', best: '政府及受监管行业、混合云、新兴市场' },
-    'byteplus': { full: 'BytePlus（字节跳动）', line: '字节跳动的企业级技术：推荐算法、视频工具和 ModelArk AI 模型。', best: '消费类应用、视频与直播电商、预算有限的 AI 功能' }
+    'byteplus': { name: '火山引擎 / BytePlus', full: '字节跳动旗下云服务：中国内地为火山引擎，国际版为 BytePlus', line: '字节跳动的企业级云与 AI：推荐算法、视频工具和豆包大模型，可通过火山引擎的火山方舟或 BytePlus 的 ModelArk 使用。', best: '消费类应用、视频与直播电商、预算有限的 AI 功能，中国内地与海外均可' }
   };
   window.TL_CLOUDS.forEach(c => Object.assign(c, zh[c.id]));
   const needs = { china: '中国内地', global: '全球覆盖', microsoft: '微软技术栈', data: '数据与分析', media: '视频与游戏', regulated: '受监管行业', budget: '预算有限' };

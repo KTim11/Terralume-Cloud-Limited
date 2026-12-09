@@ -10,7 +10,7 @@ Put the official logo files from each partner's brand kit here. Use these exact 
 | `alibaba-cloud.svg` | Alibaba Cloud |
 | `tencent-cloud.svg` | Tencent Cloud |
 | `huawei-cloud.svg` | Huawei Cloud |
-| `byteplus.svg` | BytePlus |
+| `byteplus.svg` | BytePlus / Volcengine (火山引擎) |
 
 - Use the **icon / symbol** version (square), not the full wordmark. The name is already shown as text beside it.
 - Use SVG. If a partner only supplies PNG, use one at 128×128 or larger and change the extension in `clouds.js` and `index.html`.

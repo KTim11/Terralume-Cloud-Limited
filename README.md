@@ -2,7 +2,7 @@
 
 Marketing site for Terralume Cloud Limited, a Hong Kong multi-cloud solutions and cloud services
 provider working across AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Tencent Cloud,
-Huawei Cloud and BytePlus.
+Huawei Cloud and BytePlus (Volcengine 火山引擎 in mainland China).
 
 Plain HTML, CSS and JavaScript: no framework, no build step, no CDN.
 
